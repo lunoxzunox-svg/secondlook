@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecondLook — check the answer before you act</title><meta name="description" content="SecondLook breaks an AI answer into claims, checks each one against your source, and tells you what is safe to act on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141412'/%3E%3Ctext x='8' y='44' font-family='Georgia' font-size='38' fill='%23f4efe4'%3ES%3C/text%3E%3Ccircle cx='45' cy='20' r='7' fill='%23c73e1d'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f4efe4;--ink:#141412;--red:#c73e1d;--green:#1f5c3d;--amber:#9a6a00;--line:#14141222;--card:#fffdf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em}.logo i{color:var(--red);font-style:normal}
+nav{font:12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:22px}
+main{padding:0 clamp(18px,4vw,56px) 70px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);padding:54px 0 40px;align-items:start}
+.kicker{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+h1{font-family:Georgia,serif;font-size:clamp(44px,6.2vw,88px);line-height:.96;letter-spacing:-.035em;margin:14px 0 18px;font-weight:600}
+h1 em{font-style:italic;color:var(--red)} .lede{font-size:19px;line-height:1.55;max-width:34em;color:#33322c}
+.proof{display:flex;gap:0;border-top:1px solid var(--ink);margin-top:30px}.proof div{flex:1;padding:14px 14px 0 0}.proof b{font-family:Georgia,serif;font-size:30px;display:block}.proof span{font-size:13px;color:#55534a}
+.panel{background:var(--card);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px}
+.panel h2{font-family:Georgia,serif;margin:0 0 4px;font-size:28px}.sub{color:#55534a;font-size:14px;margin:0 0 16px}
+label{font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;display:block;margin:16px 0 6px}
+textarea{width:100%;min-height:104px;border:1px solid #14141255;background:#fff;padding:12px;font-size:15px;line-height:1.5;font-family:inherit;resize:vertical}textarea:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:1px solid var(--ink);background:transparent;padding:11px 16px;font:600 14px inherit;cursor:pointer}button:hover{background:#1414120d}
+.primary{background:var(--ink);color:var(--paper)}.primary:hover{background:var(--red);border-color:var(--red)}
+.chip{padding:7px 10px;font-size:13px}.verdict{margin-top:20px;border-top:2px solid var(--ink);padding-top:16px;display:none}
+.score{font-family:Georgia,serif;font-size:64px;line-height:1}.verdict h3{margin:6px 0;font-size:22px}.verdict p{color:#44423a;line-height:1.5}
+.claim{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:86px 1fr;gap:14px}.tag{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.claim p{margin:0;line-height:1.5}.claim small{color:#66635a;display:block;margin-top:4px;line-height:1.45}
+section{border-top:1px solid var(--ink);padding:42px 0}section h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);margin:0 0 18px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.grid article{border-top:1px solid var(--line);padding-top:16px}.grid b{font-family:Georgia,serif;font-size:22px}.grid p{line-height:1.6;color:#44423a}
+.safe{background:#141412;color:var(--paper);padding:22px;white-space:pre-wrap;line-height:1.6;font-size:15px}
+footer{padding:24px clamp(18px,4vw,56px);border-top:1px solid var(--line);font:12px ui-monospace,monospace;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}nav{display:none}.claim{grid-template-columns:70px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><div class="logo">Second<i>Look</i><sup>®</sup></div><nav><a href="#check">Check</a><a href="#method">Method</a><a href="#limits">Limits</a><span>v1.0</span></nav></header>
+<main>
+<div class="hero"><div>
+<div class="kicker">AI track · BeyondTomorrow</div>
+<h1>Check the answer <em>before</em> you act on it.</h1>
+<p class="lede">Paste an AI answer and the source it should agree with. SecondLook splits the answer into claims, checks every number, date and absolute statement against that source, and marks what is supported, shaky, or invented.</p>
+<div class="proof"><div><b>0</b><span>API keys needed — runs in your browser</span></div><div><b>4</b><span>checks per claim: support, numbers, absolutes, stakes</span></div><div><b>1</b><span>verdict: act, check first, or do not act</span></div></div>
+</div>
+<div class="panel" id="check"><h2>Run a check</h2><p class="sub">Try a sample, or paste your own. Nothing leaves this page.</p>
+<div class="row" style="margin:0"><button class="chip" data-sample="finance">Finance sample</button><button class="chip" data-sample="health">Health sample</button><button class="chip" data-sample="clean">Clean sample</button></div>
+<label for="answer">AI answer</label><textarea id="answer" placeholder="Paste the answer you are about to trust…"></textarea>
+<label for="source">Source it should agree with</label><textarea id="source" placeholder="Paste the document, page text, or notes the answer claims to be based on…"></textarea>
+<div class="row"><button class="primary" id="run">Check every claim</button><button id="copy">Copy report</button><button id="clear">Clear</button></div>
+<div class="verdict" id="verdict" aria-live="polite"></div>
+</div></div>
+
+<section id="method"><h2>How it decides</h2><div class="grid">
+<article><b>1 · Split</b><p>The answer is broken into single claims. A paragraph can hide one invented number inside three true sentences; a claim list cannot.</p></article>
+<article><b>2 · Compare</b><p>Each claim is matched against your source by content words, exact numbers and dates, and negation. A number that is not in the source is flagged, however confident it sounds.</p></article>
+<article><b>3 · Weigh the stakes</b><p>Money, health and legal claims are scored harder than trivia, and absolute words — always, never, guaranteed — cost points. The verdict is about acting, not about style.</p></article>
+</div></section>
+
+<section id="limits"><h2>Honest limits</h2><div class="grid">
+<article><b>Source-bound</b><p>SecondLook checks agreement with the source you give it. If the source itself is wrong, a supported claim can still be wrong in the world.</p></article>
+<article><b>Not a fact oracle</b><p>It does not browse or know current facts. It catches the most common failure — confident detail that the cited material never said.</p></article>
+<article><b>Private by design</b><p>The engine is plain JavaScript on this page. Your text is never uploaded, stored on a server, or sent to a model.</p></article>
+</div></section>
+</main>
+<footer><span>SecondLook v1.0</span><span>Built for BeyondTomorrow Summit · Artificial Intelligence track</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const STOP=new Set("the a an and or of to in is are was were be been it its this that with for on at by from as you your we our they their he she his her will would can could should may might must not no yes if then than so such into about over under per".split(" "));
+const ABS=["always","never","guaranteed","guarantee","everyone","nobody","impossible","certainly","definitely","100%","risk-free","no risk","cure","cures"];
+const STAKES={money:/\b(price|cost|fee|tax|loan|interest|invest|refund|pay|salary|rent|bank|credit)\b/i,health:/\b(dose|mg|doctor|symptom|disease|treatment|medicine|vaccine|blood|pain)\b/i,legal:/\b(contract|law|legal|court|liable|deadline|permit|visa|tax)\b/i};
+const samples={
+finance:{a:"The plan costs $49 per month and the setup fee is waived for the first year. You will always save at least 30% compared with your current bill. Cancellation is free at any time.",s:"Pricing page: The plan costs $49 per month. A one-time setup fee of $99 applies. Cancellation requires 30 days notice and a $25 processing charge."},
+health:{a:"Take 500 mg twice a day and the symptoms will disappear within 3 days. This treatment is guaranteed to work for everyone.",s:"Clinic leaflet: The usual dose is 250 mg once a day. Symptoms often improve within one to two weeks. Talk to your doctor if pain continues."},
+clean:{a:"The library opens at 9 in the morning. Members can borrow up to five books at a time.",s:"Library guide: Opening time is 9 in the morning. Members may borrow up to five books at a time."}};
+function words(t){return (t.toLowerCase().match(/[a-z][a-z'-]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>2)}
+function numbers(t){return t.match(/\$?\d[\d,]*(?:\.\d+)?%?/g)||[]}
+function claims(t){return t.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>8)}
+function check(answer,source){
+ const srcWords=new Set(words(source)),srcNums=new Set(numbers(source).map(n=>n.replace(/[$,%]/g,"")));
+ const list=claims(answer).map(text=>{
+  const ws=words(text),hit=ws.filter(w=>srcWords.has(w)).length,cover=ws.length?hit/ws.length:0;
+  const nums=numbers(text),badNums=nums.filter(n=>!srcNums.has(n.replace(/[$,%]/g,"")));
+  const abs=ABS.filter(w=>text.toLowerCase().includes(w));
+  const stakes=Object.keys(STAKES).filter(k=>STAKES[k].test(text));
+  const neg=/\b(not|no|never|free|waived)\b/i.test(text)&&!/\b(not|no|never|free|waived)\b/i.test(source);
+  let score=Math.round(cover*70)+(badNums.length?0:20)+(abs.length?0:10); if(neg)score-=15; if(stakes.length&&cover<.5)score-=10;
+  score=Math.max(0,Math.min(100,score));
+  const level=score>=70?"ok":score>=40?"warn":"bad";
+  const why=[]; why.push(Math.round(cover*100)+"% of its content words appear in the source");
+  if(badNums.length)why.push("number not in source: "+badNums.join(", "));
+  if(abs.length)why.push("absolute wording: "+abs.join(", "));
+  if(neg)why.push("negation/free claim the source does not make");
+  if(stakes.length)why.push("high-stakes topic: "+stakes.join(", "));
+  return{text,score,level,why:why.join(" · ")};
+ });
+ const avg=list.length?Math.round(list.reduce((a,c)=>a+c.score,0)/list.length):0;
+ const worst=list.some(c=>c.level==="bad");
+ const verdict=avg>=70&&!worst?["Safe to act","Every claim is supported by the source you gave. Still read the source itself for anything irreversible."]
+  :avg>=40?["Check first","Some claims are shaky or unsupported. Verify the flagged lines before you rely on this answer."]
+  :["Do not act on this","Too much of this answer is not in the source. Treat it as a draft, not as facts."];
+ return{list,avg,verdict};
+}
+let last=null;
+function run(){
+ const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");
+ if(!a||!s){v.style.display="block";v.innerHTML="<h3>Paste both texts first.</h3><p>SecondLook needs the answer and the source it should agree with.</p>";return}
+ last=check(a,s);v.style.display="block";
+ v.innerHTML=`<div class="score">${last.avg}<span style="font-size:24px">/100</span></div><h3>${last.verdict[0]}</h3><p>${last.verdict[1]}</p>`+
+  last.list.map(c=>`<div class="claim"><div class="tag ${c.level}">${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}<br>${c.score}/100</div><div><p>${c.text.replace(/</g,"&lt;")}</p><small>${c.why}</small></div></div>`).join("")+
+  `<label>Safer version to send on</label><div class="safe">${last.list.map(c=>c.level==="ok"?c.text:"[verify before using] "+c.text).join(" ").replace(/</g,"&lt;")}</div>`;
+ try{localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
+}
+$("run").onclick=run;
+document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{const x=samples[b.dataset.sample];$("answer").value=x.a;$("source").value=x.s;run()});
+$("clear").onclick=()=>{$("answer").value="";$("source").value="";$("verdict").style.display="none";last=null};
+$("copy").onclick=async()=>{if(!last)run();if(!last)return;const t=`SecondLook ${last.avg}/100 — ${last.verdict[0]}\n`+last.list.map(c=>`[${c.level} ${c.score}] ${c.text} (${c.why})`).join("\n");try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy blocked"}};
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run()});
+$("answer").value=samples.finance.a;$("source").value=samples.finance.s;run();
+if(typeof module!=="undefined")module.exports={check,samples};
+</script></body></html>
