@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SecondLook: check an AI answer against its source</title>
+<title>SecondLook — check the answer before you act</title>
 <meta name="description" content="Paste an AI answer and its source. SecondLook checks each claim against the source and flags invented numbers, doses, fees, and deadlines. Runs in the browser; nothing is uploaded.">
 <meta name="theme-color" content="#0A0C07">
-<meta property="og:title" content="SecondLook: check an AI answer against its source">
+<meta property="og:title" content="SecondLook — check the answer before you act">
 <meta property="og:description" content="Claim-by-claim check of an AI answer against a source you provide. Invented numbers, doses, fees, and deadlines are flagged.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://secondlook-lunox3.vercel.app">
+<meta property="og:type" content="website"><meta property="og:url" content="https://secondlook-lunox3.vercel.app"><meta property="og:image" content="https://secondlook-lunox3.vercel.app/og.jpg"><meta property="og:image:alt" content="SecondLook — check the answer before you act"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://secondlook-lunox3.vercel.app/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0C07'/%3E%3Ccircle cx='27' cy='27' r='14' fill='none' stroke='%23F2F2E9' stroke-width='7'/%3E%3Cpath d='M38 38 L52 52' stroke='%23C8F31D' stroke-width='8'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SecondLook","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"},"description":"Checks each claim in an AI answer against a source the user provides."}</script>
 <style>
@@ -499,6 +499,10 @@ h1 b{display:inline-block}
 .spot-card *{color:var(--ink)!important}
 .spot-card .eyebrow{color:var(--lime)!important}
 .ticker,.ticker *{color:var(--ink)!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+section[id],main[id]{scroll-margin-top:96px}
+.cap-banner{grid-column:1/-1;border:1px dashed var(--lime);color:var(--paper);padding:14px 22px;border-radius:2px;font-size:15px;line-height:1.55}
+@media(max-width:430px){.nav-cta{display:none}.mast{gap:16px}.logo{font-size:24px}}
 </style></head><body><a class="skip" href="#check">Skip to checker</a><div class="wrap">
 <header><div class="mast">
 <a class="logo" href="#"><span class="logo-mark">2&times;</span>Second<em>Look</em></a>
@@ -524,21 +528,21 @@ h1 b{display:inline-block}
 <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Invented fees</span><b>&#9670;</b><span>Wrong doses</span><b>&#9670;</b><span>Fake deadlines</span><b>&#9670;</b><span>Reversed wording</span><b>&#9670;</b><span>Swapped actors</span><b>&#9670;</b><span>Left-out lines</span><b>&#9670;</b><span>Invented fees</span><b>&#9670;</b><span>Wrong doses</span><b>&#9670;</b><span>Fake deadlines</span><b>&#9670;</b><span>Reversed wording</span><b>&#9670;</b><span>Swapped actors</span><b>&#9670;</b><span>Left-out lines</span><b>&#9670;</b></div></div>
 
 
-<section class="game" id="play" aria-labelledby="game-title">
+<section class="game" id="play" tabindex="-1" aria-labelledby="game-title">
 <div class="game-head"><div><p class="eyebrow">Warm-up, sixty seconds</p><h2 id="game-title">Spot the <b>planted line.</b></h2><p class="game-lede">Six AI answers. One invented line hiding in each. Spot it before the clock runs out, build a streak, and earn your rank.</p></div>
 <div class="hud" aria-label="Your progress">
 <div class="hud-card"><small>Score</small><strong id="hud-score">0</strong></div>
-<div class="hud-card"><small>Lives</small><strong id="hud-lives"><em>&#9679;&#9679;&#9679;</em></strong></div>
+<div class="hud-card"><small>Lives</small><strong id="hud-lives"><span aria-hidden="true"><em>&#9679;&#9679;&#9679;</em></span><span class="sr-only">3 of 3 lives left</span></strong></div>
 <div class="hud-card"><small>Best</small><strong id="hud-best">0</strong></div>
 <div class="hud-card"><small id="hud-level">Level 1 · Rookie Spotter</small><strong><span id="hud-xp">0</span><em> XP</em></strong><div class="xpbar"><i id="xp-fill"></i></div></div>
 </div></div>
-<div class="game-stage" id="game-stage" aria-live="polite"></div>
+<div class="game-stage" id="game-stage"></div><p class="sr-only" id="game-live" aria-live="polite"></p>
 </section>
 <canvas id="confetti" aria-hidden="true"></canvas><div class="reward-toast" id="reward-toast" role="status"></div>
-<main class="console" id="check">
+<main class="console" id="check" tabindex="-1">
 <div class="samples" role="group" aria-label="Samples"><button class="tab" data-sample="finance" aria-pressed="true">Finance, invented fee</button>
 <button class="tab" data-sample="health" aria-pressed="false">Health, wrong dose</button>
-<button class="tab" data-sample="legal" aria-pressed="false">Legal, fake deadline</button>
+<button class="tab" data-sample="legal" aria-pressed="false">Legal, invented refund</button>
 <button class="tab" data-sample="clean" aria-pressed="false">Clean answer</button></div>
 <div class="grid">
 <div class="pane" id="pane-a"><label for="answer">AI answer <output id="acount"></output></label><textarea id="answer" placeholder="Paste the AI answer"></textarea>
@@ -555,7 +559,7 @@ h1 b{display:inline-block}
 <button class="ghost" id="clear">Clear</button>
 <label class="switch"><input type="checkbox" id="auto" checked> Re-check as I type</label>
 <span class="hint">Keys <kbd>1</kbd>–<kbd>4</kbd> switch samples · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> checks</span></div>
-<div class="results" id="verdict" aria-live="polite"></div>
+<div class="results" id="verdict"></div><p class="sr-only" id="verdict-live" aria-live="polite"></p>
 </main>
 <input type="file" id="file" accept=".txt,.md,text/plain" hidden>
 
@@ -638,9 +642,15 @@ function sentences(t){
 }
 function claims(t){
  const out=[];
+ const meaningful=p=>{
+  const w=p.trim().split(/\s+/).filter(Boolean);
+  if(w.length>=4)return true;
+  if(/\d|[$€£%]|\b(rp|idr|gratis|free|berbayar|wajib|boleh|must|may|dawn|dusk|sunrise|sunset|noon|midnight)\b/i.test(p))return words(p).length>=1;
+  return w.length>=2&&words(p).length>=2&&/^(opens?|closes?|shuts?|starts?|ends?|begins?|finishes?|is|are|was|were|can|could|may|must|will|dibuka|ditutup|buka|tutup|mulai|selesai|gratis|berbayar|wajib|boleh)\b/i.test(p.trim());
+ };
  sentences(t).forEach(s=>{
   const parts=s.split(/\s*;\s*|\s+and\s+|\s+dan\s+|\s+serta\s+/i);
-  if(parts.length>1&&parts.every(p=>p.split(/\s+/).length>=4))parts.forEach(p=>{p=p.replace(/[.!?]$/,"").trim();if(p.length>8)out.push(p.charAt(0).toUpperCase()+p.slice(1))});
+  if(parts.length>1&&parts.every(meaningful)&&parts.some(p=>p.trim().split(/\s+/).length>=3))parts.forEach(p=>{p=p.replace(/[.!?]$/,"").trim();if(p.length>2)out.push(p.charAt(0).toUpperCase()+p.slice(1))});
   else out.push(s);
  });
  return out.filter(x=>x.length>3&&!/\?\s*$/.test(x)&&!/^(would you like|do you want|let me know|in my opinion|i think|i believe|menurut saya|saya rasa|apakah)\b/i.test(x));
@@ -731,9 +741,9 @@ function negated(t){
  return /\b(not|no|never|none|nobody|nothing|neither|cannot|can't|cant|won't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|without|prohibited|forbidden|banned|ineligible|unable|non-refundable|tidak|bukan|jangan|dilarang|belum)\b/.test(s);
 }
 const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"]];
-const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",result:"result",results:"result",resulted:"result"};
+const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",result:"cause",results:"cause",resulted:"cause",flood:"cause",floods:"cause",flooded:"cause",flooding:"cause",mengakibatkan:"cause",memicu:"cause"};
 function entityPhrase(tokens,idx,dir){
- const skip=new Set(["the","a","an","to","for","from","by","with","at","on","in","of","was","were","is","are","been","be","will","would","has","have","had","then","yesterday","today","tomorrow","can","could","may","might","must","should","shall","up","per","higher","lower","more","less","greater","smaller","bigger","larger","increased","decreased","rising","falling","stronger","weaker","severe","serious","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","some","several","all","every","each","many","few","certain","any","him","her","them","it","this","that","they","he","she","we","you","i"]);
+ const skip=new Set(["the","a","an","to","for","from","by","with","at","on","in","of","was","were","is","are","been","be","will","would","has","have","had","then","yesterday","today","tomorrow","can","could","may","might","must","should","shall","up","per","higher","lower","more","less","greater","smaller","bigger","larger","increased","decreased","rising","falling","stronger","weaker","severe","serious","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","some","several","all","every","each","many","few","certain","any","him","her","his","its","their","my","your","our","mine","yours","ours","them","it","this","that","they","he","she","we","you","i"]);
  let i=idx;const picked=[];
  while(i>=0&&i<tokens.length&&picked.length<3){
   const w=tokens[i],lw=w.toLowerCase();
@@ -746,18 +756,23 @@ function entityPhrase(tokens,idx,dir){
  return picked.join(" ");
 }
 function relation(t){
- const bc=String(t).match(/^because of\s+(.+?),\s*(.+?)[.!?]?$/i);
+ t=String(t);
+ const lm=t.match(/^\s*([A-Za-z][A-Za-z' -]{0,34}):\s+(.+)$/);
+ if(lm&&lm[1].trim().split(/\s+/).length<=4&&!/\b(because|due|when|if|karena|sebab)\b/i.test(lm[1]))t=lm[2];
+ const bc=t.match(/^because of\s+(.+?),\s*(.+?)[.!?]?$/i);
  if(bc)return{verb:"cause",actor:bc[1].replace(/^the\s+/i,"").trim(),target:bc[2].replace(/^the\s+/i,"").trim()};
- const dt=String(t).match(/^(.+?)\s+(?:due to|because of|as a result of)\s+(.+?)[.!?]?$/i);
+ const bf=t.match(/^(?:because|karena|due to|as a result of|akibat)\s+(.+?),\s*(.+?)[.!?]?$/i);
+ if(bf)return{verb:"cause",actor:bf[1].replace(/^the\s+/i,"").trim(),target:bf[2].replace(/^the\s+/i,"").trim()};
+ const dt=t.match(/^(.+?)\s+(?:due to|because of|as a result of)\s+(.+?)[.!?]?$/i);
  if(dt)return{verb:"cause",actor:dt[2].replace(/^the\s+/i,"").trim(),target:dt[1].replace(/^the\s+/i,"").trim()};
- const bz=String(t).match(/^(.+?)\s+because\s+(.+?)[.!?]?$/i);
+ const bz=t.match(/^(.+?)\s+(?:because|karena)\s+(.+?)[.!?]?$/i);
  if(bz)return{verb:"cause",actor:bz[2].replace(/^the\s+/i,"").trim(),target:bz[1].replace(/^the\s+/i,"").trim()};
- const comp=String(t).match(/^(.+?)\s+(?:is|are|was|were)\s+(cheaper|more expensive|less expensive|larger|smaller|bigger|faster|slower|higher|lower|better|worse|taller|shorter|older|younger|stronger|weaker)\s+than\s+(.+?)[.!?]?$/i);
+ const comp=t.match(/^(.+?)\s+(?:is|are|was|were)\s+(cheaper|more expensive|less expensive|larger|smaller|bigger|faster|slower|higher|lower|better|worse|taller|shorter|older|younger|stronger|weaker)\s+than\s+(.+?)[.!?]?$/i);
  if(comp){const dim={"cheaper":["price",-1],"less expensive":["price",-1],"more expensive":["price",1],"larger":["size",1],"bigger":["size",1],"smaller":["size",-1],"faster":["speed",1],"slower":["speed",-1],"higher":["level",1],"lower":["level",-1],"better":["quality",1],"worse":["quality",-1],"taller":["height",1],"shorter":["height",-1],"older":["age",1],"younger":["age",-1],"stronger":["strength",1],"weaker":["strength",-1]}[comp[2].toLowerCase()];
   let actor=comp[1].replace(/^the\s+/i,"").trim(),target=comp[3].replace(/\s+(today|now|currently|overall|in total|this year|this month)[.!?]?$/i,"").replace(/^the\s+/i,"").trim();
   if(dim[1]<0)[actor,target]=[target,actor];
   return{verb:"compare:"+dim[0],actor,target}}
- const tokens=String(t).match(/[A-Za-z][A-Za-z'-]*|\$?\d[\d,.]*/g)||[];
+ const tokens=t.match(/[A-Za-z][A-Za-z'-]*|\$?\d[\d,.]*/g)||[];
  for(let i=0;i<tokens.length;i++){
   const verb=RELVERBS[tokens[i].toLowerCase()];
   if(!verb)continue;
@@ -774,7 +789,7 @@ function relation(t){
  return null;
 }
 function relations(t){
- const parts=String(t).split(/\s+and\s+|\s*;\s*/i).filter(x=>x.trim().length>3);
+ const parts=String(t).split(/\s+and\s+|\s+dan\s+|\s*;\s*/i).filter(x=>x.trim().length>3);
  const out=[];parts.forEach(x=>{const r=relation(x);if(r)out.push(r)});
  if(!out.length){const r=relation(t);if(r)out.push(r)}
  return out;
@@ -829,11 +844,13 @@ function check(answer,source){
   const ev=best||"";
   const chargeAffirming=/\b(not|never|isn't|aren't|tidak|bukan)\s+(?:\w+\s+)?(free|waived|refundable|gratis)\b/i.test(text)||(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text));
   const freeClaim=!chargeAffirming&&!/\b(not true|is false|tidak benar|bukan berarti)\b/i.test(text)&&/\b(free|waived|no charge|without charge|without a fee|without paying|without payment|no fee|no payment|not charged|no penalty|full refund|gratis|tanpa biaya|bebas biaya|tidak berbayar)\b/i.test(text);
-  const evForCharge=(bestScore>=.25?ev:source).replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");
-  const sourceCharges=/\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(evForCharge)||(/\b(fee|biaya)\b/i.test(evForCharge)&&/\d/.test(evForCharge)&&!/\b(free|gratis|waived)\b/i.test(evForCharge));
   const paidClaim=(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text))||/\b(not free|tidak gratis|bukan gratis)\b/i.test(text);
-  const sourceFree=/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee)\b/i.test(bestScore>=.25?ev:source)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(bestScore>=.25?ev:source);
-  const contradiction=(freeClaim&&sourceCharges)||(paidClaim&&sourceFree);
+  const sentCharge=x=>{const c=x.replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");return /\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(c)||(/\b(fee|biaya)\b/i.test(c)&&/\d/.test(c)&&!/\b(free|gratis|waived)\b/i.test(c))};
+  const sentFree=x=>/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee)\b/i.test(x)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(x);
+  const chargeSents=srcSents.filter(sentCharge),freeSents=srcSents.filter(sentFree);
+  const sourceCharges=chargeSents.length>0,sourceFree=freeSents.length>0;
+  const maxSharedWith=arr=>arr.length?Math.max(...arr.map(x=>{const sw=new Set(words(x));return ws.filter(w=>sw.has(w)).length})):0;
+  const contradiction=(freeClaim&&sourceCharges&&!(maxSharedWith(freeSents)>=2&&maxSharedWith(freeSents)>maxSharedWith(chargeSents)))||(paidClaim&&sourceFree&&!(maxSharedWith(chargeSents)>=2&&maxSharedWith(chargeSents)>maxSharedWith(freeSents)));
   const hard=[];
   const claimNeg=negated(text),evNeg=negated(ev);
   const predicates=["permit","allow","waive","free","refund","cancel","require","eligible","include","open","close","charge","penalty","prohibit","safe","effective","legal","true","rise","fall","grow","shrink","pay","cost","dose"];
@@ -853,6 +870,14 @@ function check(answer,source){
   const evOptional=/\b(not required|optional|no need|opsional|tidak wajib)\b/i.test(ev);
   if(best&&((claimMust&&evOptional)||(claimOptional&&evMust))&&shared.length>=1)
    hard.push("obligation reversed: required versus optional");
+  const modalShared=x=>{const sw=new Set(words(x));return ws.filter(w=>sw.has(w)&&!/^(allow|require|can|optional|prohibit|all|some)$/.test(w)).length};
+  const mustSents=srcSents.filter(x=>/\b(must|required|need to|needs to|wajib|harus)\b/i.test(x)&&!/\b(not required|no need|tidak wajib)\b/i.test(x));
+  const permitSents=srcSents.filter(x=>/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(x)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(x));
+  const maxModal=arr=>arr.length?Math.max(...arr.map(modalShared)):0;
+  if(claimMust&&!claimPermit&&maxModal(permitSents)>=2&&maxModal(mustSents)<maxModal(permitSents))
+   hard.push("obligation weakened: the source says may/boleh, the answer says must/wajib");
+  if(claimPermit&&!claimMust&&!claimBan&&maxModal(mustSents)>=2&&maxModal(permitSents)<maxModal(mustSents))
+   hard.push("obligation weakened: the source says must/wajib, the answer says may/boleh");
   const claimStems=new Set(words(text)),evStems=new Set(words(ev));
   if(best&&bestScore>=.3)for(const[a,b]of ANTONYMS){
    if((a==="free"&&(freeClaim||paidClaim))&&claimNeg)continue;
@@ -862,13 +887,28 @@ function check(answer,source){
     hard.push(`opposite wording: “${a}” against “${b}” in the source`);break;
    }
   }
+  const TIME_ANT=[["dawn","dusk"],["sunrise","sunset"],["morning","evening"],["morning","night"],["noon","midnight"],["day","night"],["pagi","malam"],["subuh","senja"],["siang","malam"],["pagi","sore"]];
+  const timePairs=x=>{const toks=String(x).toLowerCase().match(/[a-z]+/g)||[];const vm={open:"open",opens:"open",opened:"open",opening:"open",close:"close",closes:"close",closed:"close",closing:"close",shut:"close",shuts:"close",start:"start",starts:"start",begin:"start",begins:"start",end:"end",ends:"end",finish:"end",finishes:"end",buka:"open",dibuka:"open",membuka:"open",tutup:"close",ditutup:"close",menutup:"close",mulai:"start",dimulai:"start",selesai:"end",berakhir:"end"};const times=new Set(TIME_ANT.flat());const out=[];toks.forEach((w,k)=>{const v=vm[w];if(!v)return;for(let q=k+1;q<Math.min(toks.length,k+5);q++){if(times.has(toks[q])){out.push([v,toks[q]]);break}if(vm[toks[q]])break}});return out};
+  const srcPairs=srcSents.flatMap(timePairs);
+  for(const[v,t1]of timePairs(text)){
+   const opp=TIME_ANT.filter(pr=>pr.includes(t1)).map(pr=>pr[0]===t1?pr[1]:pr[0]);
+   if(srcPairs.some(([sv,st])=>sv===v&&opp.includes(st))&&!srcPairs.some(([sv,st])=>sv===v&&st===t1)){hard.push(`time reversed for \u201c${v}\u201d: \u201c${t1}\u201d against the source`);break}
+  }
   const rels=relations(text),evRels=best?relations(best):[];
+  const causalVerbs=new Set(["cause","lead"]);
   for(const rel of rels)for(const evRel of evRels){
-  if(rel.verb===evRel.verb){
+  if(rel.verb===evRel.verb||(causalVerbs.has(rel.verb)&&causalVerbs.has(evRel.verb))){
    const a=normEnt(rel.actor),b=normEnt(rel.target),ea=normEnt(evRel.actor),eb=normEnt(evRel.target);
+   const hardBefore=hard.length;
    if(a&&b&&!entMatch(a,b)&&entMatch(a,eb)&&entMatch(b,ea)&&!(entMatch(a,ea)&&entMatch(b,eb)))hard.push(`who does what is reversed: ${rel.actor} / ${rel.target} are swapped against the source`);
    else if(entMatch(a,ea)&&b&&eb&&!entMatch(b,eb))hard.push(`the source names ${evRel.target} here, not ${rel.target}`);
    else if(entMatch(b,eb)&&a&&ea&&!entMatch(a,ea))hard.push(`the source names ${evRel.actor} here, not ${rel.actor}`);
+   if(hard.length===hardBefore&&a&&b&&ea&&eb){
+    const evWords=new Set(words(best||""));
+    const shares=(ent,exclude)=>{const ex=new Set(normEnt(exclude).split(" "));return normEnt(ent).split(" ").filter(w=>w.length>2&&evWords.has(w)&&!ex.has(w)).length};
+    if((entMatch(b,ea)&&shares(a,ea)>=1&&!entMatch(a,ea))||(entMatch(a,eb)&&shares(b,eb)>=1&&!entMatch(b,eb)))
+     hard.push(`who does what is reversed: ${rel.actor} / ${rel.target} are swapped against the source`);
+   }
   }}
   const claimStrong=/\b(will|shall|definitely|certainly|guaranteed|pasti|dijamin|terjamin|akan)\b/i.test(text);
   const evWeak=/\b(may|might|could|possibly|perhaps|mungkin|barangkali)\b/i.test(ev)&&!/\b(will|shall|pasti|akan)\b/i.test(ev);
@@ -961,20 +1001,29 @@ function check(answer,source){
 if(typeof module!=="undefined"&&typeof document==="undefined"){module.exports={check,samples,claims}}
 else{
 const $=id=>document.getElementById(id);let last=null,filter="all",uploadTarget="answer",stale=false,lastInput="";
-function markStale(){if(!last||stale)return;stale=true;const v=$("verdict");v.classList.add("stale");const b=document.createElement("div");b.className="stale-banner";b.id="stale-banner";b.textContent=$("auto").checked?"Inputs changed. Re-checking; the result below is out of date.":"Inputs changed. The result below is out of date; press Check claims.";v.prepend(b);$("copy").disabled=true;$("download").disabled=true}
+function markStale(){if(!last||stale)return;stale=true;["fix-it","copy-safer"].forEach(id=>{const b=$(id);if(b)b.disabled=true});const v=$("verdict");v.classList.add("stale");const b=document.createElement("div");b.className="stale-banner";b.id="stale-banner";b.textContent=$("auto").checked?"Inputs changed. Re-checking; the result below is out of date.":"Inputs changed. The result below is out of date; press Check claims.";v.prepend(b);$("copy").disabled=true;$("download").disabled=true}
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
 function counts(){$("acount").textContent=$("answer").value.trim()?$("answer").value.trim().split(/\s+/).length+" words":"";
  $("scount").textContent=$("source").value.trim()?$("source").value.trim().split(/\s+/).length+" words":""}
 function highlight(c){let h=esc(c.text);c.badNums.forEach(n=>{const raw=n.replace(/^(date:|time:|dur:|mass:|vol:|len:)/,"").replace(/(d|mo)$/,"");if(/^[\d.]+$/.test(raw))h=h.replace(new RegExp("("+raw.replace(".","\\.")+"%?)"),"<mark>$1</mark>")});return h}
+const MAXA=8000,MAXS=12000,MAXC=100,MAXSS=200;let lastAnnounced="";
+function announceVerdict(){const msg=last?last.avg+" of 100. "+last.verdict[0]+". "+last.list.filter(c=>c.level==="ok").length+" supported, "+last.list.filter(c=>c.level!=="ok").length+" flagged.":"";
+ if(msg&&msg!==lastAnnounced){lastAnnounced=msg;$("verdict-live").textContent=msg}}
 function run(scroll){
  clearTimeout(timer);
  const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");counts();
- if(!a||!s){last=null;stale=false;$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
- last=check(a,s);stale=false;lastInput=a+"\u0000"+s;$("verdict").classList.remove("stale");$("copy").disabled=false;$("download").disabled=false;const n=k=>last.list.filter(c=>c.level===k).length;
+ if(!a||!s){last=null;stale=false;if(!a&&!s){try{localStorage.removeItem("secondlook-last")}catch(e){}}$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
+ let aC=a.slice(0,MAXA),sC=s.slice(0,MAXS);const capNotes=[];
+ if(a.length>MAXA)capNotes.push("only the first "+MAXA.toLocaleString("en")+" characters of the answer were checked");
+ const cl=claims(aC);if(cl.length>MAXC){aC=cl.slice(0,MAXC).join(". ")+".";capNotes.push("only the first "+MAXC+" claims were checked")}
+ if(s.length>MAXS)capNotes.push("only the first "+MAXS.toLocaleString("en")+" characters of the source were used");
+ const ss=sentences(sC);if(ss.length>MAXSS){sC=ss.slice(0,MAXSS).join(" ");capNotes.push("only the first "+MAXSS+" source sentences were used")}
+ const capNote=capNotes.length?"Long input, trimmed so the page stays responsive: "+capNotes.join("; ")+". The rest was not checked \u2014 split the text into parts to check the remainder.":"";
+ last=check(aC,sC);last.capNote=capNote;announceVerdict();stale=false;lastInput=a+"\u0000"+s;$("verdict").classList.remove("stale");$("copy").disabled=false;$("download").disabled=false;const n=k=>last.list.filter(c=>c.level===k).length;
  const colour=last.avg>=70?"var(--lime)":"var(--paper)";
  const shown=last.list.map((c,i)=>({...c,i})).filter(c=>filter==="all"||(filter==="flagged"?c.level!=="ok":c.level===filter));
-  v.innerHTML=`<div class="scorepane"><div class="score-num">${last.avg}<span> / 100</span></div><div class="score-bar"><i style="width:${last.avg}%;background:${colour}"></i></div>
+  v.innerHTML=`${capNote?`<div class="cap-banner" role="note">${esc(capNote)}</div>`:""}<div class="scorepane"><div class="score-num">${last.avg}<span> / 100</span></div><div class="score-bar"><i style="width:${last.avg}%;background:${colour}"></i></div>
  <h2>${last.verdict[0]}</h2><p>${last.verdict[1]}</p>
  <div class="counts" role="group" aria-label="Filter claims">
  <button class="count" data-filter="all" aria-pressed="${filter==="all"}"><b>${last.list.length}</b> claim${last.list.length===1?"":"s"}</button>
@@ -982,21 +1031,21 @@ function run(scroll){
  <button class="count" data-filter="flagged" aria-pressed="${filter==="flagged"}"><b>${n("warn")+n("bad")}</b> flagged</button></div>
  <div class="breakdown"><div><span>Support</span><b>${last.parts.support} / 100</b></div><div><span>Numbers</span><b>${last.parts.numbers} / 100</b></div><div><span>Wording</span><b>${last.parts.wording} / 100</b></div><div><span>Consistency</span><b>${last.parts.consistency} / 100</b></div></div>
  <div class="next"><b>What to do</b><ul>${last.verdict[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
- <div><div class="claims">${shown.length?shown.map((c,idx)=>`<div class="claim" style="animation-delay:${idx*70}ms"><span class="num">${c.i+1}</span><div><p>${highlight(c)}</p><small>${esc(c.why)}</small>
+ <div><div class="claims">${shown.length?shown.map((c,idx)=>`<div class="claim" style="animation-delay:${Math.min(idx,12)*70}ms"><span class="num">${c.i+1}</span><div><p>${highlight(c)}</p><small>${esc(c.why)}</small>
  ${c.evidence?`<div class="evidence"><b>Source sentence</b>“${esc(c.evidence)}”</div>`:`<div class="evidence none"><b>No source sentence backs this claim.</b></div>`}
  </div><span class="pill ${c.level}">${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}</span></div>`).join(""):'<div class="empty">No claims in this filter.</div>'}</div>
  ${last.omitted&&last.omitted.length?`<div class="safer"><div class="safer-head"><b>Important source lines the answer leaves out</b></div>${last.omitted.map(o=>`<p style="margin:6px 0">“${esc(o)}”</p>`).join("")}<p style="margin:8px 0 0">An answer can mislead by omission, even when every line it does include is supported.</p></div>`:""}
  <div class="safer"><div class="safer-head"><b>Only the supported lines, nothing rewritten</b><span><button class="fixbtn" id="fix-it">Use this version and re-check</button> <button class="mini" id="copy-safer">Copy</button></span></div>${esc(last.safer)}</div></div>`;
- v.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;run()});
- const cs=$("copy-safer");if(cs)cs.onclick=async()=>{try{await navigator.clipboard.writeText(last.safer);toast("Copied")}catch(e){toast("Copy blocked by browser")}};
- const fx=$("fix-it");if(fx)fx.onclick=()=>{const clean=last.safer.replace(/\s*\[[^\]]*\][^]*$/,"").trim();
+ v.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;run();const nb=v.querySelector('[data-filter="'+filter+'"]');if(nb)nb.focus({preventScroll:true})});
+ const cs=$("copy-safer");if(cs)cs.onclick=async()=>{if(stale){toast("Inputs changed. Check again first.");return}try{await navigator.clipboard.writeText(last.safer);toast("Copied")}catch(e){toast("Copy blocked by browser")}};
+ const fx=$("fix-it");if(fx)fx.onclick=()=>{if(stale){toast("Inputs changed. Check again first.");return}const clean=last.safer.replace(/\s*\[[^\]]*\][^]*$/,"").trim();
   if(!clean){toast("No supported lines to keep. Rewrite from the source.");return}
   $("answer").value=clean;document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
   run(true);toast("Re-checked the supported lines only")};
  try{localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
  if(scroll)v.scrollIntoView({block:"start"})
 }
-function report(){return `# SecondLook report, ${last.avg}/100, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+
+function report(){return `# SecondLook report, ${last.avg}/100, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+(last.capNote?last.capNote+"\n\n":"")+
  last.list.map((c,i)=>`## Claim ${i+1} [${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}]\n${c.text}\n- Why: ${c.why}\n- Source sentence: ${c.evidence?"\""+c.evidence+"\"":"none found"}`).join("\n\n")+
  (last.omitted&&last.omitted.length?`\n\n## Important source lines the answer leaves out\n`+last.omitted.map(o=>"- \""+o+"\"").join("\n"):"")+`\n\n## Only the supported lines, nothing rewritten\n${last.safer}\n`}
 document.querySelectorAll("[data-sabotage]").forEach(b=>b.onclick=()=>{
@@ -1013,24 +1062,29 @@ document.querySelectorAll("[data-sabotage]").forEach(b=>b.onclick=()=>{
   a=a.replace(/\d+(?:\.\d+)?/,n=>String(Math.round((parseFloat(n)+10)*100)/100));
  }
  if(a===before){toast("Nothing to flip in this text. Try the clean sample, then sabotage it.");return}
- $("answer").value=a;document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+ $("answer").value=a;resetClear();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
  run(true);toast("Sabotaged. Did it catch it?")});
 $("run").onclick=()=>run(true);
 const SPOT={finance:"<b>Finance sample:</b> the setup fee is waived, says the answer. The source charges $99.",health:"<b>Health sample:</b> the dose is doubled. The source says 250 mg once a day.",legal:"<b>Legal sample:</b> a 90-day refund is invented. The source forbids early cancellation.",clean:"<b>Clean sample:</b> nothing is invented here. Every line should match the source."};
-document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed",x===b));const x=samples[b.dataset.sample];$("answer").value=x.a;$("source").value=x.s;$("spot").innerHTML=SPOT[b.dataset.sample];filter="all";run()});
-let cleared=null;$("clear").onclick=()=>{if(cleared){$("answer").value=cleared.a;$("source").value=cleared.s;cleared=null;$("clear").textContent="Clear";run();return}cleared={a:$("answer").value,s:$("source").value};$("answer").value="";$("source").value="";document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));try{localStorage.removeItem("secondlook-last")}catch(e){}$("clear").textContent="Undo clear";run();$("answer").focus()};
-$("swap").onclick=()=>{const t=$("answer").value;$("answer").value=$("source").value;$("source").value=t;run();toast("Swapped")};
+document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{resetClear();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed",x===b));const x=samples[b.dataset.sample];$("answer").value=x.a;$("source").value=x.s;$("spot").innerHTML=SPOT[b.dataset.sample];filter="all";run()});
+let cleared=null;function resetClear(){cleared=null;$("clear").textContent="Clear"}
+$("clear").onclick=()=>{if(cleared&&!$("answer").value&&!$("source").value){$("answer").value=cleared.a;$("source").value=cleared.s;resetClear();run();return}
+ if(!$("answer").value.trim()&&!$("source").value.trim()){toast("Both fields are already empty.");return}
+ cleared={a:$("answer").value,s:$("source").value};$("answer").value="";$("source").value="";document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));try{localStorage.removeItem("secondlook-last")}catch(e){}$("clear").textContent="Undo clear";run();$("answer").focus()};
+$("swap").onclick=()=>{resetClear();const t=$("answer").value;$("answer").value=$("source").value;$("source").value=t;run();toast("Swapped")};
 $("copy").onclick=async()=>{if(stale){toast("Inputs changed. Check again first.");return}if(!last)run();if(!last)return;try{await navigator.clipboard.writeText(report());toast("Report copied")}catch(e){toast("Copy blocked by browser")}};
 $("download").onclick=()=>{if(stale){toast("Inputs changed. Check again first.");return}if(!last)run();if(!last)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report()],{type:"text/markdown"}));a.download="secondlook-report.md";a.click();URL.revokeObjectURL(a.href);toast("Report downloaded")};
-document.querySelectorAll("[data-paste]").forEach(b=>b.onclick=async()=>{try{$(b.dataset.paste).value=await navigator.clipboard.readText();run()}catch(e){toast("Paste blocked. Use Ctrl+V.")}});
+document.querySelectorAll("[data-paste]").forEach(b=>b.onclick=async()=>{try{const t=await navigator.clipboard.readText(),cap=capFor(b.dataset.paste);$(b.dataset.paste).value=t.slice(0,cap);resetClear();run();if(t.length>cap)toast("Pasted the first "+cap.toLocaleString("en")+" characters only")}catch(e){toast("Paste blocked. Use Ctrl+V.")}});
 document.querySelectorAll("[data-upload]").forEach(b=>b.onclick=()=>{uploadTarget=b.dataset.upload;$("file").click()});
-$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$(uploadTarget).value=t.slice(0,200000);run();toast("Loaded "+f.name)})};
+const capFor=id=>id==="answer"?MAXA:MAXS;
+function loadFile(f,id){if(!f)return;const cap=capFor(id);f.slice(0,cap*4).text().then(t=>{const trimmed=t.length>cap;$(id).value=t.slice(0,cap);resetClear();run();toast(trimmed?"Loaded "+f.name+" (first "+cap.toLocaleString("en")+" characters only)":"Loaded "+f.name)}).catch(()=>toast("Could not read that file"))}
+$("file").onchange=e=>{loadFile(e.target.files[0],uploadTarget);e.target.value=""};
 [["pane-a","answer"],["pane-s","source"]].forEach(([pane,id])=>{const el=$(pane);
  el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag")});
  el.addEventListener("dragleave",()=>el.classList.remove("drag"));
  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag");const f=e.dataTransfer.files[0];
-  if(f)f.text().then(t=>{$(id).value=t.slice(0,200000);run();toast("Loaded "+f.name)})})});
-let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{counts();markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  loadFile(f,id)})});
+let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{if(cleared)resetClear();counts();markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
  if($("auto").checked){clearTimeout(timer);timer=setTimeout(run,450)}}));
 $("auto").addEventListener("change",()=>{if(!$("auto").checked&&last&&($("answer").value+"\u0000"+$("source").value)!==lastInput)markStale();if($("auto").checked&&stale)run()});
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run(true);
@@ -1069,14 +1123,14 @@ const ROUNDS=[
 {tag:"Legal",source:"Contract summary: The agreement runs for 12 months. Early cancellation is not permitted. Late payment incurs a penalty and the deadline is strict.",q:"Which promise is not in the contract?",opts:["The agreement runs for 12 months.","Early cancellation is not permitted.","Cancel within 90 days for a full refund.","Late payment incurs a penalty."],ans:2,why:"There is no 90-day refund. Early cancellation is not permitted at all."},
 {tag:"Actors",source:"Payment record: Alice paid Bob $50 for the repair. The receipt was issued on Friday.",q:"Same words, reversed people. Spot it.",opts:["Alice paid Bob $50.","The payment was for the repair.","The receipt was issued on Friday.","Bob paid Alice $50."],ans:3,why:"Bob and Alice swapped places. Word overlap alone would miss it."},
 {tag:"Indonesian",source:"Info pendaftaran: Biaya pendaftaran Rp99.000. Pendaftaran ditutup hari Jumat. Peserta menerima sertifikat.",q:"Which line changes paid into free?",opts:["Biaya pendaftaran Rp99.000.","Biaya pendaftaran gratis.","Pendaftaran ditutup hari Jumat.","Peserta menerima sertifikat."],ans:1,why:"Gratis contradicts the Rp99.000 fee in the source."},
-{tag:"Clean or trap?",source:"Library notice: The library opens at 9am and closes at 6pm. Members may borrow three books for two weeks.",q:"Final round. Which line is invented?",opts:["The library opens at 9am.","Members may borrow three books.","Books may be kept for two weeks.","Nothing here is invented."],ans:3,why:"Every line matches. Knowing when not to accuse is part of the skill."}];
+{tag:"Clean or trap?",source:"Library notice: The library opens at 9am and closes at 6pm. Members may borrow three books for two weeks.",q:"Which line is invented, if any?",opts:["The library opens at 9am.","Members may borrow three books.","Books may be kept for two weeks.","Nothing here is invented."],ans:3,why:"Every line matches. Knowing when not to accuse is part of the skill."}];
 const LEVELS=[[0,"Rookie Spotter"],[250,"Sharp Eye"],[700,"Lie Hunter"],[1200,"Source Whisperer"],[2000,"Human Firewall"]];
 let save={xp:0,best:0,badges:[]};try{save={...save,...JSON.parse(localStorage.getItem("secondlook-game")||"{}")}}catch(e){}
 let order=[],round=0,score=0,lives=3,streak=0,bestStreak=0,correct=0,timeLeft=10,timer=null,locked=true,sound=true,audio=null,lastAward={},advance=null,gameToken=0;const ROUND_SECONDS=10;
 const persist=()=>{try{localStorage.setItem("secondlook-game",JSON.stringify(save))}catch(e){}};
 function level(){let cur=LEVELS[0],next=null;for(const l of LEVELS){if(save.xp>=l[0])cur=l;else{next=l;break}}return{cur,next}}
 function hud(){$("hud-score").textContent=score;$("hud-best").textContent=Math.max(save.best,score);
- $("hud-lives").innerHTML="<em>"+"●".repeat(Math.max(0,lives))+"</em>"+"○".repeat(Math.max(0,3-lives));
+ $("hud-lives").innerHTML='<span aria-hidden="true"><em>'+"●".repeat(Math.max(0,lives))+"</em>"+"○".repeat(Math.max(0,3-lives))+'</span><span class="sr-only">'+lives+" of 3 lives left</span>";
  const{cur,next}=level(),idx=LEVELS.indexOf(cur);$("hud-level").textContent="Level "+(idx+1)+" · "+cur[1];$("hud-xp").textContent=save.xp;
  $("xp-fill").style.width=(next?Math.min(100,(save.xp-cur[0])/(next[0]-cur[0])*100):100)+"%"}
 function toastReward(title,sub){const t=$("reward-toast");t.innerHTML=title+"<small>"+sub+"</small>";t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
@@ -1096,26 +1150,29 @@ function confetti(n){if(reduced)return;const c=$("confetti"),x=c.getContext("2d"
  const t0=performance.now();(function frame(t){x.clearRect(0,0,c.width,c.height);let alive=false;
   for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<c.height+30)alive=true;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
   if(alive&&t-t0<3600)requestAnimationFrame(frame);else x.clearRect(0,0,c.width,c.height)})(t0)}
+function announceGame(msg){const el=$("game-live");if(el)el.textContent=msg}
 function intro(){clearInterval(timer);clearTimeout(advance);gameToken++;locked=true;score=0;lives=3;streak=0;hud();
  stage.innerHTML=`<div class="game-intro"><h3>Can you catch the AI lying?</h3>
  <p>Read the source, then tap the invented line. Faster answers earn more. Three correct in a row starts a streak bonus. You have three lives.</p>
  <div class="game-actions"><button class="game-start" id="game-start">Start the hunt</button>
- <button class="game-ghost" id="sound-toggle">Sound: ${sound?"on":"off"}</button>
+ <button class="game-ghost" id="sound-toggle" aria-pressed="${sound}">Sound: ${sound?"on":"off"}</button>
  <a class="game-ghost" href="#check" style="text-decoration:none">Skip to checker</a></div>
  <div class="rules"><span><b>6</b> rounds</span><span><b>10s</b> each</span><span><b>+20</b> per streak</span><span>Badges stay saved here</span></div></div>`;
- $("game-start").onclick=start;$("sound-toggle").onclick=e=>{sound=!sound;e.target.textContent="Sound: "+(sound?"on":"off");if(sound)beep(true)}}
+ $("game-start").onclick=start;$("sound-toggle").onclick=e=>{sound=!sound;e.target.textContent="Sound: "+(sound?"on":"off");e.target.setAttribute("aria-pressed",String(sound));if(sound)beep(true)}}
 function start(){order=[...ROUNDS.keys()];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  round=0;score=0;lives=3;streak=0;bestStreak=0;correct=0;results=[];clearTimeout(advance);gameToken++;hud();render()}
 function dots(){return ROUNDS.map((_,i)=>`<i class="${i<round?(results[i]?"done":"miss"):i===round?"now":""}"></i>`).join("")}
 let results=[];
 function render(){const r=ROUNDS[order[round]];locked=false;timeLeft=ROUND_SECONDS;const token=++gameToken;
- stage.innerHTML=`<div class="game-top"><div class="round-dots">${dots()}</div>
+ stage.innerHTML=`<div class="game-top"><div class="round-dots" aria-hidden="true">${dots()}</div>
  <span class="streak-pill ${streak>=2?"on":""}">Streak x${streak}${streak>=2?" · bonus armed":""}</span>
- <div class="timer" id="timer"><span>Round ${round+1}/6 · ${r.tag}</span><div class="timer-track"><i id="timer-fill"></i></div><b id="timer-num">10.0</b></div></div>
+ <div class="timer" id="timer" aria-hidden="true"><span>Round ${round+1}/6 · ${r.tag}</span><div class="timer-track"><i id="timer-fill"></i></div><b id="timer-num">10.0</b></div></div>
  <p class="game-source"><b>Source of truth</b>${r.source}</p><h3 class="game-q">${r.q}</h3>
  <div class="game-options">${r.opts.map((o,i)=>`<button class="game-opt" data-i="${i}"><span class="key">${"ABCD"[i]}</span>${o}</button>`).join("")}</div>
  <div class="game-feedback" id="feedback"><span>Tap the invented line. Keys A–D work too.</span></div>`;
  stage.querySelectorAll(".game-opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+ announceGame("Round "+(round+1)+" of "+ROUNDS.length+". "+r.tag+". "+r.q+" Source: "+r.source);
+ const firstOpt=stage.querySelector(".game-opt");if(firstOpt)firstOpt.focus({preventScroll:true});
  clearInterval(timer);let lastTick=performance.now();
  timer=setInterval(()=>{const now=performance.now();
   if(document.hidden){lastTick=now;return}
@@ -1133,24 +1190,28 @@ function choose(i,btn){if(locked)return;locked=true;clearInterval(timer);const r
   if(timeLeft>=7)badge("Blink and Missed It","Caught a lie with 7 seconds to spare.");
  }else{streak=0;lives--;beep(false);if(navigator.vibrate)navigator.vibrate([60,40,60])}
  hud();const fb=$("feedback");
- fb.innerHTML=`<span class="feedback-badge ${ok?"":"no"}">${ok?"✓":"!"}</span><span><b>${ok?"Caught it. +"+gained+" points.":i<0?"Time. The lie escaped.":"That one was true."}</b> ${r.why}</span>`;
+ fb.innerHTML=`<span class="feedback-badge ${ok?"":"no"}" aria-hidden="true">${ok?"✓":"!"}</span><span><b>${ok?"Caught it. +"+gained+" points.":i<0?"Time. The lie escaped.":"That one was true."}</b> ${r.why}</span>`;
+ announceGame(fb.textContent+" "+lives+" of 3 lives left. Score "+score+".");
+ fb.setAttribute("tabindex","-1");fb.focus({preventScroll:true});
  const token=gameToken;clearTimeout(advance);
  advance=setTimeout(()=>{if(token!==gameToken)return;round++;if(lives<=0||round>=ROUNDS.length)finish();else render()},ok?1350:2100)}
 function rank(){return score>=900?"Human Firewall":score>=700?"Lie Hunter":score>=450?"Sharp Eye":"Rookie Spotter"}
-function finish(){clearInterval(timer);clearTimeout(advance);const isBest=score>save.best;if(isBest)save.best=score;
+function finish(){clearInterval(timer);clearTimeout(advance);const played=results.filter(x=>x!==undefined).length;const isBest=score>save.best;if(isBest)save.best=score;
  if(correct===ROUNDS.length)badge("Perfect Hunt","All six invented lines caught.");
  if(score>=700)badge("Lie Hunter","Scored 700 or more in one hunt.");
  persist();hud();beep(correct>=4);if(correct>=4)confetti(correct===6?220:140);
  const allBadges=["On Fire","Blink and Missed It","Perfect Hunt","Lie Hunter","Saboteur","Clean Sweep"];
  stage.innerHTML=`<div class="reward"><div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div>
- <div><p class="eyebrow">Hunt complete${isBest?" · new best":""}</p><h3>${rank()}</h3>
- <p>You caught <b style="color:var(--paper)">${correct} of 6</b> invented lines, scored <b style="color:var(--paper)">${score}</b>, and built a best streak of <b style="color:var(--paper)">${bestStreak}</b>. ${correct===6?"Nothing got past you.":"The checker below catches the ones that nearly did."}</p>
+ <div><p class="eyebrow">Hunt complete${isBest?" · new best":""}</p><h3 tabindex="-1" id="reward-title">${rank()}</h3>
+ <p>You caught <b style="color:var(--paper)">${correct} of ${played}</b> invented lines, scored <b style="color:var(--paper)">${score}</b>, and built a best streak of <b style="color:var(--paper)">${bestStreak}</b>. ${correct===6?"Nothing got past you.":"The checker below catches the ones that nearly did."}</p>
  <div class="badges">${allBadges.map(b=>`<span class="badge ${save.badges.includes(b)?"":"locked"}">${save.badges.includes(b)?"★ ":""}${b}</span>`).join("")}</div>
  <div class="game-actions"><button class="game-start" id="again">Play again</button>
  <button class="game-ghost" id="boss">Boss level: fool the checker</button>
  <button class="game-ghost" id="copy-score">Copy my result</button></div></div></div>`;
+ announceGame("Hunt complete. Rank "+rank()+". You caught "+correct+" of "+played+" invented lines and scored "+score+".");
+ const rt=$("reward-title");if(rt)rt.focus({preventScroll:true});
  $("again").onclick=start;
- $("copy-score").onclick=async e=>{const txt=`I scored ${score} on SecondLook's 60-second Lie Hunt (${correct}/6 lies caught, rank: ${rank()}). Try it: https://secondlook-lunox3.vercel.app/#play`;
+ $("copy-score").onclick=async e=>{const txt=`I scored ${score} on SecondLook's 60-second Lie Hunt (${correct}/${played} lies caught, rank: ${rank()}). Try it: https://secondlook-lunox3.vercel.app/#play`;
   try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied. Send it to a friend."}catch(_){e.target.textContent=txt}};
  $("boss").onclick=()=>{const a=$("answer"),s=$("source");if(!a||!s)return;
   a.value="Alice paid Bob $50 and the setup fee is waived. The drug is safe for children and sales rose by 10%.";
