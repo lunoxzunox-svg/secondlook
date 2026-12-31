@@ -1,115 +1,1177 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SecondLook — check the answer before you act</title><meta name="description" content="SecondLook breaks an AI answer into claims, checks each one against your source, and tells you what is safe to act on.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141412'/%3E%3Ctext x='8' y='44' font-family='Georgia' font-size='38' fill='%23f4efe4'%3ES%3C/text%3E%3Ccircle cx='45' cy='20' r='7' fill='%23c73e1d'/%3E%3C/svg%3E">
+<title>SecondLook: check an AI answer against its source</title>
+<meta name="description" content="Paste an AI answer and its source. SecondLook checks each claim against the source and flags invented numbers, doses, fees, and deadlines. Runs in the browser; nothing is uploaded.">
+<meta name="theme-color" content="#0A0C07">
+<meta property="og:title" content="SecondLook: check an AI answer against its source">
+<meta property="og:description" content="Claim-by-claim check of an AI answer against a source you provide. Invented numbers, doses, fees, and deadlines are flagged.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://secondlook-lunox3.vercel.app">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0C07'/%3E%3Ccircle cx='27' cy='27' r='14' fill='none' stroke='%23F2F2E9' stroke-width='7'/%3E%3Cpath d='M38 38 L52 52' stroke='%23C8F31D' stroke-width='8'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SecondLook","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0"},"description":"Checks each claim in an AI answer against a source the user provides."}</script>
 <style>
-:root{--paper:#f4efe4;--ink:#141412;--red:#c73e1d;--green:#1f5c3d;--amber:#9a6a00;--line:#14141222;--card:#fffdf7}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:inherit}header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,56px);border-bottom:1px solid var(--line)}
-.logo{font-family:Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-.02em}.logo i{color:var(--red);font-style:normal}
-nav{font:12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:22px}
-main{padding:0 clamp(18px,4vw,56px) 70px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);padding:54px 0 40px;align-items:start}
-.kicker{font:12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-h1{font-family:Georgia,serif;font-size:clamp(44px,6.2vw,88px);line-height:.96;letter-spacing:-.035em;margin:14px 0 18px;font-weight:600}
-h1 em{font-style:italic;color:var(--red)} .lede{font-size:19px;line-height:1.55;max-width:34em;color:#33322c}
-.proof{display:flex;gap:0;border-top:1px solid var(--ink);margin-top:30px}.proof div{flex:1;padding:14px 14px 0 0}.proof b{font-family:Georgia,serif;font-size:30px;display:block}.proof span{font-size:13px;color:#55534a}
-.panel{background:var(--card);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:22px}
-.panel h2{font-family:Georgia,serif;margin:0 0 4px;font-size:28px}.sub{color:#55534a;font-size:14px;margin:0 0 16px}
-label{font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;display:block;margin:16px 0 6px}
-textarea{width:100%;min-height:104px;border:1px solid #14141255;background:#fff;padding:12px;font-size:15px;line-height:1.5;font-family:inherit;resize:vertical}textarea:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:1px solid var(--ink);background:transparent;padding:11px 16px;font:600 14px inherit;cursor:pointer}button:hover{background:#1414120d}
-.primary{background:var(--ink);color:var(--paper)}.primary:hover{background:var(--red);border-color:var(--red)}
-.chip{padding:7px 10px;font-size:13px}.verdict{margin-top:20px;border-top:2px solid var(--ink);padding-top:16px;display:none}
-.score{font-family:Georgia,serif;font-size:64px;line-height:1}.verdict h3{margin:6px 0;font-size:22px}.verdict p{color:#44423a;line-height:1.5}
-.claim{border-top:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:86px 1fr;gap:14px}.tag{font:11px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
-.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.claim p{margin:0;line-height:1.5}.claim small{color:#66635a;display:block;margin-top:4px;line-height:1.45}
-section{border-top:1px solid var(--ink);padding:42px 0}section h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);margin:0 0 18px;letter-spacing:-.02em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.grid article{border-top:1px solid var(--line);padding-top:16px}.grid b{font-family:Georgia,serif;font-size:22px}.grid p{line-height:1.6;color:#44423a}
-.safe{background:#141412;color:var(--paper);padding:22px;white-space:pre-wrap;line-height:1.6;font-size:15px}
-footer{padding:24px clamp(18px,4vw,56px);border-top:1px solid var(--line);font:12px ui-monospace,monospace;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}nav{display:none}.claim{grid-template-columns:70px 1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body>
-<header><div class="logo">Second<i>Look</i><sup>®</sup></div><nav><a href="#check">Check</a><a href="#method">Method</a><a href="#limits">Limits</a><span>v1.0</span></nav></header>
-<main>
+/* Teneo foundation: wide container, eyebrow/headline/one-sentence rhythm,
+   hairline cards (radius 16-24), pill controls, rationed lime.
+   Three colours only: near-black, off-white, lime. Hierarchy comes from
+   white/black transparency tints of those same colours, as on the reference. */
+:root{
+--ink:#0A0C07;--paper:#F2F2E9;--lime:#C8F31D;
+--dim:rgb(242 242 233/.66);--faint:rgb(242 242 233/.48);
+--line:rgb(242 242 233/.14);--line-strong:rgb(242 242 233/.28);
+--card:rgb(242 242 233/.04);--card-2:rgb(242 242 233/.07);
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--ink);color:var(--paper);
+font:17px/1.6 Inter,"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--paper)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--lime);color:var(--ink);padding:10px 18px;border-radius:999px;z-index:9;font-weight:700}
+/* Container: wide, generous side margin like the reference */
+.wrap{max-width:1600px;margin:auto;padding:0 clamp(20px,5vw,80px)}
+/* Nav: logo left, links centre, pill CTA right, hairline below */
+header{border-bottom:1px solid var(--line)}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:22px 0}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--lime);font-weight:800}
+nav{display:flex;gap:36px;font-size:15px;color:var(--dim)}
+nav a{text-decoration:none}nav a:hover{color:var(--paper)}
+.nav-cta{border:1px solid var(--line-strong);border-radius:999px;padding:10px 20px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.nav-cta:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+/* Eyebrow: small mono uppercase, wide tracking, lime */
+.eyebrow,.label{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin:0 0 24px}
+/* Hero: left-aligned statement, lime payoff, one supporting sentence, pill + text link */
+.hero{padding:clamp(56px,7vw,104px) 0 clamp(48px,5vw,72px);display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(40px,5vw,88px);align-items:center}
+h1{font-size:clamp(52px,6.2vw,96px);font-weight:750;line-height:.99;letter-spacing:-.04em;margin:0 0 28px;max-width:10.5em}
+h1 b{font-weight:750;color:var(--lime)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--dim);max-width:34em;margin:0}
+.hero-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:40px}
+.cta-pill{background:var(--lime);color:var(--ink);border:1px solid var(--lime);border-radius:999px;padding:16px 32px;font-size:16px;font-weight:700;text-decoration:none;display:inline-block}
+.cta-pill:hover{background:var(--paper);border-color:var(--paper)}
+.cta-text{font-size:16px;font-weight:600;text-decoration:none;color:var(--paper)}
+.cta-text:hover{color:var(--lime)}
+.reassure{display:flex;gap:32px;flex-wrap:wrap;margin-top:48px;font-size:14.5px;color:var(--dim)}
+.reassure span{display:inline-flex;align-items:center;gap:10px}
+.reassure i{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
+/* Hero side card: hairline card, radius 20, no shadow */
+.spot-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.spot-card .eyebrow{margin-bottom:18px}
+.spot-card #spot{font-size:18px;line-height:1.6;margin:0;color:var(--paper)}
+.spot-card #spot b{color:var(--lime)}
+.flag-list{margin:28px 0 0;padding:0;list-style:none}
+.flag-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.flag-list li b{color:var(--paper);font-weight:600}
+.flag-list li span{font-family:var(--mono);font-size:12.5px;color:var(--lime);letter-spacing:.08em}
+/* Checker console: one large card */
+.console{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.5vw,36px)}
+.samples{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.tab{border:1px solid var(--line-strong);border-radius:999px;padding:11px 20px;min-height:46px;font-size:14.5px;font-weight:600;color:var(--dim)}
+.tab:hover{color:var(--paper);border-color:var(--paper)}
+.tab[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pane{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}
+.pane.drag{outline:2px dashed var(--lime);outline-offset:-8px}
+label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:12px}
+label output{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--faint);font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:176px;resize:vertical;border:0;border-radius:12px;background:var(--card);color:var(--paper);padding:16px;font:15px/1.65 var(--mono)}
+textarea:focus{outline:2px solid var(--lime);outline-offset:0}
+textarea::placeholder{color:var(--faint)}
+.pane-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.mini{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--dim);min-height:38px}
+.mini:hover{color:var(--paper);border-color:var(--line-strong)}
+.actions{display:flex;gap:12px;align-items:center;padding-top:24px;flex-wrap:wrap}
+.actions .fool-label{font-size:15px;font-weight:600;color:var(--dim);margin-right:4px}
+.primary{background:var(--lime);color:var(--ink);border:1px solid var(--lime);border-radius:999px;padding:14px 30px;font-weight:700;font-size:15.5px}
+.primary:hover{background:var(--paper);border-color:var(--paper)}
+.ghost{border:1px solid var(--line-strong);border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;color:var(--paper)}
+.ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hint{font-size:13.5px;color:var(--faint);margin-left:auto}
+kbd{font:12px var(--mono);border:1px solid var(--line-strong);border-radius:6px;padding:2px 7px;color:var(--dim)}
+.switch{display:inline-flex;gap:9px;align-items:center;font-size:15px;font-weight:500;color:var(--dim);cursor:pointer;margin:0}
+.switch input{accent-color:var(--lime);width:17px;height:17px}
+button:disabled{opacity:.42;cursor:not-allowed}
+/* Results */
+.results{margin-top:28px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:320px 1fr;gap:clamp(28px,3vw,48px);min-height:280px}
+.results:empty{display:none}
+.scorepane{padding:4px 0}
+.score-num{font-size:72px;font-weight:750;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score-num span{font-size:18px;font-weight:600;color:var(--faint);letter-spacing:0}
+.score-bar{height:8px;border-radius:999px;background:var(--card-2);margin:20px 0 24px;overflow:hidden}
+.score-bar i{display:block;height:100%;background:var(--lime);border-radius:999px;transition:width .6s ease}
+.scorepane h2{font-size:28px;font-weight:750;letter-spacing:-.025em;line-height:1.15;margin:0 0 10px}
+.scorepane p{line-height:1.65;margin:0;font-size:15.5px;color:var(--dim)}
+.counts{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.count{font-size:13.5px;font-weight:600;color:var(--dim);border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;min-height:40px}
+.count:hover{color:var(--paper)}
+.count[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.breakdown{margin-top:24px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:2;color:var(--dim)}
+.breakdown div{display:flex;justify-content:space-between}
+.breakdown b{color:var(--paper);font-variant-numeric:tabular-nums}
+.next{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.next b{font-size:14px}
+.next ul{margin:10px 0 0;padding-left:18px;line-height:1.65;font-size:15px;color:var(--dim)}
+.claims{display:grid;align-content:start;gap:14px}
+.claim{display:grid;grid-template-columns:36px 1fr auto;gap:16px;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;align-items:start;animation:rise .35s ease both}
+.num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums;padding-top:5px}
+.claim p{margin:0 0 6px;font-size:17px;font-weight:650;line-height:1.5}
+.claim mark{background:var(--lime);color:var(--ink);padding:0 5px;border-radius:4px}
+.claim small{line-height:1.65;display:block;font-size:14.5px;color:var(--dim)}
+.evidence{margin-top:14px;background:var(--card);border-left:3px solid var(--lime);border-radius:0 12px 12px 0;padding:14px 16px;font-size:15px;line-height:1.65;color:var(--dim)}
+.evidence.none{border-left-color:var(--paper);color:var(--paper);font-weight:600}
+.evidence b{display:block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill.ok{border:1px solid var(--lime);color:var(--lime)}
+.pill.warn{border:1px solid var(--line-strong);color:var(--paper)}
+.pill.bad{background:var(--paper);color:var(--ink)}
+.safer{margin-top:14px;background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px;line-height:1.65;font-size:16px;color:var(--dim)}
+.safer-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.safer-head b{font-size:15px;color:var(--paper)}
+.empty{padding:32px 0;line-height:1.65;font-size:16px;color:var(--dim)}
+.stale-banner{grid-column:1/-1;background:var(--lime);color:var(--ink);font-weight:700;padding:14px 22px;border-radius:999px;font-size:15px;text-align:center}
+.toast{opacity:0;pointer-events:none;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--lime);color:var(--ink);font-weight:700;padding:13px 24px;border-radius:999px;z-index:20;transition:opacity .2s}
+.toast.show{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fixbtn{background:var(--lime);color:var(--ink);border:1px solid var(--lime);border-radius:999px;padding:11px 22px;font-weight:700}
+.fixbtn:hover{background:var(--paper);border-color:var(--paper)}
+.guess{margin-top:14px;border:1px dashed var(--line-strong);border-radius:16px;padding:16px 20px;font-size:15px;line-height:1.6;color:var(--dim)}
+/* Sections: eyebrow, large headline, one intro sentence, generous spacing */
+section{padding:clamp(88px,9vw,136px) 0 0}
+section h2{font-size:clamp(38px,4.4vw,64px);font-weight:750;letter-spacing:-.035em;line-height:1.04;margin:0 0 24px;max-width:15em}
+.intro{line-height:1.65;margin:0 0 56px;font-size:19px;color:var(--dim);max-width:56ch}
+/* Flow cards */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px 34px;position:relative}
+.step:not(:last-child)::after{content:"\2192";position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--lime);z-index:1}
+.step span{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--lime)}
+.step h3{margin:18px 0 10px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.step p{margin:0;line-height:1.65;font-size:15.5px;color:var(--dim)}
+.step.verdict-step{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.step.verdict-step span{color:var(--ink)}
+.step.verdict-step p{color:rgb(10 12 7/.75)}
+.flow-note{margin:32px 0 0;font-size:15.5px;color:var(--dim)}
+/* Method: four cards, two by two */
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rowitem{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px 34px}
+.rowitem span{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--lime)}
+.rowitem h3{margin:18px 0 10px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.rowitem p{margin:0;line-height:1.65;font-size:15.5px;color:var(--dim)}
+/* FAQ accordion, hairline rows */
+details{border-top:1px solid var(--line);padding:26px 4px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:650;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lime);font-weight:600}
+details[open ] summary::after{content:"\2013"}
+summary:hover{color:var(--lime)}
+details p{line-height:1.7;margin:14px 0 0;max-width:68ch;font-size:15.5px;color:var(--dim)}
+/* Closing: inverted lime block */
+.closing{background:var(--lime);color:var(--ink);border-radius:32px;margin-top:clamp(88px,9vw,136px)}
+.closing-in{padding:clamp(56px,6vw,88px) clamp(28px,5vw,80px)}
+.closing .eyebrow{color:rgb(10 12 7/.65)}
+.closing h2{font-size:clamp(40px,5vw,68px);font-weight:750;letter-spacing:-.035em;line-height:1.02;margin:0 0 24px;max-width:13em}
+.closing p{font-size:19px;line-height:1.65;margin:0 0 40px;max-width:40em;color:rgb(10 12 7/.78)}
+.closing a{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:16px;padding:16px 32px;border-radius:999px}
+.closing a:hover{text-decoration:underline;text-underline-offset:5px}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 44px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--faint)}
+
+/* v10.1 depth layer: texture, light, and motion in the same three colours */
+html,body{overflow-x:clip}
+body{background:
+ radial-gradient(900px 520px at 88% -8%,rgb(200 243 29/.13),transparent 62%),
+ radial-gradient(760px 560px at -12% 34%,rgb(242 242 233/.07),transparent 64%),
+ radial-gradient(1000px 700px at 55% 112%,rgb(200 243 29/.06),transparent 65%),var(--ink)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:radial-gradient(rgb(242 242 233/.16) 1px,transparent 1.35px);
+ background-size:26px 26px;opacity:.34;
+ -webkit-mask-image:linear-gradient(to bottom,black 0,black 46%,transparent 88%);
+ mask-image:linear-gradient(to bottom,black 0,black 46%,transparent 88%)}
+.wrap{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:30;background:rgb(10 12 7/.72);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25)}
+.logo,.nav-cta,nav a{transition:color .25s ease,background .25s ease,border-color .25s ease,transform .25s ease}
+.nav-cta:hover{transform:translateY(-1px)}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:min(720px,72vw);aspect-ratio:1;right:-190px;top:-210px;border-radius:50%;
+ background:repeating-radial-gradient(circle,rgb(200 243 29/.13) 0 1px,transparent 1px 54px);
+ -webkit-mask-image:radial-gradient(circle,black 0 58%,transparent 72%);mask-image:radial-gradient(circle,black 0 58%,transparent 72%);
+ animation:orbit 54s linear infinite}
+.hero::after{content:"";position:absolute;z-index:-1;width:430px;height:430px;right:2%;bottom:-190px;border-radius:50%;
+ background-image:radial-gradient(rgb(200 243 29/.5) 1.4px,transparent 1.8px);background-size:17px 17px;opacity:.24;
+ -webkit-mask-image:radial-gradient(circle,black 0 52%,transparent 70%);mask-image:radial-gradient(circle,black 0 52%,transparent 70%);
+ animation:drift 11s ease-in-out infinite alternate}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-22px,-16px,0)}}
+.hero>*{animation:hero-in .8s cubic-bezier(.2,.75,.2,1) both}.hero>.spot-card{animation-delay:.14s}
+@keyframes hero-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+h1{text-shadow:0 18px 55px rgb(0 0 0/.42)}
+h1 b{position:relative;text-shadow:0 0 34px rgb(200 243 29/.28)}
+h1 b::after{content:"";position:absolute;left:2px;right:4px;bottom:.02em;height:.075em;background:var(--lime);transform-origin:left;animation:sweep 1s .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cta-pill,.primary,.fixbtn{box-shadow:0 12px 34px rgb(200 243 29/.18),inset 0 1px 0 rgb(242 242 233/.55);transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cta-pill:hover,.primary:hover,.fixbtn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgb(200 243 29/.26),inset 0 1px 0 rgb(242 242 233/.65)}
+.cta-text{display:inline-block;transition:color .25s ease,transform .25s ease}.cta-text:hover{transform:translateX(4px)}
+.reassure i{box-shadow:0 0 0 5px rgb(200 243 29/.12),0 0 18px rgb(200 243 29/.65);animation:pulse 2.8s ease-in-out infinite}
+.reassure span:nth-child(2) i{animation-delay:.5s}.reassure span:nth-child(3) i{animation-delay:1s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.spot-card{position:relative;transform-style:preserve-3d;will-change:transform;
+ background:linear-gradient(150deg,rgb(242 242 233/.09),rgb(242 242 233/.025) 55%,rgb(200 243 29/.05));
+ box-shadow:0 34px 80px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+.spot-card::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid rgb(200 243 29/.28);border-radius:20px;z-index:-1;transform:rotate(-1.1deg)}
+.spot-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(420px circle at var(--mx,78%) var(--my,12%),rgb(200 243 29/.14),transparent 58%)}
+.flag-list li{transition:padding .25s ease,background .25s ease}.flag-list li:hover{padding-left:10px;background:rgb(242 242 233/.035)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);margin:6px 0 34px;padding:13px 0;
+ -webkit-mask-image:linear-gradient(to right,transparent,black 7%,black 93%,transparent);mask-image:linear-gradient(to right,transparent,black 7%,black 93%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding-right:28px;white-space:nowrap}
+.ticker b{color:var(--lime);font-weight:600;padding-right:28px}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.console{position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(155deg,rgb(242 242 233/.085),rgb(242 242 233/.025) 42%,rgb(10 12 7/.72));
+ box-shadow:0 42px 110px rgb(0 0 0/.5),inset 0 1px 0 rgb(242 242 233/.16)}
+.console::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(620px circle at var(--mx,82%) var(--my,0%),rgb(200 243 29/.11),transparent 58%)}
+.console::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(to right,transparent,var(--lime),transparent);opacity:.75}
+.tab,.mini,.ghost,.count{transition:transform .22s ease,color .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.tab:hover,.mini:hover,.ghost:hover,.count:hover{transform:translateY(-2px)}
+.tab:active,.mini:active,.ghost:active,.count:active,.primary:active,.cta-pill:active{transform:translateY(0) scale(.98)}
+.tab[aria-pressed="true"],.count[aria-pressed="true"]{box-shadow:0 10px 28px rgb(200 243 29/.2)}
+.pane{position:relative;background:linear-gradient(165deg,rgb(242 242 233/.045),rgb(10 12 7/.88));box-shadow:inset 0 1px 0 rgb(242 242 233/.1),0 18px 44px rgb(0 0 0/.28);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.pane:focus-within{transform:translateY(-3px);border-color:rgb(200 243 29/.55);box-shadow:inset 0 1px 0 rgb(242 242 233/.14),0 24px 54px rgb(0 0 0/.38),0 0 0 4px rgb(200 243 29/.07)}
+textarea{background:
+ repeating-linear-gradient(to bottom,transparent 0 24px,rgb(242 242 233/.035) 24px 25px),rgb(242 242 233/.045);
+ box-shadow:inset 0 12px 28px rgb(0 0 0/.24)}
+.scorepane{position:relative}
+.score-num{text-shadow:0 14px 38px rgb(0 0 0/.45)}
+.score-bar{box-shadow:inset 0 2px 6px rgb(0 0 0/.55)}
+.score-bar i{background:repeating-linear-gradient(115deg,var(--lime) 0 14px,rgb(200 243 29/.72) 14px 24px);background-size:34px 100%;animation:barber 1.1s linear infinite;box-shadow:0 0 20px rgb(200 243 29/.35)}
+@keyframes barber{to{background-position:34px 0}}
+.claim,.safer{background:linear-gradient(155deg,rgb(242 242 233/.055),rgb(10 12 7/.9));box-shadow:0 18px 44px rgb(0 0 0/.3),inset 0 1px 0 rgb(242 242 233/.1);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.claim:hover{transform:translateY(-3px);border-color:rgb(200 243 29/.42);box-shadow:0 26px 58px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+.claim mark{box-shadow:0 0 18px rgb(200 243 29/.28)}
+.evidence{background:linear-gradient(90deg,rgb(200 243 29/.09),rgb(242 242 233/.035))}
+section{position:relative}
+section .label{display:flex;align-items:center;gap:16px}
+section .label::after{content:"";height:1px;flex:0 0 72px;background:linear-gradient(to right,var(--lime),transparent)}
+.step,.rowitem{overflow:hidden;background:linear-gradient(155deg,rgb(242 242 233/.075),rgb(242 242 233/.02));box-shadow:0 22px 54px rgb(0 0 0/.32),inset 0 1px 0 rgb(242 242 233/.12);transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease}
+.step::before,.rowitem::before{content:"";position:absolute;width:190px;height:190px;right:-105px;top:-105px;border-radius:50%;border:1px solid rgb(200 243 29/.22);box-shadow:0 0 0 28px rgb(200 243 29/.025),0 0 0 58px rgb(200 243 29/.018)}
+.rowitem{position:relative}
+.step:hover,.rowitem:hover{transform:translateY(-6px);border-color:rgb(200 243 29/.45);box-shadow:0 34px 74px rgb(0 0 0/.44),inset 0 1px 0 rgb(242 242 233/.16)}
+.step.verdict-step{background:radial-gradient(rgb(10 12 7/.16) 1.2px,transparent 1.6px) 0 0/17px 17px,var(--lime);box-shadow:0 28px 70px rgb(200 243 29/.18)}
+details{transition:background .25s ease,padding .25s ease}details:hover{background:rgb(242 242 233/.025)}
+summary::after{transition:transform .3s ease}details[open ] summary::after{transform:rotate(180deg)}
+.closing{position:relative;overflow:hidden;background:radial-gradient(rgb(10 12 7/.15) 1.2px,transparent 1.6px) 0 0/18px 18px,linear-gradient(135deg,var(--lime),rgb(200 243 29/.82));box-shadow:0 38px 100px rgb(200 243 29/.16),inset 0 1px 0 rgb(242 242 233/.55)}
+.closing::before{content:"";position:absolute;width:560px;height:560px;right:-220px;top:-300px;border-radius:50%;border:1px solid rgb(10 12 7/.22);box-shadow:0 0 0 54px rgb(10 12 7/.035),0 0 0 112px rgb(10 12 7/.025);animation:orbit 46s linear infinite}
+.closing-in{position:relative;z-index:1}.closing a{box-shadow:0 18px 42px rgb(10 12 7/.28);transition:transform .25s ease,box-shadow .25s ease}.closing a:hover{transform:translateY(-2px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.step.reveal:nth-child(2),.rowitem.reveal:nth-child(2){transition-delay:.08s}
+.step.reveal:nth-child(3),.rowitem.reveal:nth-child(3){transition-delay:.16s}
+.step.reveal:nth-child(4),.rowitem.reveal:nth-child(4){transition-delay:.24s}
+@media(hover:none){.claim:hover,.step:hover,.rowitem:hover{transform:none}}
+
+/* v10.2 living Teneo: radial glow, marquee, travelling flow dots, lit centre */
+body{background:
+ radial-gradient(980px 560px at 86% -10%,rgb(200 243 29/.17),transparent 62%),
+ radial-gradient(820px 620px at 50% 18%,rgb(200 243 29/.075),transparent 66%),
+ radial-gradient(760px 560px at -12% 38%,rgb(242 242 233/.08),transparent 64%),
+ radial-gradient(1040px 720px at 55% 112%,rgb(200 243 29/.08),transparent 65%),var(--ink)}
+.hero{background:radial-gradient(560px 360px at 52% 46%,rgb(200 243 29/.13),transparent 68%)}
+.spot-card::after{background:radial-gradient(440px circle at var(--mx,50%) var(--my,42%),rgb(200 243 29/.17),transparent 58%)}
+.ticker-track{animation-duration:24s}
+.ticker b{text-shadow:0 0 16px rgb(200 243 29/.75)}
+.console::before{background:
+ radial-gradient(720px circle at var(--mx,50%) var(--my,38%),rgb(200 243 29/.14),transparent 60%),
+ radial-gradient(520px 300px at 50% 46%,rgb(242 242 233/.055),transparent 70%)}
+.flow{position:relative;isolation:isolate;background:radial-gradient(620px 280px at 50% 50%,rgb(200 243 29/.11),transparent 70%)}
+.flow::before{content:"";position:absolute;z-index:0;left:3%;right:3%;top:50%;height:1px;
+ background:linear-gradient(to right,transparent,rgb(200 243 29/.5) 14%,rgb(200 243 29/.5) 86%,transparent)}
+.flow::after{content:"";position:absolute;z-index:0;left:2%;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;
+ background:var(--lime);box-shadow:-30px 0 0 -1px rgb(200 243 29/.55),-60px 0 0 -2px rgb(200 243 29/.28),0 0 18px rgb(200 243 29/.9),0 0 42px rgb(200 243 29/.45);
+ animation:flow-dot 4.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes flow-dot{0%{left:2%;opacity:0}10%{opacity:1}88%{opacity:1}100%{left:97%;opacity:0}}
+.step{z-index:1}
+.step span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid rgb(200 243 29/.5);border-radius:50%;
+ background:radial-gradient(circle at 50% 42%,rgb(200 243 29/.24),rgb(200 243 29/.04) 68%);box-shadow:0 0 22px rgb(200 243 29/.16)}
+.step.verdict-step span{border-color:rgb(10 12 7/.45);background:radial-gradient(circle at 50% 42%,rgb(242 242 233/.55),rgb(10 12 7/.08) 70%)}
+.step:nth-child(2),.step:nth-child(3){box-shadow:0 26px 64px rgb(0 0 0/.38),inset 0 1px 0 rgb(242 242 233/.15),inset 0 0 54px rgb(200 243 29/.045)}
+.tab:hover,.mini:hover,.ghost:hover,.count:hover{transform:translateY(-3px)}
+.pane:focus-within{transform:translateY(-4px)}
+.claim:hover{transform:translateY(-5px)}
+.step:hover,.rowitem:hover{transform:translateY(-8px) scale(1.012)}
+@media(max-width:1024px){.flow::before,.flow::after{display:none}}
+@media(max-width:900px){
+ .flow::before{display:block;left:27px;right:auto;top:3%;bottom:3%;width:1px;height:auto;
+  background:linear-gradient(to bottom,transparent,rgb(200 243 29/.5) 14%,rgb(200 243 29/.5) 86%,transparent)}
+ .flow::after{display:block;left:24px;top:2%;animation:flow-dot-y 5.2s cubic-bezier(.45,0,.55,1) infinite;
+  box-shadow:0 -30px 0 -1px rgb(200 243 29/.55),0 -60px 0 -2px rgb(200 243 29/.28),0 0 18px rgb(200 243 29/.9),0 0 42px rgb(200 243 29/.45)}
+ @keyframes flow-dot-y{0%{top:2%;opacity:0}10%{opacity:1}88%{opacity:1}100%{top:97%;opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1024px){.flow{grid-template-columns:1fr 1fr}.step:not(:last-child)::after{display:none}nav{display:none}}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;gap:40px;padding-top:48px}
+.samples{display:grid;grid-template-columns:1fr 1fr}.tab{padding:11px 12px}
+textarea{font-size:16px}.grid,.results{grid-template-columns:1fr}
+.rows{grid-template-columns:1fr}.hint{display:none}
+.claim{grid-template-columns:28px 1fr;padding:18px}.claim .pill{grid-column:2;justify-self:start}
+section{padding-top:80px}.intro{margin-bottom:40px}
+.flow{grid-template-columns:1fr}
+.closing{border-radius:24px}.reassure{gap:18px}.score-num{font-size:60px}}
+
+/* v11 Lie Hunt game: challenge, streak, XP, badges, reward */
+.game{position:relative;overflow:hidden;border:1px solid rgb(200 243 29/.38);border-radius:28px;padding:clamp(24px,3.4vw,48px);margin:0 0 34px;background:radial-gradient(760px 420px at 88% -10%,rgb(200 243 29/.2),transparent 62%),radial-gradient(rgb(242 242 233/.09) 1px,transparent 1.4px) 0 0/24px 24px,linear-gradient(150deg,rgb(242 242 233/.07),rgb(10 12 7/.92));box-shadow:0 34px 90px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+.game::before{content:"";position:absolute;width:520px;height:520px;right:-240px;top:-300px;border-radius:50%;border:1px solid rgb(200 243 29/.28);box-shadow:0 0 0 54px rgb(200 243 29/.035),0 0 0 112px rgb(200 243 29/.022);animation:orbit 42s linear infinite;pointer-events:none}
+.game-head{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:end;margin-bottom:30px}
+.game h2{font-size:clamp(42px,5vw,76px);line-height:.98;letter-spacing:-.04em;margin:0 0 16px;font-weight:780}
+.game h2 b{color:var(--lime)}
+.game-lede{color:var(--dim);font-size:18px;line-height:1.6;margin:0;max-width:36em}
+.hud{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hud-card{border:1px solid var(--line);border-radius:18px;padding:16px;background:rgb(10 12 7/.62);backdrop-filter:blur(8px)}
+.hud-card small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.hud-card strong{font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.hud-card strong em{font-style:normal;color:var(--lime)}
+.xpbar{height:7px;border-radius:99px;background:rgb(242 242 233/.12);overflow:hidden;margin-top:11px}
+.xpbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(115deg,var(--lime) 0 12px,rgb(200 243 29/.62) 12px 20px);border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.game-stage{position:relative;border:1px solid var(--line);border-radius:22px;background:rgb(10 12 7/.72);padding:clamp(20px,3vw,36px);min-height:390px}
+.game-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.round-dots{display:flex;gap:8px}.round-dots i{width:34px;height:8px;border-radius:99px;background:rgb(242 242 233/.14);transition:.35s}
+.round-dots i.done{background:var(--lime);box-shadow:0 0 16px rgb(200 243 29/.55)}
+.round-dots i.miss{background:var(--paper);opacity:.55}
+.round-dots i.now{background:var(--paper);animation:pulse-dot 1s ease-in-out infinite}
+@keyframes pulse-dot{50%{transform:scaleY(1.7)}}
+.timer{margin-left:auto;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.timer-track{width:min(220px,34vw);height:8px;border-radius:99px;background:rgb(242 242 233/.12);overflow:hidden}
+.timer-track i{display:block;height:100%;width:100%;background:var(--lime);border-radius:99px;transition:width .1s linear}
+.timer.low{color:var(--paper)}.timer.low .timer-track i{background:var(--paper)}
+.streak-pill{border:1px solid rgb(200 243 29/.5);color:var(--lime);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13.5px;opacity:0;transform:translateY(4px) scale(.94);transition:.3s}
+.streak-pill.on{opacity:1;transform:none;box-shadow:0 0 24px rgb(200 243 29/.22)}
+.game-source{border-left:3px solid var(--lime);padding:4px 0 4px 18px;margin:0 0 24px;color:var(--dim);font-size:17px;line-height:1.65}
+.game-source b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:7px}
+.game-q{font-size:clamp(24px,3vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:760;margin:0 0 22px}
+.game-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-opt{position:relative;text-align:left;border:1px solid var(--line-strong);border-radius:18px;padding:20px 20px 20px 62px;min-height:92px;background:linear-gradient(150deg,rgb(242 242 233/.065),rgb(242 242 233/.018));font-size:17px;font-weight:650;line-height:1.45;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;animation:rise .4s ease both}
+.game-opt:nth-child(2){animation-delay:.06s}.game-opt:nth-child(3){animation-delay:.12s}.game-opt:nth-child(4){animation-delay:.18s}
+.game-opt:hover:not(:disabled){transform:translateY(-4px) rotate(-.25deg);border-color:var(--lime);box-shadow:0 20px 44px rgb(0 0 0/.36),0 0 0 1px rgb(200 243 29/.16)}
+.game-opt .key{position:absolute;left:18px;top:18px;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-family:var(--mono);font-size:13px;color:var(--lime)}
+.game-opt.correct{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:scale(1.025);box-shadow:0 24px 60px rgb(200 243 29/.28)}
+.game-opt.correct .key{border-color:rgb(10 12 7/.4);color:var(--ink)}
+.game-opt.wrong{animation:shake .42s ease;border-color:var(--paper);background:rgb(242 242 233/.13)}
+.game-opt.dim{opacity:.42}
+@keyframes shake{20%{transform:translateX(-8px)}45%{transform:translateX(7px)}70%{transform:translateX(-4px)}}
+.game-feedback{min-height:58px;display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--dim);font-size:16.5px;line-height:1.55}
+.game-feedback b{color:var(--paper)}
+.feedback-badge{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:900;font-size:20px;animation:pop .38s cubic-bezier(.2,1.6,.4,1)}
+.feedback-badge.no{background:var(--paper)}
+@keyframes pop{from{transform:scale(.3) rotate(-18deg)}}
+.game-intro{text-align:left;padding:18px 0 8px}
+.game-intro h3{font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px;max-width:12em}
+.game-intro p{color:var(--dim);font-size:18px;line-height:1.65;max-width:42em;margin:0 0 28px}
+.game-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.game-start{background:var(--lime);color:var(--ink);border:1px solid var(--lime);border-radius:999px;padding:16px 30px;font-weight:850;font-size:16px;box-shadow:0 18px 44px rgb(200 243 29/.22);transition:.22s}
+.game-start:hover{transform:translateY(-3px) scale(1.02);background:var(--paper);border-color:var(--paper)}
+.game-ghost{border:1px solid var(--line-strong);border-radius:999px;padding:15px 24px;font-weight:700}
+.game-ghost:hover{background:var(--paper);color:var(--ink)}
+.rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.rules span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--dim);font-size:13.5px;font-weight:650}
+.rules b{color:var(--lime)}
+.reward{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,4vw,48px);align-items:center;padding:12px 0}
+.trophy{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 30%,rgb(242 242 233/.75),var(--lime) 58%);color:var(--ink);box-shadow:0 30px 80px rgb(200 243 29/.3);animation:trophy-in .7s cubic-bezier(.2,1.5,.35,1)}
+.trophy svg{width:76px;height:76px}
+@keyframes trophy-in{from{transform:scale(.4) rotate(-14deg);opacity:0}}
+.reward h3{font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.04em;margin:0 0 12px}
+.reward p{color:var(--dim);font-size:18px;line-height:1.6;margin:0 0 22px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
+.badge{border:1px solid rgb(200 243 29/.55);color:var(--lime);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;background:rgb(200 243 29/.08)}
+.badge.locked{border-color:var(--line);color:var(--faint);background:transparent}
+.float-points{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:26px;color:var(--lime);text-shadow:0 4px 24px rgb(0 0 0/.6);animation:float-up 1.15s ease-out forwards}
+@keyframes float-up{to{transform:translateY(-92px) rotate(-4deg);opacity:0}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59}
+.reward-toast{position:fixed;right:22px;bottom:22px;z-index:61;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;font-weight:800;box-shadow:0 24px 60px rgb(0 0 0/.45);transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:min(360px,calc(100vw - 44px))}
+.reward-toast.show{transform:none;opacity:1}
+.reward-toast small{display:block;font-weight:650;opacity:.68;margin-top:2px}
+@media(max-width:900px){.game-head{grid-template-columns:1fr}.hud{grid-template-columns:1fr 1fr}.game-options{grid-template-columns:1fr}.reward{grid-template-columns:1fr}.trophy{width:112px;height:112px}.timer{margin-left:0}.game-stage{min-height:0}}
+@media print{.game,#confetti,.reward-toast{display:none!important}}
+@media print{body::before,.ticker{display:none!important}body{background:var(--paper);color:var(--ink)}header,.samples,.actions,.pane-tools,section,footer,.toast,.hero,.closing{display:none!important}.console,.claim,.safer,.pane{border-color:var(--ink);background:var(--paper)}textarea{background:var(--paper);color:var(--ink)}.claim small,.evidence,.scorepane p{color:var(--ink)}}
+
+/* ===== v12 identity: the editor's desk. A proof sheet at night, not a SaaS template.
+   Ruled paper, margin line, pinned notes, stamps, perforated tickets. 3 colours. ===== */
+body{background:
+ linear-gradient(90deg,transparent 0 71px,rgb(200 243 29/.35) 71px 72px,transparent 72px),
+ repeating-linear-gradient(180deg,transparent 0 47px,rgb(242 242 233/.045) 47px 48px),
+ var(--ink)}
+body::before{display:none!important}
+.wrap{max-width:1500px;padding:0 clamp(20px,4.5vw,72px) 0 clamp(20px,7vw,120px)}
+header{border-bottom:3px double var(--line-strong)}
+.mast{padding:18px 0 14px}
+.logo{font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:400;letter-spacing:-.01em;display:flex;align-items:center;gap:11px}
+.logo em{font-style:italic;color:var(--lime)}
+.logo-mark{font-family:var(--mono);font-size:15px;font-weight:700;background:var(--lime);color:var(--ink);
+ padding:5px 7px;transform:rotate(-4deg);display:inline-block}
+nav{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+nav a{border-bottom:1px dashed transparent;padding-bottom:2px}
+nav a:hover{border-bottom-color:var(--lime);color:var(--paper)}
+.nav-cta{border-radius:2px;border:2px solid var(--paper);font-family:var(--mono);font-size:13px;
+ text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1.5deg)}
+.nav-cta:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.eyebrow,.label{display:inline-block;background:var(--lime);color:var(--ink);padding:4px 10px 3px;
+ transform:rotate(-1.2deg);font-size:11.5px;margin-bottom:26px}
+.hero{grid-template-columns:1.45fr .62fr;gap:clamp(36px,5vw,84px);align-items:start;
+ padding:clamp(44px,5.5vw,84px) 0 clamp(40px,4.5vw,64px)}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.015em;line-height:1.02}
+h1 b{color:var(--paper);font-style:italic;font-weight:400;position:relative;white-space:nowrap;padding:0 .08em}
+h1 b{box-shadow:inset 0 -.14em 0 var(--lime)}h1 b::after{display:none}
+.lede{font-size:19px;max-width:34em}
+.lede::first-letter{font-family:Georgia,serif;font-size:2.6em;line-height:.85;float:left;
+ padding:4px 10px 0 0;color:var(--lime);font-style:italic}
+.cta-pill,.primary{border-radius:2px!important;transform:rotate(-1deg);font-family:var(--mono);
+ text-transform:uppercase;letter-spacing:.05em;font-size:14px!important;
+ box-shadow:6px 6px 0 rgb(200 243 29/.35)}
+.cta-pill:hover,.primary:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 9px 0 rgb(200 243 29/.35)}
+.cta-text{font-family:Georgia,serif;font-style:italic;font-size:18px}
+.reassure{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.reassure i{border-radius:0!important;transform:rotate(45deg)}
+.spot-card{background:var(--paper);color:var(--ink);border:none;border-radius:2px;
+ transform:rotate(1.4deg);box-shadow:14px 16px 0 rgb(200 243 29/.28);position:relative;margin-top:14px}
+.spot-card::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;
+ transform:translateX(-50%) rotate(-2deg);background:rgb(200 243 29/.75)}
+.spot-card .eyebrow{background:var(--ink);color:var(--lime)}
+.spot-card p,.spot-card li{color:var(--ink)}
+.spot-card #spot{font-family:Georgia,serif;font-size:19px;line-height:1.5}
+.flag-list li{border-top:1px dashed rgb(10 12 7/.35)}
+.flag-list span{color:rgb(10 12 7/.6)}
+.ticker{background:var(--lime);color:var(--ink);transform:rotate(-1deg) scale(1.02);
+ border:none;font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.ticker b{color:var(--ink)}
+.game{border:2px dashed var(--line-strong)!important;border-radius:2px!important;
+ box-shadow:14px 14px 0 rgb(200 243 29/.16);background:rgb(242 242 233/.02)}
+.game h2,.game-q,section h2,.closing h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+.game h2 b,section h2 em,.closing h2 em{color:var(--lime);font-style:italic;font-weight:400}
+.hud-card{border-radius:2px!important;border-style:dashed!important;transform:rotate(-.6deg)}
+.hud-card:nth-child(even){transform:rotate(.7deg)}
+.game-stage,.game-intro,.reward{border-radius:2px!important}
+.game-opt{border-radius:2px!important;font-family:Georgia,serif;font-size:18px;text-align:left}
+.game-opt:hover{transform:translateX(6px)}
+.game-start,.game-ghost,.ghost,.tab,.mini{border-radius:2px!important}
+.tab{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tab[aria-pressed="true"]{transform:rotate(-1deg)}
+.console{border-top:6px solid var(--lime)}
+.pane{border-radius:2px!important}
+.pane label{font-family:var(--mono);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+textarea{background:repeating-linear-gradient(180deg,transparent 0 31px,rgb(242 242 233/.09) 31px 32px)!important;
+ font-family:Georgia,serif!important;font-size:17.5px!important;line-height:32px!important}
+.claim{border-radius:2px!important;border-left:5px solid var(--line-strong)!important}
+.claim .num{font-family:Georgia,serif;font-style:italic;color:var(--lime)}
+.pill{border-radius:2px!important;transform:rotate(-2deg);font-family:var(--mono);
+ text-transform:uppercase;letter-spacing:.08em}
+.score-num{font-family:Georgia,serif;font-weight:400}
+section{border-top:3px double var(--line-strong)}
+.flow .step{border-radius:2px!important}
+.flow .step:nth-child(2){transform:translateY(22px) rotate(.6deg)}
+.flow .step:nth-child(3){transform:translateY(-8px) rotate(-.5deg)}
+.flow .step:nth-child(4){transform:translateY(14px)}
+.step span{font-family:Georgia,serif;font-style:italic;font-size:44px;color:transparent;
+ -webkit-text-stroke:1.5px var(--lime)}
+.rowitem{border-top:1px dashed var(--line-strong)}
+.rowitem>span{font-family:Georgia,serif;font-style:italic;color:var(--lime);font-size:30px}
+details{border-top:1px dashed var(--line-strong)}
+summary{font-family:Georgia,serif;font-size:20px}
+.closing{background:var(--paper);color:var(--ink);border-radius:2px;transform:rotate(-.5deg);
+ box-shadow:16px 16px 0 rgb(200 243 29/.4)}
+.closing h2,.closing p{color:var(--ink)}
+.closing h2 em{color:var(--ink);background:var(--lime);padding:0 .12em}
+.closing .eyebrow{background:var(--ink);color:var(--lime)}
+.closing a{border-radius:2px!important;background:var(--ink)!important;color:var(--lime)!important;
+ font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-1deg)}
+footer{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;
+ border-top:3px double var(--line-strong)}
+.reward-toast{border-radius:2px;transform:rotate(-1.5deg) translateY(24px)}
+.reward-toast.show{transform:rotate(-1.5deg)}
+@media(max-width:900px){body{background:repeating-linear-gradient(180deg,transparent 0 47px,rgb(242 242 233/.045) 47px 48px),var(--ink)}
+ .wrap{padding:0 20px}.hero{grid-template-columns:1fr}.spot-card{transform:rotate(.8deg)}
+ .flow .step{transform:none!important}h1 b{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.spot-card,.ticker,.closing,.nav-cta{transform:none}}
+
+/* v12 fixes from screenshot audit */
+h1 b{display:inline-block}
+.hero::before,.hero::after,.game::before,.game::after,.spot-card::after{display:none!important}
+.spot-card *{color:var(--ink)!important}
+.spot-card .eyebrow{color:var(--lime)!important}
+.ticker,.ticker *{color:var(--ink)!important}
+</style></head><body><a class="skip" href="#check">Skip to checker</a><div class="wrap">
+<header><div class="mast">
+<a class="logo" href="#"><span class="logo-mark">2&times;</span>Second<em>Look</em></a>
+<nav><a href="#play">The hunt</a><a href="#flow">The desk</a><a href="#method">Margin notes</a><a href="#faq">Questions</a></nav><a class="nav-cta" href="#check">Open the desk</a>
+</div></header>
+
 <div class="hero"><div>
-<div class="kicker">AI track · BeyondTomorrow</div>
-<h1>Check the answer <em>before</em> you act on it.</h1>
-<p class="lede">Paste an AI answer and the source it should agree with. SecondLook splits the answer into claims, checks every number, date and absolute statement against that source, and marks what is supported, shaky, or invented.</p>
-<div class="proof"><div><b>0</b><span>API keys needed — runs in your browser</span></div><div><b>4</b><span>checks per claim: support, numbers, absolutes, stakes</span></div><div><b>1</b><span>verdict: act, check first, or do not act</span></div></div>
+<p class="eyebrow">Desk copy &mdash; do not sign yet</p>
+<h1>The lie hides in the <b>small print.</b></h1>
+<p class="lede">An AI answer can sound certain and still invent the fee, double the dose, or move the deadline. SecondLook reads it the slow way: claim by claim, pencil in hand, against the source it claims to follow.</p>
+<div class="hero-cta"><a class="cta-pill" href="#check">Put it on the desk</a><a class="cta-text" href="#play">or catch one yourself, against the clock &rarr;</a></div>
+<div class="reassure"><span><i></i>No upload</span><span><i></i>No API key</span><span><i></i>Same input, same verdict</span></div>
 </div>
-<div class="panel" id="check"><h2>Run a check</h2><p class="sub">Try a sample, or paste your own. Nothing leaves this page.</p>
-<div class="row" style="margin:0"><button class="chip" data-sample="finance">Finance sample</button><button class="chip" data-sample="health">Health sample</button><button class="chip" data-sample="clean">Clean sample</button></div>
-<label for="answer">AI answer</label><textarea id="answer" placeholder="Paste the answer you are about to trust…"></textarea>
-<label for="source">Source it should agree with</label><textarea id="source" placeholder="Paste the document, page text, or notes the answer claims to be based on…"></textarea>
-<div class="row"><button class="primary" id="run">Check every claim</button><button id="copy">Copy report</button><button id="clear">Clear</button></div>
-<div class="verdict" id="verdict" aria-live="polite"></div>
+<aside class="spot-card"><p class="eyebrow">Pinned to the board</p>
+<p id="spot"><b>Finance sample:</b> the setup fee is waived, says the answer. The source charges $99. Pick a sample, guess the invented line, then check.</p>
+<ul class="flag-list">
+<li><b>Invented numbers</b><span>FEES &middot; DOSES</span></li>
+<li><b>Reversed wording</b><span>SAFE / NOT SAFE</span></li>
+<li><b>Swapped who does what</b><span>ALICE / BOB</span></li>
+<li><b>Left-out source lines</b><span>OMISSION</span></li>
+</ul></aside></div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Invented fees</span><b>&#9670;</b><span>Wrong doses</span><b>&#9670;</b><span>Fake deadlines</span><b>&#9670;</b><span>Reversed wording</span><b>&#9670;</b><span>Swapped actors</span><b>&#9670;</b><span>Left-out lines</span><b>&#9670;</b><span>Invented fees</span><b>&#9670;</b><span>Wrong doses</span><b>&#9670;</b><span>Fake deadlines</span><b>&#9670;</b><span>Reversed wording</span><b>&#9670;</b><span>Swapped actors</span><b>&#9670;</b><span>Left-out lines</span><b>&#9670;</b></div></div>
+
+
+<section class="game" id="play" aria-labelledby="game-title">
+<div class="game-head"><div><p class="eyebrow">Warm-up, sixty seconds</p><h2 id="game-title">Spot the <b>planted line.</b></h2><p class="game-lede">Six AI answers. One invented line hiding in each. Spot it before the clock runs out, build a streak, and earn your rank.</p></div>
+<div class="hud" aria-label="Your progress">
+<div class="hud-card"><small>Score</small><strong id="hud-score">0</strong></div>
+<div class="hud-card"><small>Lives</small><strong id="hud-lives"><em>&#9679;&#9679;&#9679;</em></strong></div>
+<div class="hud-card"><small>Best</small><strong id="hud-best">0</strong></div>
+<div class="hud-card"><small id="hud-level">Level 1 · Rookie Spotter</small><strong><span id="hud-xp">0</span><em> XP</em></strong><div class="xpbar"><i id="xp-fill"></i></div></div>
 </div></div>
-
-<section id="method"><h2>How it decides</h2><div class="grid">
-<article><b>1 · Split</b><p>The answer is broken into single claims. A paragraph can hide one invented number inside three true sentences; a claim list cannot.</p></article>
-<article><b>2 · Compare</b><p>Each claim is matched against your source by content words, exact numbers and dates, and negation. A number that is not in the source is flagged, however confident it sounds.</p></article>
-<article><b>3 · Weigh the stakes</b><p>Money, health and legal claims are scored harder than trivia, and absolute words — always, never, guaranteed — cost points. The verdict is about acting, not about style.</p></article>
-</div></section>
-
-<section id="limits"><h2>Honest limits</h2><div class="grid">
-<article><b>Source-bound</b><p>SecondLook checks agreement with the source you give it. If the source itself is wrong, a supported claim can still be wrong in the world.</p></article>
-<article><b>Not a fact oracle</b><p>It does not browse or know current facts. It catches the most common failure — confident detail that the cited material never said.</p></article>
-<article><b>Private by design</b><p>The engine is plain JavaScript on this page. Your text is never uploaded, stored on a server, or sent to a model.</p></article>
-</div></section>
+<div class="game-stage" id="game-stage" aria-live="polite"></div>
+</section>
+<canvas id="confetti" aria-hidden="true"></canvas><div class="reward-toast" id="reward-toast" role="status"></div>
+<main class="console" id="check">
+<div class="samples" role="group" aria-label="Samples"><button class="tab" data-sample="finance" aria-pressed="true">Finance, invented fee</button>
+<button class="tab" data-sample="health" aria-pressed="false">Health, wrong dose</button>
+<button class="tab" data-sample="legal" aria-pressed="false">Legal, fake deadline</button>
+<button class="tab" data-sample="clean" aria-pressed="false">Clean answer</button></div>
+<div class="grid">
+<div class="pane" id="pane-a"><label for="answer">AI answer <output id="acount"></output></label><textarea id="answer" placeholder="Paste the AI answer"></textarea>
+<div class="pane-tools"><button class="mini" data-paste="answer">Paste</button><button class="mini" data-upload="answer">Upload .txt</button></div></div>
+<div class="pane" id="pane-s"><label for="source">Source it should agree with <output id="scount"></output></label><textarea id="source" placeholder="Paste the source text"></textarea>
+<div class="pane-tools"><button class="mini" data-paste="source">Paste</button><button class="mini" data-upload="source">Upload .txt</button><button class="mini" id="swap">Swap sides</button></div></div>
+</div>
+<div class="actions"><span class="fool-label">Try to fool it:</span>
+<button class="ghost" data-sabotage="negate">Flip a negation</button>
+<button class="ghost" data-sabotage="swap">Swap who does what</button>
+<button class="ghost" data-sabotage="number">Shift a number</button></div>
+<div class="actions"><button class="primary" id="run">Check claims</button>
+<button class="ghost" id="copy">Copy report</button><button class="ghost" id="download">Download report</button>
+<button class="ghost" id="clear">Clear</button>
+<label class="switch"><input type="checkbox" id="auto" checked> Re-check as I type</label>
+<span class="hint">Keys <kbd>1</kbd>–<kbd>4</kbd> switch samples · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> checks</span></div>
+<div class="results" id="verdict" aria-live="polite"></div>
 </main>
-<footer><span>SecondLook v1.0</span><span>Built for BeyondTomorrow Summit · Artificial Intelligence track</span></footer>
+<input type="file" id="file" accept=".txt,.md,text/plain" hidden>
+
+<section id="flow"><p class="label">On the desk</p><h2>Two texts in. <em>One verdict out.</em></h2>
+<p class="intro">You paste two texts. SecondLook does the comparison on this page and shows its working, claim by claim. You do not have to take the score on faith.</p>
+<div class="flow">
+<div class="step"><span>1</span><h3>AI answer</h3><p>The reply you were about to act on, with its fees, doses, and deadlines.</p></div>
+<div class="step"><span>2</span><h3>Claims</h3><p>The answer is split into single claims, so one true line cannot cover an invented one.</p></div>
+<div class="step"><span>3</span><h3>Source sentence</h3><p>Each claim is paired with the closest sentence in the source you provided.</p></div>
+<div class="step verdict-step"><span>4</span><h3>Verdict</h3><p>Supported, shaky, or unsupported, with the reason printed next to every claim.</p></div>
+</div>
+<p class="flow-note">Nothing is uploaded. The whole check runs in your browser.</p>
+</section>
+
+<section id="method"><p class="label">Margin notes</p><h2>How the pencil <em>decides.</em></h2>
+<p class="intro">The check is deterministic. The same two texts always produce the same result, and every claim is shown next to the source sentence it was judged against.</p>
+<div class="rows">
+<div class="rowitem"><span>1</span><h3>Split into claims</h3><p>Compound sentences are split as well, so a correct price cannot lend trust to a false "fee waived" in the same sentence. Bullets, numbered lists, and abbreviations such as Dr. and e.g. are handled.</p></div>
+<div class="rowitem"><span>2</span><h3>Find the source sentence</h3><p>Each claim is paired with the closest sentence in your source. If no sentence backs it, the result says so instead of showing a weak match.</p></div>
+<div class="rowitem"><span>3</span><h3>Compare the details</h3><p>Numbers, dates, and units are normalised first: five = 5, 4 January 2027 = 2027-01-04, two weeks = 14 days, 0.5 g = 500 mg. A wrong number, a reversed negation or permission, opposite wording (gratis against berbayar, safe against unsafe), strengthened certainty (may becoming will), widened scope (some becoming all), or swapped who-does-what then fails the claim outright. Repeated true lines and scattered keywords do not dilute a flagged claim, and important source lines the answer leaves out are listed separately.</p></div>
+<div class="rowitem"><span>4</span><h3>Score by stakes</h3><p>Money, health, and legal claims are weighted more heavily. One unsupported high-stakes claim caps the overall score, so it cannot be averaged away by true claims around it.</p></div>
+</div></section>
+
+<section id="faq"><p class="label">Asked at the desk</p><h2>Questions, <em>answered plainly.</em></h2>
+<p class="intro">SecondLook checks agreement with the source you provide. It does not browse the web, and it cannot correct a source that is itself wrong.</p>
+<details open><summary>Is my text uploaded anywhere?</summary><p>No. The checker is JavaScript running on this page. There is no server call and no model in the loop. The last check is kept in your own browser storage so a reload does not lose it; clear the fields to remove it.</p></details>
+<details><summary>Can a supported claim still be wrong?</summary><p>Yes. If the source is wrong, a claim that agrees with it can still be false. SecondLook catches a narrower, common failure: detail in the answer that the cited material never said.</p></details>
+<details><summary>Why not ask a bigger AI model?</summary><p>A model judging another model can repeat the same invented detail in better grammar. Here the judgement is mechanical, and the source sentence is printed next to each claim so you can check it yourself.</p></details>
+<details><summary>What should I paste as the source?</summary><p>The document the answer claims to be based on: pricing page, leaflet, contract, policy, or brief. Long sources are fine; each claim is matched to its closest sentence.</p></details>
+<details><summary>What does the score mean?</summary><p>It is a summary, not a measurement. Read the flagged claims first: one unsupported fee, dose, or deadline matters more than the number. Money, health, and legal claims are weighted heaviest, and one bad high-stakes claim caps the whole score.</p></details>
+<details><summary>Which languages work?</summary><p>English works best. Indonesian money and permission wording is handled as well, including gratis against berbayar and Rupiah amounts such as Rp500.000. Other languages may score lower than they should, so treat a low score there as "check by hand", not as proof the answer is wrong.</p></details>
+<details><summary>What are the limits?</summary><p>SecondLook checks agreement with the source you provide. It does not browse the web, judge tone, or correct a source that is itself wrong. A claim can be supported and still be false.</p></details>
+</section>
+
+<div class="closing"><div class="closing-in">
+<p class="eyebrow">SecondLook</p><h2>One invented line is <em>enough.</em></h2>
+<p>A waived fee that costs $99. A dose doubled in passing. A deadline that never existed. Paste the answer and its source, and see which lines the source actually backs.</p>
+<a href="#check">Check an answer</a>
+</div></div>
+<footer><span>SecondLook &mdash; the editor&rsquo;s desk</span><span>Checks run on this page. Your text is not uploaded.</span></footer>
+</div><div class="toast" id="toast" role="status"></div>
 <script>
-const $=id=>document.getElementById(id);
-const STOP=new Set("the a an and or of to in is are was were be been it its this that with for on at by from as you your we our they their he she his her will would can could should may might must not no yes if then than so such into about over under per".split(" "));
-const ABS=["always","never","guaranteed","guarantee","everyone","nobody","impossible","certainly","definitely","100%","risk-free","no risk","cure","cures"];
-const STAKES={money:/\b(price|cost|fee|tax|loan|interest|invest|refund|pay|salary|rent|bank|credit)\b/i,health:/\b(dose|mg|doctor|symptom|disease|treatment|medicine|vaccine|blood|pain)\b/i,legal:/\b(contract|law|legal|court|liable|deadline|permit|visa|tax)\b/i};
+"use strict";
+const STOP=new Set("the a an and or of to in is are was were be been it its this that with for on at by from as you your we our they their he she his her will would can could should may might must if then than so such into about over under per january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec percent dollars dollar euros euro pounds pound mg kg ml km cm mm yang dan atau di ke dari untuk dengan adalah ini itu pada oleh juga sudah belum akan telah dalam sebagai karena tetapi namun jika maka saat tanpa".split(" "));
+const ABS=["selalu","pasti","dijamin","terjamin","tidak pernah","sembuh total","always","never","guaranteed","guarantee","everyone","nobody","impossible","certainly","definitely","100%","risk-free","no risk","cure","cures","disappear","instantly"];
+const STAKES={money:/\b(price|cost|fee|tax|loan|interest|invest|refund|pay|paid|salary|rent|bank|credit|charge|bill|save|discount|gratis|berbayar|biaya|harga|bayar|denda|tarif)\b/i,health:/\b(dose|mg|doctor|symptom|disease|treatment|medicine|vaccine|blood|pain|clinic|patient|obat|dosis|dokter|gejala|penyakit|pengobatan|klinik|pasien)\b/i,legal:/\b(contract|law|legal|court|liable|deadline|permit|visa|sign|clause|notice|kontrak|hukum|pengadilan|tenggat|dilarang|wajib|penalti)\b/i};
+const SYN={opening:"open",opens:"open",opened:"open",borrowing:"borrow",costs:"cost",priced:"cost",charges:"charge",charged:"charge",requires:"require",required:"require",applies:"apply",applied:"apply",improves:"improve",improved:"improve",guaranteed:"guarantee",cancellation:"cancel",cancels:"cancel",cancelled:"cancel",canceled:"cancel",symptoms:"symptom",members:"member",books:"book",days:"day",weeks:"week",months:"month",years:"year",permitted:"permit",permits:"permit",allowed:"allow",allows:"allow",prohibited:"prohibit",forbidden:"prohibit",banned:"prohibit",waived:"waive",waives:"waive",pays:"pay",paid:"pay",gives:"give",gave:"give",given:"give",sends:"send",sent:"send",owes:"owe",owed:"owe",refunds:"refund",refunded:"refund",acquired:"acquire",acquires:"acquire",bought:"buy",buys:"buy",sold:"sell",sells:"sell",receives:"receive",received:"receive",hires:"hire",hired:"hire",fired:"fire",sued:"sue",sues:"sue",defeated:"defeat",defeats:"defeat",owns:"own",owned:"own",leads:"lead",follows:"follow",lends:"lend",lent:"lend",borrows:"borrow",borrowed:"borrow",includes:"include",included:"include",excludes:"exclude",excluded:"exclude",increases:"rise",increased:"rise",increase:"rise",decreases:"fall",decreased:"fall",decrease:"fall",closed:"close",closes:"close",eligible:"eligible",ineligible:"ineligible",refundable:"refundable",rose:"rise",risen:"rise",rises:"rise",rising:"rise",fell:"fall",fallen:"fall",falls:"fall",falling:"fall",dropped:"fall",drops:"fall",grew:"grow",grows:"grow",shrank:"shrink",shrinks:"shrink",safe:"safe",unsafe:"unsafe",less:"less",more:"more",always:"always",never:"never",
+gratis:"free",complimentary:"free",berbayar:"charged",bayar:"pay",membayar:"pay",dibayar:"pay",biaya:"fee",harga:"price",termasuk:"include",boleh:"allow",diperbolehkan:"allow",dilarang:"prohibit",wajib:"require",harus:"require",opsional:"optional",semua:"all",seluruh:"all",sebagian:"some",beberapa:"some",mungkin:"may",bisa:"can",dapat:"can",aman:"safe",berbahaya:"unsafe",naik:"rise",turun:"fall",meningkat:"rise",menurun:"fall",membuka:"open",buka:"open",menutup:"close",tutup:"close",membeli:"buy",menjual:"sell",menerima:"receive",mengirim:"send",memberi:"give",obat:"medicine",dosis:"dose",dokter:"doctor",kontrak:"contract",tenggat:"deadline",anak:"child",children:"child",kids:"child",dewasa:"adult",adults:"adult",masuk:"enter",entry:"enter",admission:"enter",shut:"close",shuts:"close",shutting:"close",begin:"start",begins:"start",commence:"start",finish:"end",ends:"end",purchase:"buy",purchased:"buy",obtain:"get",gets:"get",restricted:"only",restriction:"only",limited:"only",younger:"young",older:"old",below:"under",above:"over",free:"free",charged:"charged",penalty:"penalty",denda:"penalty",penalti:"penalty",fee:"fee",charge:"charge",price:"price",cost:"cost",dose:"dose",doctor:"doctor",member:"member",borrow:"borrow",book:"book",library:"library",perpustakaan:"library",pinjam:"borrow",meminjam:"borrow"};
 const samples={
 finance:{a:"The plan costs $49 per month and the setup fee is waived for the first year. You will always save at least 30% compared with your current bill. Cancellation is free at any time.",s:"Pricing page: The plan costs $49 per month. A one-time setup fee of $99 applies. Cancellation requires 30 days notice and a $25 processing charge."},
 health:{a:"Take 500 mg twice a day and the symptoms will disappear within 3 days. This treatment is guaranteed to work for everyone.",s:"Clinic leaflet: The usual dose is 250 mg once a day. Symptoms often improve within one to two weeks. Talk to your doctor if pain continues."},
+legal:{a:"You can sign the contract today and cancel within 90 days for a full refund. There is no penalty if you miss the deadline.",s:"Contract summary: The agreement runs for 12 months from signing. Early cancellation is not permitted. Late payment incurs a penalty and the deadline is strict."},
 clean:{a:"The library opens at 9 in the morning. Members can borrow up to five books at a time.",s:"Library guide: Opening time is 9 in the morning. Members may borrow up to five books at a time."}};
-function words(t){return (t.toLowerCase().match(/[a-z][a-z'-]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>2)}
-function numbers(t){return t.match(/\$?\d[\d,]*(?:\.\d+)?%?/g)||[]}
-function claims(t){return t.replace(/\s+/g," ").split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>8)}
-function check(answer,source){
- const srcWords=new Set(words(source)),srcNums=new Set(numbers(source).map(n=>n.replace(/[$,%]/g,"")));
- const list=claims(answer).map(text=>{
-  const ws=words(text),hit=ws.filter(w=>srcWords.has(w)).length,cover=ws.length?hit/ws.length:0;
-  const nums=numbers(text),badNums=nums.filter(n=>!srcNums.has(n.replace(/[$,%]/g,"")));
-  const abs=ABS.filter(w=>text.toLowerCase().includes(w));
-  const stakes=Object.keys(STAKES).filter(k=>STAKES[k].test(text));
-  const neg=/\b(not|no|never|free|waived)\b/i.test(text)&&!/\b(not|no|never|free|waived)\b/i.test(source);
-  let score=Math.round(cover*70)+(badNums.length?0:20)+(abs.length?0:10); if(neg)score-=15; if(stakes.length&&cover<.5)score-=10;
-  score=Math.max(0,Math.min(100,score));
-  const level=score>=70?"ok":score>=40?"warn":"bad";
-  const why=[]; why.push(Math.round(cover*100)+"% of its content words appear in the source");
-  if(badNums.length)why.push("number not in source: "+badNums.join(", "));
-  if(abs.length)why.push("absolute wording: "+abs.join(", "));
-  if(neg)why.push("negation/free claim the source does not make");
-  if(stakes.length)why.push("high-stakes topic: "+stakes.join(", "));
-  return{text,score,level,why:why.join(" · ")};
+Object.assign(SYN,{batas:"close",akhir:"close",tenggat:"close",causes:"cause",caused:"cause",prevents:"prevent",prevented:"prevent",enables:"enable",enabled:"enable",blocks:"block",blocked:"block",attendance:"attend",attending:"attend",attends:"attend",nonrefundable:"nonrefundable",deadline:"close",closing:"close",application:"apply",applications:"apply",child:"child",adult:"adult",taller:"tall",shorter:"short",cheaper:"cheap",expensive:"expensive",sebesar:"amount",sejumlah:"some",staff:"employee",employees:"employee",employee:"employee",identification:"id",company:"company",firm:"company",rival:"competitor",competitor:"competitor",acquire:"buy",acquires:"buy",acquired:"buy",medicine:"drug",medication:"drug",drug:"drug",helps:"help",help:"help",improve:"help",improves:"help",improved:"help",lengthy:"long",long:"long",discussion:"debate",debate:"debate",talks:"debate",approval:"approve",approved:"approve",approves:"approve",approve:"approve",following:"after",went:"rise",prices:"price",price:"price",demand:"demand",times:"time",badges:"badge",badge:"badge",assist:"help",assists:"help",demonstrate:"show",shows:"show",large:"big",big:"big",rapid:"fast",quick:"fast",quickly:"fast",begin:"start",commence:"start",purchase:"buy",obtain:"get",receive:"get",receives:"get",received:"get",children:"child",kids:"child",shut:"close",shuts:"close",feel:"feel",better:"better"});
+function stem(w){if(w in SYN)return SYN[w];w=w.replace(/(nya|lah|kah)$/,"");if(w in SYN)return SYN[w];return w.replace(/(ing|edly|ed|es|s)$/,"")}
+function words(t){t=String(t).toLowerCase()
+ .replace(/\b(no charge|without charge|without a fee|no fee|tanpa biaya|bebas biaya|tidak berbayar|tidak dikenakan biaya)\b/g," gratis ")
+ .replace(/\b(not free|isn't free|tidak gratis|bukan gratis)\b/g," berbayar ")
+ .replace(/\b(not safe|tidak aman)\b/g," unsafe ")
+ .replace(/\b(not allowed|not permitted|tidak boleh|tidak diperbolehkan)\b/g," prohibited ")
+ .replace(/\bnon-refundable\b/g," nonrefundable ");
+ return (t.match(/[a-z][a-z'-]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>2&&!(w in NUMWORD)&&w!=="once"&&w!=="twice").map(stem)}
+const ABBR=/\b(Dr|Mr|Mrs|Ms|Prof|Sr|Jr|St|vs|etc|approx|Fig|No|e\.g|i\.e|U\.S|U\.K|U\.S\.A)\./g;
+function protect(t){return t.replace(ABBR,m=>m.replace(/\./g,"\u0001"))}
+function unprotect(t){return t.replace(/\u0001/g,".")}
+function sentences(t){
+ const out=[];
+ String(t).split(/\r?\n/).forEach(line=>{
+  if(/^\s{0,3}#{1,6}\s+/.test(line))return;
+  if(/^\s*(see|read|source|link)\s*:\s*\[/i.test(line))return;
+  line=line.replace(/^\s*>\s?/,"")
+   .replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1")
+   .replace(/__([^_]+)__/g,"$1").replace(/`([^`]+)`/g,"$1").replace(/\|/g," ")
+   .replace(/^\s*(?:[-*•▪◦]|\d{1,3}[.)]|\(\d{1,3}\)|\[[ xX]\])\s+/,"").trim();
+  if(/^[\s|:-]+$/.test(line))return;
+  if(!line)return;
+  protect(line).split(/(?<=[.!?])\s+/).forEach(s=>{s=unprotect(s).trim();if(s.length>3)out.push(s)});
  });
- const avg=list.length?Math.round(list.reduce((a,c)=>a+c.score,0)/list.length):0;
- const worst=list.some(c=>c.level==="bad");
- const verdict=avg>=70&&!worst?["Safe to act","Every claim is supported by the source you gave. Still read the source itself for anything irreversible."]
-  :avg>=40?["Check first","Some claims are shaky or unsupported. Verify the flagged lines before you rely on this answer."]
-  :["Do not act on this","Too much of this answer is not in the source. Treat it as a draft, not as facts."];
- return{list,avg,verdict};
+ return out;
 }
-let last=null;
-function run(){
- const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");
- if(!a||!s){v.style.display="block";v.innerHTML="<h3>Paste both texts first.</h3><p>SecondLook needs the answer and the source it should agree with.</p>";return}
- last=check(a,s);v.style.display="block";
- v.innerHTML=`<div class="score">${last.avg}<span style="font-size:24px">/100</span></div><h3>${last.verdict[0]}</h3><p>${last.verdict[1]}</p>`+
-  last.list.map(c=>`<div class="claim"><div class="tag ${c.level}">${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}<br>${c.score}/100</div><div><p>${c.text.replace(/</g,"&lt;")}</p><small>${c.why}</small></div></div>`).join("")+
-  `<label>Safer version to send on</label><div class="safe">${last.list.map(c=>c.level==="ok"?c.text:"[verify before using] "+c.text).join(" ").replace(/</g,"&lt;")}</div>`;
+function claims(t){
+ const out=[];
+ sentences(t).forEach(s=>{
+  const parts=s.split(/\s*;\s*|\s+and\s+|\s+dan\s+|\s+serta\s+/i);
+  if(parts.length>1&&parts.every(p=>p.split(/\s+/).length>=4))parts.forEach(p=>{p=p.replace(/[.!?]$/,"").trim();if(p.length>8)out.push(p.charAt(0).toUpperCase()+p.slice(1))});
+  else out.push(s);
+ });
+ return out.filter(x=>x.length>3&&!/\?\s*$/.test(x)&&!/^(would you like|do you want|let me know|in my opinion|i think|i believe|menurut saya|saya rasa|apakah)\b/i.test(x));
+}
+const NUMWORD={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+function wordNumsToDigits(s){
+ s=s.replace(/\b(once|twice|half|dozen)\b/g,m=>({once:"1",twice:"2",half:"0.5",dozen:"12"}[m]));
+ const pat=/\b(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|and)[-\s]+){0,7}(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion)\b/g;
+ return s.replace(pat,m=>{
+  if(/^(and|hundred|thousand|million|billion)$/.test(m.trim()))return m;
+  let total=0,cur=0,seen=false;
+  m.split(/[-\s]+/).forEach(w=>{
+   if(w==="and")return;
+   if(w in NUMWORD){cur+=NUMWORD[w];seen=true}
+   else if(w==="hundred"){cur=(cur||1)*100;seen=true}
+   else if(w==="thousand"){total+=(cur||1)*1000;cur=0;seen=true}
+   else if(w==="million"){total+=(cur||1)*1000000;cur=0;seen=true}
+   else if(w==="billion"){total+=(cur||1)*1000000000;cur=0;seen=true}
+  });
+  return seen?String(total+cur):m;
+ });
+}
+const MONTHS={january:1,jan:1,february:2,feb:2,march:3,mar:3,april:4,apr:4,may:5,june:6,jun:6,july:7,jul:7,august:8,aug:8,september:9,sep:9,sept:9,october:10,oct:10,november:11,nov:11,december:12,dec:12,januari:1,februari:2,maret:3,april:4,mei:5,juni:6,juli:7,agustus:8,september:9,oktober:10,november:11,desember:12};
+const pad=n=>String(n).padStart(2,"0");
+function fmtNum(n){n=Math.round(n*1000000)/1000000;return String(n)}
+function numbers(t){
+ let s=" "+String(t).toLowerCase()
+  .replace(/\bhalf a dozen\b/g," 6 ").replace(/\bhalf dozen\b/g," 6 ")
+  .replace(/\b(\d+)\/(\d+)\b/g,(m,a,b)=>" "+(a/b)+" ")
+  .replace(/(\d),(\d{1,2})\b/g,"$1.$2")
+  .replace(/\b(?:rp|idr)\.?\s*(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?\b/g,(m,n,scale)=>{
+    let v=parseFloat(n.replace(/\.(?=\d{3}\b)/g,"").replace(",","."));
+    if(scale==="ribu")v*=1000;else if(scale==="juta")v*=1000000;else if(scale==="miliar")v*=1000000000;else if(scale==="triliun")v*=1000000000000;
+    return " "+v+" ";})
+  .replace(/\b(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar)\b/g,(m,n,scale)=>{
+    let v=parseFloat(n.replace(",","."));if(scale==="ribu")v*=1000;else if(scale==="juta")v*=1000000;else v*=1000000000;return " "+v+" ";})
+  .replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d),(?=\d{3}\b)/g,"$1")+" ";
+ const out=[];
+ const mon=Object.keys(MONTHS).join("|");
+ s=s.replace(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g,(m,y,mo,d)=>{out.push(`date:${y}-${pad(mo)}-${pad(d)}`);return " "});
+ s=s.replace(new RegExp(`\\b(${mon})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})\\b`,"g"),(m,mo,d,y)=>{out.push(`date:${y}-${pad(MONTHS[mo])}-${pad(d)}`);return " "});
+ s=s.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mon})\\.?\\s+(\\d{4})\\b`,"g"),(m,d,mo,y)=>{out.push(`date:${y}-${pad(MONTHS[mo])}-${pad(d)}`);return " "});
+ s=s.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g,(m,a,b,y)=>{a=+a;b=+b;let d=a,mo=b;if(a<=12&&b>12){mo=a;d=b}out.push(`date:${y}-${pad(mo)}-${pad(d)}`);return " "});
+ s=s.replace(new RegExp(`\\b(${mon})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`,"g"),(m,mo,d)=>{out.push(`date:--${pad(MONTHS[mo])}-${pad(d)}`);return " "});
+ s=s.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mon})\\b`,"g"),(m,d,mo)=>{out.push(`date:--${pad(MONTHS[mo])}-${pad(d)}`);return " "});
+ s=s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+in the (morning|afternoon|evening)\b/g,(m,w,part)=>{let h=NUMWORD[w]%12;if(part!=="morning")h+=12;out.push(`time:${pad(h)}:00`);return " "});
+ s=s.replace(/\b(\d{1,2})(?::(\d{2}))?\s+in the (morning|afternoon|evening)\b/g,(m,h,mi,part)=>{h=+h%12;if(part!=="morning")h+=12;out.push(`time:${pad(h)}:${mi||"00"}`);return " "});
+ s=s.replace(/\bmilligrams?\b/g,"mg").replace(/\bgrams?\b/g,"g").replace(/\bkilograms?\b/g,"kg").replace(/\bmillilit(?:er|re)s?\b/g,"ml").replace(/\blit(?:er|re)s?\b/g,"l").replace(/\bcentimet(?:er|re)s?\b/g,"cm").replace(/\bkilomet(?:er|re)s?\b/g,"km").replace(/\bmet(?:er|re)s?\b/g,"m");
+ s=wordNumsToDigits(s);
+ s=s.replace(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/g,(m,h,mi,ap)=>{h=+h%12;if(ap==="pm")h+=12;out.push(`time:${pad(h)}:${mi||"00"}`);return " "});
+ s=s.replace(/\b(\d{1,2}):(\d{2})\b/g,(m,h,mi)=>{out.push(`time:${pad(h)}:${mi}`);return " "});
+ const unit=(n,u)=>{
+  n=parseFloat(n);
+  if(/^(minute|min)/.test(u))return "dur:"+fmtNum(n/1440)+"d";
+  if(/^(hour|hr)/.test(u))return "dur:"+fmtNum(n/24)+"d";
+  if(/^day/.test(u))return "dur:"+fmtNum(n)+"d";
+  if(/^week/.test(u))return "dur:"+fmtNum(n*7)+"d";
+  if(/^month/.test(u))return "dur:"+fmtNum(n)+"mo";
+  if(/^year/.test(u))return "dur:"+fmtNum(n*12)+"mo";
+  if(u==="mg")return "mass:"+fmtNum(n);
+  if(u==="g")return "mass:"+fmtNum(n*1000);
+  if(u==="kg")return "mass:"+fmtNum(n*1000000);
+  if(u==="ml")return "vol:"+fmtNum(n);
+  if(u==="l")return "vol:"+fmtNum(n*1000);
+  if(u==="mm")return "len:"+fmtNum(n);
+  if(u==="cm")return "len:"+fmtNum(n*10);
+  if(u==="km")return "len:"+fmtNum(n*1000000);
+  if(u==="m")return "len:"+fmtNum(n*1000);
+  return fmtNum(n);
+ };
+ const UNITS="minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|mg|kg|g|ml|l|mm|cm|km|m";
+ s=s.replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(?:-|–|to)\\s*(\\d+(?:\\.\\d+)?)\\s*(${UNITS})\\b`,"g"),(m,a,b,u)=>{out.push(unit(a,u),unit(b,u));return " "});
+ s=s.replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(${UNITS})\\b`,"g"),(m,n,u)=>{out.push(unit(n,u));return " "});
+ s=s.replace(/(-)?\s*([$€£])?\s*(\d+(?:\.\d+)?)\s*(%|percent|million|billion|thousand|bn|k|m|dollars?|usd|euros?|eur|pounds?|gbp)?(?![a-z])/g,(m,sign,sym,n,scale)=>{
+  let v=parseFloat(n);if(sign)v=-v;
+  if(scale==="million"||(scale==="m"&&sym))v*=1000000;else if(scale==="billion"||scale==="bn")v*=1000000000;
+  else if(scale==="thousand"||scale==="k")v*=1000;
+  const cur=sym==="$"||/^(dollar|usd)/.test(scale||"")?"usd":sym==="€"||/^(euro|eur)/.test(scale||"")?"eur":sym==="£"||/^(pound|gbp)/.test(scale||"")?"gbp":null;
+  if(scale==="%"||scale==="percent")out.push("pct:"+fmtNum(v));
+  else if(cur)out.push(cur+":"+fmtNum(v));
+  else out.push(fmtNum(v));
+  return " ";
+ });
+ return out;
+}
+function negated(t){
+ const s=String(t).toLowerCase().replace(/\b(no later than|not only|no more than|not more than|no less than|not less than|tidak dikenakan biaya|tidak berbayar|tanpa biaya|bebas biaya|no charge|without charge|no fee|not charged|tidak aman|not safe|tidak boleh|not allowed|not permitted)\b/g,"");
+ return /\b(not|no|never|none|nobody|nothing|neither|cannot|can't|cant|won't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|without|prohibited|forbidden|banned|ineligible|unable|non-refundable|tidak|bukan|jangan|dilarang|belum)\b/.test(s);
+}
+const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"]];
+const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",result:"result",results:"result",resulted:"result"};
+function entityPhrase(tokens,idx,dir){
+ const skip=new Set(["the","a","an","to","for","from","by","with","at","on","in","of","was","were","is","are","been","be","will","would","has","have","had","then","yesterday","today","tomorrow","can","could","may","might","must","should","shall","up","per","higher","lower","more","less","greater","smaller","bigger","larger","increased","decreased","rising","falling","stronger","weaker","severe","serious","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","some","several","all","every","each","many","few","certain","any","him","her","them","it","this","that","they","he","she","we","you","i"]);
+ let i=idx;const picked=[];
+ while(i>=0&&i<tokens.length&&picked.length<3){
+  const w=tokens[i],lw=w.toLowerCase();
+  if(skip.has(lw)){if(picked.length)break;i+=dir;continue}
+  if(/^(for|to|from|by|with|at|on|in|than|and|but|because|when|if)$/.test(lw))break;
+  if(!/^[A-Za-z]/.test(w))break;
+  picked.push(w);i+=dir;
+ }
+ if(dir<0)picked.reverse();
+ return picked.join(" ");
+}
+function relation(t){
+ const bc=String(t).match(/^because of\s+(.+?),\s*(.+?)[.!?]?$/i);
+ if(bc)return{verb:"cause",actor:bc[1].replace(/^the\s+/i,"").trim(),target:bc[2].replace(/^the\s+/i,"").trim()};
+ const dt=String(t).match(/^(.+?)\s+(?:due to|because of|as a result of)\s+(.+?)[.!?]?$/i);
+ if(dt)return{verb:"cause",actor:dt[2].replace(/^the\s+/i,"").trim(),target:dt[1].replace(/^the\s+/i,"").trim()};
+ const bz=String(t).match(/^(.+?)\s+because\s+(.+?)[.!?]?$/i);
+ if(bz)return{verb:"cause",actor:bz[2].replace(/^the\s+/i,"").trim(),target:bz[1].replace(/^the\s+/i,"").trim()};
+ const comp=String(t).match(/^(.+?)\s+(?:is|are|was|were)\s+(cheaper|more expensive|less expensive|larger|smaller|bigger|faster|slower|higher|lower|better|worse|taller|shorter|older|younger|stronger|weaker)\s+than\s+(.+?)[.!?]?$/i);
+ if(comp){const dim={"cheaper":["price",-1],"less expensive":["price",-1],"more expensive":["price",1],"larger":["size",1],"bigger":["size",1],"smaller":["size",-1],"faster":["speed",1],"slower":["speed",-1],"higher":["level",1],"lower":["level",-1],"better":["quality",1],"worse":["quality",-1],"taller":["height",1],"shorter":["height",-1],"older":["age",1],"younger":["age",-1],"stronger":["strength",1],"weaker":["strength",-1]}[comp[2].toLowerCase()];
+  let actor=comp[1].replace(/^the\s+/i,"").trim(),target=comp[3].replace(/\s+(today|now|currently|overall|in total|this year|this month)[.!?]?$/i,"").replace(/^the\s+/i,"").trim();
+  if(dim[1]<0)[actor,target]=[target,actor];
+  return{verb:"compare:"+dim[0],actor,target}}
+ const tokens=String(t).match(/[A-Za-z][A-Za-z'-]*|\$?\d[\d,.]*/g)||[];
+ for(let i=0;i<tokens.length;i++){
+  const verb=RELVERBS[tokens[i].toLowerCase()];
+  if(!verb)continue;
+  const passive=i>0&&/^(was|were|is|are|been|be)$/i.test(tokens[i-1]);
+  let actor=entityPhrase(tokens,i-1,-1),target=entityPhrase(tokens,i+1,1);
+  const prep=tokens.findIndex((w,j)=>j>i&&/^(to|from|for)$/i.test(w));
+  if(prep>0&&(!target||/^\$?\d/.test(target)||!/^[A-Z]/.test(target))){const pt=entityPhrase(tokens,prep+1,1);if(pt)target=pt}
+  if(passive){
+   const by=tokens.findIndex((w,j)=>j>i&&/^by$/i.test(w));
+   if(by>0){const a=entityPhrase(tokens,by+1,1);target=actor;actor=a}
+  }
+  if(actor&&target)return{verb,actor,target};
+ }
+ return null;
+}
+function relations(t){
+ const parts=String(t).split(/\s+and\s+|\s*;\s*/i).filter(x=>x.trim().length>3);
+ const out=[];parts.forEach(x=>{const r=relation(x);if(r)out.push(r)});
+ if(!out.length){const r=relation(t);if(r)out.push(r)}
+ return out;
+}
+function humanNum(n){
+ if(n.startsWith("usd:"))return "$"+n.slice(4);
+ if(n.startsWith("eur:"))return "\u20ac"+n.slice(4);
+ if(n.startsWith("gbp:"))return "\u00a3"+n.slice(4);
+ if(n.startsWith("pct:"))return n.slice(4)+"%";
+ if(n.startsWith("dur:")){const v=n.slice(4);return v.endsWith("mo")?v.slice(0,-2)+" months":v.slice(0,-1)+" days"}
+ if(n.startsWith("mass:"))return n.slice(5)+" mg";
+ if(n.startsWith("vol:"))return n.slice(4)+" ml";
+ if(n.startsWith("len:"))return n.slice(4)+" mm";
+ if(n.startsWith("date:"))return n.slice(5).replace(/^--/,"");
+ if(n.startsWith("time:"))return n.slice(5);
+ return n;
+}
+const normEnt=e=>{const t=e.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!/^(was|were|is|are|been|be)$/.test(w));if(t.length>1&&/^(the|a|an)$/.test(t[0]))t.shift();return t.map(stem).join(" ")};
+const entMatch=(a,b)=>{const A=new Set(a.split(" ").filter(Boolean)),B=new Set(b.split(" ").filter(Boolean));if(!A.size||!B.size)return false;const sub=(x,y)=>[...x].every(w=>y.has(w));return sub(A,B)||sub(B,A)};
+const isCap=e=>/^[A-Z]/.test(e||"");
+function check(answer,source){
+ const srcSents=sentences(source),srcWords=new Set(words(source));
+ const list=claims(answer).map(text=>{
+  const ws=[...new Set(words(text))],hit=ws.filter(w=>srcWords.has(w)),cover=ws.length?hit.length/ws.length:0;
+  let best=null,bestScore=0,shared=[];
+  const claimNums=numbers(text);
+  srcSents.forEach(s=>{const sw=new Set(words(s));const ov=ws.filter(w=>sw.has(w));let sc=ws.length?ov.length/ws.length:0;
+   const sn=numbers(s);if(claimNums.length&&claimNums.some(n=>sn.includes(n)||sn.some(e=>e.replace(/^(usd|eur|gbp|pct):/,"")===n.replace(/^(usd|eur|gbp|pct):/,""))))sc=Math.max(sc,.5);
+   if(sc>bestScore){bestScore=sc;best=s;shared=ov}});
+  const nums=numbers(text),evNums=best?numbers(best):[],evSet=new Set(evNums);
+  const numOk=n=>{
+   if(evSet.has(n))return true;
+   const plain=n.replace(/^(usd|eur|gbp|pct):/,"");
+   if(/^(usd|eur|gbp|pct):/.test(n)){
+    if(n.startsWith("pct:")&&evNums.some(e=>/^\d*\.?\d+$/.test(e)&&parseFloat(e)<=1&&Math.abs(parseFloat(e)*100-parseFloat(plain))<1e-9))return true;
+    if(evNums.some(e=>/^(usd|eur|gbp|pct):/.test(e)&&e.replace(/^(usd|eur|gbp|pct):/,"")===plain))return false;
+    return !n.startsWith("pct:")&&evSet.has(plain);
+   }
+   if(n.startsWith("date:--"))return evNums.some(e=>e.startsWith("date:")&&e.endsWith(n.slice(6)));
+   if(evNums.some(e=>e.startsWith("pct:")&&Math.abs(parseFloat(e.slice(4))-parseFloat(n)*100)<1e-9&&parseFloat(n)<=1))return true;
+   return evNums.some(e=>!/^pct:/.test(e)&&e.replace(/^(usd|eur|gbp):/,"")===n);
+  };
+  let badNums=[...new Set(nums.filter(n=>!numOk(n)))];
+  const youngClaim=text.match(/\b(\d+)\s+and\s+(?:younger|under)\b/i),underEv=(best||"").match(/\bunder\s+(\d+)\b/i);
+  if(youngClaim&&underEv&&+youngClaim[1]+1===+underEv[1])badNums=badNums.filter(n=>n!==youngClaim[1]);
+  const underClaim=text.match(/\bunder\s+(\d+)\b/i),youngEv=(best||"").match(/\b(\d+)\s+and\s+(?:younger|under)\b/i);
+  if(underClaim&&youngEv&&+youngEv[1]+1===+underClaim[1])badNums=badNums.filter(n=>n!==underClaim[1]);
+  const srcNums=new Set(numbers(source));
+  const badElsewhere=badNums.filter(n=>srcNums.has(n));
+  const abs=ABS.filter(w=>new RegExp("\\b"+w.replace("%","%")+"\\b","i").test(text));
+  const stakes=Object.keys(STAKES).filter(k=>STAKES[k].test(text));
+  const ev=best||"";
+  const chargeAffirming=/\b(not|never|isn't|aren't|tidak|bukan)\s+(?:\w+\s+)?(free|waived|refundable|gratis)\b/i.test(text)||(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text));
+  const freeClaim=!chargeAffirming&&!/\b(not true|is false|tidak benar|bukan berarti)\b/i.test(text)&&/\b(free|waived|no charge|without charge|without a fee|without paying|without payment|no fee|no payment|not charged|no penalty|full refund|gratis|tanpa biaya|bebas biaya|tidak berbayar)\b/i.test(text);
+  const evForCharge=(bestScore>=.25?ev:source).replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");
+  const sourceCharges=/\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(evForCharge)||(/\b(fee|biaya)\b/i.test(evForCharge)&&/\d/.test(evForCharge)&&!/\b(free|gratis|waived)\b/i.test(evForCharge));
+  const paidClaim=(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text))||/\b(not free|tidak gratis|bukan gratis)\b/i.test(text);
+  const sourceFree=/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee)\b/i.test(bestScore>=.25?ev:source)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(bestScore>=.25?ev:source);
+  const contradiction=(freeClaim&&sourceCharges)||(paidClaim&&sourceFree);
+  const hard=[];
+  const claimNeg=negated(text),evNeg=negated(ev);
+  const predicates=["permit","allow","waive","free","refund","cancel","require","eligible","include","open","close","charge","penalty","prohibit","safe","effective","legal","true","rise","fall","grow","shrink","pay","cost","dose"];
+  const evPaid=/\b(berbayar|not free|tidak gratis|bukan gratis)\b/i.test(ev);
+  const flipAgree=ANTONYMS.some(([a,b])=>(claimNeg&&words(text).includes(a)&&words(ev).includes(b))||(evNeg&&words(ev).includes(a)&&words(text).includes(b)));
+  if(best&&(claimNeg||paidClaim)!==(evNeg||evPaid)&&!flipAgree&&!(freeClaim&&sourceFree)&&!(paidClaim&&sourceCharges)&&bestScore>=.35&&shared.length>=1&&(shared.some(w=>predicates.includes(w))||bestScore>=.6||stakes.length))
+   hard.push("negation reversed against the source sentence");
+  const claimPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(text)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(text);
+  const claimBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(text);
+  const evPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(ev)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(ev);
+  const evBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(ev);
+  if(best&&((claimPermit&&evBan)||(claimBan&&evPermit))&&shared.length>=1)
+   hard.push("permission reversed: the source says the opposite");
+  const claimMust=/\b(must|required|need to|needs to|wajib|harus)\b/i.test(text)&&!/\b(not required|no need|tidak wajib)\b/i.test(text);
+  const claimOptional=/\b(not required|optional|no need|opsional|tidak wajib)\b/i.test(text);
+  const evMust=/\b(must|required|need to|needs to|wajib|harus)\b/i.test(ev)&&!/\b(not required|no need|tidak wajib)\b/i.test(ev);
+  const evOptional=/\b(not required|optional|no need|opsional|tidak wajib)\b/i.test(ev);
+  if(best&&((claimMust&&evOptional)||(claimOptional&&evMust))&&shared.length>=1)
+   hard.push("obligation reversed: required versus optional");
+  const claimStems=new Set(words(text)),evStems=new Set(words(ev));
+  if(best&&bestScore>=.3)for(const[a,b]of ANTONYMS){
+   if((a==="free"&&(freeClaim||paidClaim))&&claimNeg)continue;
+   if(claimNeg&&claimStems.has(a)&&evStems.has(b))continue;
+   if(evNeg&&evStems.has(a)&&claimStems.has(b))continue;
+   if((claimStems.has(a)&&evStems.has(b)&&!evStems.has(a))||(claimStems.has(b)&&evStems.has(a)&&!evStems.has(b))){
+    hard.push(`opposite wording: “${a}” against “${b}” in the source`);break;
+   }
+  }
+  const rels=relations(text),evRels=best?relations(best):[];
+  for(const rel of rels)for(const evRel of evRels){
+  if(rel.verb===evRel.verb){
+   const a=normEnt(rel.actor),b=normEnt(rel.target),ea=normEnt(evRel.actor),eb=normEnt(evRel.target);
+   if(a&&b&&!entMatch(a,b)&&entMatch(a,eb)&&entMatch(b,ea)&&!(entMatch(a,ea)&&entMatch(b,eb)))hard.push(`who does what is reversed: ${rel.actor} / ${rel.target} are swapped against the source`);
+   else if(entMatch(a,ea)&&b&&eb&&!entMatch(b,eb))hard.push(`the source names ${evRel.target} here, not ${rel.target}`);
+   else if(entMatch(b,eb)&&a&&ea&&!entMatch(a,ea))hard.push(`the source names ${evRel.actor} here, not ${rel.actor}`);
+  }}
+  const claimStrong=/\b(will|shall|definitely|certainly|guaranteed|pasti|dijamin|terjamin|akan)\b/i.test(text);
+  const evWeak=/\b(may|might|could|possibly|perhaps|mungkin|barangkali)\b/i.test(ev)&&!/\b(will|shall|pasti|akan)\b/i.test(ev);
+  if(best&&claimStrong&&evWeak&&shared.length>=1)hard.push("certainty strengthened: the source says may/might, the answer says will");
+  const claimAll=/\b(all|every|each|everyone|everybody|always|semua|seluruh|setiap|selalu)\b/i.test(text);
+  const evSome=/\b(some|several|certain|partial|partly|sebagian|beberapa|sejumlah)\b/i.test(ev)&&!/\b(all|every|semua|seluruh)\b/i.test(ev);
+  if(best&&claimAll&&evSome&&shared.length>=1)hard.push("scope strengthened: the source says some, the answer says all");
+  const claimOnly=/\b(only|hanya|saja)\b/i.test(text);
+  if(best&&claimOnly&&!/\b(only|restricted|limited|hanya|saja|terbatas)\b/i.test(ev)&&shared.length>=2)hard.push("exclusivity added: the source does not say only");
+  const srcCaps=new Set((source.match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()));
+  const claimCaps=[...new Set((text.replace(/^\W*[A-Z][a-z]+/,"").match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()))].filter(w=>!srcCaps.has(w)&&!/^(i|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|januari|februari|maret|mei|juni|juli|agustus|oktober|desember)$/.test(w));
+  if(claimCaps.length&&bestScore>=.3)hard.push("named entity not in the source: "+claimCaps.join(", "));
+  const numBind=t=>{const map={};String(t).split(/\s+and\s+|,/i).forEach(seg=>{
+    const seq=seg.toLowerCase().match(/[a-z][a-z'-]+|\$?\d[\d,.]*/g)||[];
+    const subj=seq.find(w=>!/^\$?\d/.test(w)&&!STOP.has(w)&&w.length>2);
+    if(!subj)return;seq.filter(w=>/^\$?\d/.test(w)).forEach(w=>{(map[stem(subj)]=map[stem(subj)]||[]).push(w.replace(/[$,]/g,"").replace(/\.$/,""))})});return map};
+  const cb=numBind(text),eb=numBind(ev);
+  for(const k in cb)if(eb[k]&&cb[k].some(n=>!eb[k].includes(n))&&cb[k].some(n=>Object.values(eb).flat().includes(n)))
+   hard.push("number attached to a different subject: "+k+" "+cb[k].join(",")+" against source "+eb[k].join(","));
+  const hardNums=badNums.filter(n=>!srcNums.has(n));
+  if(hardNums.length&&best&&bestScore>=.35)
+   hard.push("number differs from the source sentence: "+hardNums.map(humanNum).join(", ")+(evNums.length?" (source: "+[...new Set(evNums)].map(humanNum).join(", ")+")":""));
+  const support=Math.round(cover*55);
+  const numScore=nums.length?(badNums.length?Math.max(0,25-badNums.length*18):25):25;
+  const wordScore=abs.length?Math.max(0,10-abs.length*6):10;
+  const consist=(contradiction||hard.length)?0:10;
+  let score=support+numScore+wordScore+consist;
+  if(stakes.length&&cover<.5)score-=8;
+  if(contradiction)score-=10;
+  if(badNums.length)score-=14;
+  const scattered=ws.length>=6&&cover>=.7&&bestScore<.55;
+  if(scattered)score=Math.min(score,69);
+  const rawToks=(text.toLowerCase().match(/[a-z][a-z'-]+/g)||[]);
+  const funcRatio=rawToks.length?rawToks.filter(w=>STOP.has(w)||/^(is|are|was|were|be|been|has|have|had|will|would|can|could|may|might|must|should|do|does|did|not|no|the|a|an|of|to|in|on|at|for|with|by|from|and|or|but|if|then|than|as|it|its|this|that|you|your|we|they|he|she)$/.test(w)).length/rawToks.length:0;
+  const claimSeq=words(text);
+  const claimBigrams=new Set();for(let i=0;i+1<claimSeq.length;i++)claimBigrams.add(claimSeq[i]+" "+claimSeq[i+1]);
+  const srcBigrams=new Set();srcSents.forEach(s=>{const ss=words(s);for(let i=0;i+1<ss.length;i++)srcBigrams.add(ss[i]+" "+ss[i+1])});
+  const bigramHit=[...claimBigrams].filter(b=>srcBigrams.has(b)).length;
+  const bigramRatio=claimBigrams.size?bigramHit/claimBigrams.size:1;
+  const soup=ws.length>=5&&cover>=.6&&funcRatio<.12&&(bigramRatio<.4||(ws.length>=7&&bigramRatio<.6));
+  if(soup)score=Math.min(score,39);
+  if(hard.length||contradiction)score=Math.min(score,25);
+  else if(badNums.length)score=Math.min(score,badElsewhere.length===badNums.length?69:(stakes.length?39:49));
+  score=Math.max(0,Math.min(100,score));
+  const level=hard.length||contradiction||soup||score<40?"bad":score>=70&&!badNums.length&&!contradiction&&!scattered?"ok":"warn";
+  const why=[];why.push(Math.round(cover*100)+"% of its content words appear in the source");
+  hard.forEach(h=>why.push(h));
+  if(badNums.length&&!hard.some(h=>h.startsWith("number differs")))why.push("number not in the closest source sentence: "+badNums.map(humanNum).join(", "));
+  else if(nums.length&&!badNums.length)why.push("every number and date matches the source sentence");
+  if(abs.length)why.push("absolute wording: "+abs.join(", "));
+  if(contradiction&&!hard.length)why.push("says free/waived, but the source states a charge or restriction");
+  if(soup)why.push("this reads as a pile of source keywords, not a sentence the source supports");
+  else if(scattered)why.push("its words are scattered across the source, not backed by one sentence");
+  if(stakes.length)why.push("this is a "+stakes.join(" and ")+" claim, so it counts more heavily");
+  return{text,score,level,why:why.join(". ")+".",evidence:bestScore>=.25?best:null,evidenceScore:Math.round(bestScore*100),
+   stakes,badNums,hard,contradiction,parts:{support:Math.round(support/55*100),numbers:Math.round(numScore/25*100),wording:wordScore*10,consistency:consist*10}};
+ });
+ const seenClaims=new Set();
+ list.forEach(c=>{const k=c.text.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();c.duplicate=seenClaims.has(k);seenClaims.add(k)});
+ const weight=c=>(c.stakes.length?1.6:1)*(c.duplicate?0.15:1);
+ let avg=list.length?Math.round(list.reduce((a,c)=>a+c.score*weight(c),0)/list.reduce((a,c)=>a+weight(c),0)):0;
+ const bad=list.filter(c=>c.level==="bad"),badStakes=bad.some(c=>c.stakes.length);
+ if(badStakes)avg=Math.min(avg,39);else if(bad.length)avg=Math.min(avg,59);
+ const answerWords=new Set(words(answer));
+ const omitted=srcSents.filter(s=>{
+  if(!/\b(not|no|never|cannot|prohibited|forbidden|must|required|fee|charge|penalty|deadline|dose|doctor|strict|however|but|warning|risk|severe|damage|harm|injury|suffered|suffers|death|died|hospital|stopped|recall|banned|limit|only|except|unless|avoid|emergency|overdose|bleeding|liver|kidney|heart|pregnant|side effects?|tidak|bukan|dilarang|wajib|harus|biaya|berbayar|denda|penalti|tenggat|dosis|dokter|namun|tetapi|peringatan|risiko|parah|kerusakan|bahaya|berhenti|dihentikan)\b/i.test(s)&&!/\d/.test(s))return false;
+  const sw=[...new Set(words(s))];if(sw.length<3)return false;
+  const covered=sw.filter(w=>answerWords.has(w)).length/sw.length;
+  const sNums=numbers(s),aNums=new Set(numbers(answer));
+  if(sNums.length&&sNums.every(n=>aNums.has(n))&&sw.some(w=>answerWords.has(w)))return false;
+  return covered<0.5;
+ });
+ if(omitted.length&&avg>=70)avg=69;
+ const verdict=avg>=70&&!bad.length&&!omitted.length&&!list.some(c=>c.level==="warn")?["Matches the source","Every claim is supported by the source you gave. This does not prove the source itself is correct.",["Keep the source with the answer","Re-check if the answer is edited"]]
+  :avg>=40?["Check the flagged claims","Some claims are weak or unsupported by the source.",["Verify every flagged claim against the source","Send only the supported lines below"]]
+  :["Does not match the source","Important parts of this answer are not supported by the source.",[list.some(c=>c.stakes.includes("money"))?"Do not pay on this answer":list.some(c=>c.stakes.includes("health"))?"Do not take or stop medicine on this answer":list.some(c=>c.stakes.includes("legal"))?"Do not sign on this answer":"Do not act on this answer","Ask for the source behind each flagged claim","Use only the supported lines below"]];
+ const parts={};["support","numbers","wording","consistency"].forEach(k=>parts[k]=list.length?Math.round(list.reduce((a,c)=>a+c.parts[k],0)/list.length):0);
+ const kept=[],removed=[];
+ list.forEach(c=>{
+  if(c.level==="ok"){const t=c.text.replace(/[.!?]?$/,".");if(!kept.includes(t))kept.push(t)}
+  else removed.push(c);
+ });
+ let safer=kept.join(" ");
+ if(removed.length){
+  const note=`[${removed.length} unsupported claim${removed.length>1?"s":""} removed, not rewritten. The source sentences above show what the source actually says.]`;
+  safer=safer?safer+" "+note:note+" Nothing in this answer is backed by the source, so there is no cleaned version to send.";
+ }
+ return{list,avg,verdict,parts,safer,omitted};
+}
+if(typeof module!=="undefined"&&typeof document==="undefined"){module.exports={check,samples,claims}}
+else{
+const $=id=>document.getElementById(id);let last=null,filter="all",uploadTarget="answer",stale=false,lastInput="";
+function markStale(){if(!last||stale)return;stale=true;const v=$("verdict");v.classList.add("stale");const b=document.createElement("div");b.className="stale-banner";b.id="stale-banner";b.textContent=$("auto").checked?"Inputs changed. Re-checking; the result below is out of date.":"Inputs changed. The result below is out of date; press Check claims.";v.prepend(b);$("copy").disabled=true;$("download").disabled=true}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+function counts(){$("acount").textContent=$("answer").value.trim()?$("answer").value.trim().split(/\s+/).length+" words":"";
+ $("scount").textContent=$("source").value.trim()?$("source").value.trim().split(/\s+/).length+" words":""}
+function highlight(c){let h=esc(c.text);c.badNums.forEach(n=>{const raw=n.replace(/^(date:|time:|dur:|mass:|vol:|len:)/,"").replace(/(d|mo)$/,"");if(/^[\d.]+$/.test(raw))h=h.replace(new RegExp("("+raw.replace(".","\\.")+"%?)"),"<mark>$1</mark>")});return h}
+function run(scroll){
+ clearTimeout(timer);
+ const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");counts();
+ if(!a||!s){last=null;stale=false;$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
+ last=check(a,s);stale=false;lastInput=a+"\u0000"+s;$("verdict").classList.remove("stale");$("copy").disabled=false;$("download").disabled=false;const n=k=>last.list.filter(c=>c.level===k).length;
+ const colour=last.avg>=70?"var(--lime)":"var(--paper)";
+ const shown=last.list.map((c,i)=>({...c,i})).filter(c=>filter==="all"||(filter==="flagged"?c.level!=="ok":c.level===filter));
+  v.innerHTML=`<div class="scorepane"><div class="score-num">${last.avg}<span> / 100</span></div><div class="score-bar"><i style="width:${last.avg}%;background:${colour}"></i></div>
+ <h2>${last.verdict[0]}</h2><p>${last.verdict[1]}</p>
+ <div class="counts" role="group" aria-label="Filter claims">
+ <button class="count" data-filter="all" aria-pressed="${filter==="all"}"><b>${last.list.length}</b> claim${last.list.length===1?"":"s"}</button>
+ <button class="count" data-filter="ok" aria-pressed="${filter==="ok"}"><b>${n("ok")}</b> supported</button>
+ <button class="count" data-filter="flagged" aria-pressed="${filter==="flagged"}"><b>${n("warn")+n("bad")}</b> flagged</button></div>
+ <div class="breakdown"><div><span>Support</span><b>${last.parts.support} / 100</b></div><div><span>Numbers</span><b>${last.parts.numbers} / 100</b></div><div><span>Wording</span><b>${last.parts.wording} / 100</b></div><div><span>Consistency</span><b>${last.parts.consistency} / 100</b></div></div>
+ <div class="next"><b>What to do</b><ul>${last.verdict[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+ <div><div class="claims">${shown.length?shown.map((c,idx)=>`<div class="claim" style="animation-delay:${idx*70}ms"><span class="num">${c.i+1}</span><div><p>${highlight(c)}</p><small>${esc(c.why)}</small>
+ ${c.evidence?`<div class="evidence"><b>Source sentence</b>“${esc(c.evidence)}”</div>`:`<div class="evidence none"><b>No source sentence backs this claim.</b></div>`}
+ </div><span class="pill ${c.level}">${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}</span></div>`).join(""):'<div class="empty">No claims in this filter.</div>'}</div>
+ ${last.omitted&&last.omitted.length?`<div class="safer"><div class="safer-head"><b>Important source lines the answer leaves out</b></div>${last.omitted.map(o=>`<p style="margin:6px 0">“${esc(o)}”</p>`).join("")}<p style="margin:8px 0 0">An answer can mislead by omission, even when every line it does include is supported.</p></div>`:""}
+ <div class="safer"><div class="safer-head"><b>Only the supported lines, nothing rewritten</b><span><button class="fixbtn" id="fix-it">Use this version and re-check</button> <button class="mini" id="copy-safer">Copy</button></span></div>${esc(last.safer)}</div></div>`;
+ v.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;run()});
+ const cs=$("copy-safer");if(cs)cs.onclick=async()=>{try{await navigator.clipboard.writeText(last.safer);toast("Copied")}catch(e){toast("Copy blocked by browser")}};
+ const fx=$("fix-it");if(fx)fx.onclick=()=>{const clean=last.safer.replace(/\s*\[[^\]]*\][^]*$/,"").trim();
+  if(!clean){toast("No supported lines to keep. Rewrite from the source.");return}
+  $("answer").value=clean;document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  run(true);toast("Re-checked the supported lines only")};
  try{localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
+ if(scroll)v.scrollIntoView({block:"start"})
 }
-$("run").onclick=run;
-document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{const x=samples[b.dataset.sample];$("answer").value=x.a;$("source").value=x.s;run()});
-$("clear").onclick=()=>{$("answer").value="";$("source").value="";$("verdict").style.display="none";last=null};
-$("copy").onclick=async()=>{if(!last)run();if(!last)return;const t=`SecondLook ${last.avg}/100 — ${last.verdict[0]}\n`+last.list.map(c=>`[${c.level} ${c.score}] ${c.text} (${c.why})`).join("\n");try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Copy blocked"}};
-document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run()});
-$("answer").value=samples.finance.a;$("source").value=samples.finance.s;run();
-if(typeof module!=="undefined")module.exports={check,samples};
-</script></body></html>
+function report(){return `# SecondLook report, ${last.avg}/100, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+
+ last.list.map((c,i)=>`## Claim ${i+1} [${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}]\n${c.text}\n- Why: ${c.why}\n- Source sentence: ${c.evidence?"\""+c.evidence+"\"":"none found"}`).join("\n\n")+
+ (last.omitted&&last.omitted.length?`\n\n## Important source lines the answer leaves out\n`+last.omitted.map(o=>"- \""+o+"\"").join("\n"):"")+`\n\n## Only the supported lines, nothing rewritten\n${last.safer}\n`}
+document.querySelectorAll("[data-sabotage]").forEach(b=>b.onclick=()=>{
+ let a=$("answer").value;const before=a;
+ if(b.dataset.sabotage==="negate"){
+  if(/\bnot\s+/i.test(a))a=a.replace(/\bnot\s+/i,"");
+  else if(/\b(is|are|was|were|can|could)\s+/i.test(a))a=a.replace(/\b(is|are|was|were|can|could)\s+/i,"$1 not ");
+ }
+ else if(b.dataset.sabotage==="swap"){
+  const m=a.match(/\b([A-Z][a-z]+)\s+(pays|paid|gives|gave|sends|sent|owes|refunds|hires|fires|sues|defeats)\s+([A-Z][a-z]+)\b/);
+  if(m)a=a.replace(m[0],m[3]+" "+m[2]+" "+m[1]);
+ }
+ else if(b.dataset.sabotage==="number"){
+  a=a.replace(/\d+(?:\.\d+)?/,n=>String(Math.round((parseFloat(n)+10)*100)/100));
+ }
+ if(a===before){toast("Nothing to flip in this text. Try the clean sample, then sabotage it.");return}
+ $("answer").value=a;document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+ run(true);toast("Sabotaged. Did it catch it?")});
+$("run").onclick=()=>run(true);
+const SPOT={finance:"<b>Finance sample:</b> the setup fee is waived, says the answer. The source charges $99.",health:"<b>Health sample:</b> the dose is doubled. The source says 250 mg once a day.",legal:"<b>Legal sample:</b> a 90-day refund is invented. The source forbids early cancellation.",clean:"<b>Clean sample:</b> nothing is invented here. Every line should match the source."};
+document.querySelectorAll("[data-sample]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed",x===b));const x=samples[b.dataset.sample];$("answer").value=x.a;$("source").value=x.s;$("spot").innerHTML=SPOT[b.dataset.sample];filter="all";run()});
+let cleared=null;$("clear").onclick=()=>{if(cleared){$("answer").value=cleared.a;$("source").value=cleared.s;cleared=null;$("clear").textContent="Clear";run();return}cleared={a:$("answer").value,s:$("source").value};$("answer").value="";$("source").value="";document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));try{localStorage.removeItem("secondlook-last")}catch(e){}$("clear").textContent="Undo clear";run();$("answer").focus()};
+$("swap").onclick=()=>{const t=$("answer").value;$("answer").value=$("source").value;$("source").value=t;run();toast("Swapped")};
+$("copy").onclick=async()=>{if(stale){toast("Inputs changed. Check again first.");return}if(!last)run();if(!last)return;try{await navigator.clipboard.writeText(report());toast("Report copied")}catch(e){toast("Copy blocked by browser")}};
+$("download").onclick=()=>{if(stale){toast("Inputs changed. Check again first.");return}if(!last)run();if(!last)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([report()],{type:"text/markdown"}));a.download="secondlook-report.md";a.click();URL.revokeObjectURL(a.href);toast("Report downloaded")};
+document.querySelectorAll("[data-paste]").forEach(b=>b.onclick=async()=>{try{$(b.dataset.paste).value=await navigator.clipboard.readText();run()}catch(e){toast("Paste blocked. Use Ctrl+V.")}});
+document.querySelectorAll("[data-upload]").forEach(b=>b.onclick=()=>{uploadTarget=b.dataset.upload;$("file").click()});
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$(uploadTarget).value=t.slice(0,200000);run();toast("Loaded "+f.name)})};
+[["pane-a","answer"],["pane-s","source"]].forEach(([pane,id])=>{const el=$(pane);
+ el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag")});
+ el.addEventListener("dragleave",()=>el.classList.remove("drag"));
+ el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag");const f=e.dataTransfer.files[0];
+  if(f)f.text().then(t=>{$(id).value=t.slice(0,200000);run();toast("Loaded "+f.name)})})});
+let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{counts();markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+ if($("auto").checked){clearTimeout(timer);timer=setTimeout(run,450)}}));
+$("auto").addEventListener("change",()=>{if(!$("auto").checked&&last&&($("answer").value+"\u0000"+$("source").value)!==lastInput)markStale();if($("auto").checked&&stale)run()});
+document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run(true);
+ if(!/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&["1","2","3","4"].includes(e.key)){
+  const tabs=[...document.querySelectorAll("[data-sample]")];if(tabs[+e.key-1])tabs[+e.key-1].click()}});
+let restored=null;try{restored=JSON.parse(localStorage.getItem("secondlook-last")||"null")}catch(e){}
+if(restored&&restored.a&&restored.s){$("answer").value=restored.a;$("source").value=restored.s;
+ document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"))}
+else{$("answer").value=samples.finance.a;$("source").value=samples.finance.s}
+run();
+}
+</script><script>
+(()=>{const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const glow=el=>{if(!el||reduced)return;el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();
+  el.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+  el.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%")})};
+ glow(document.querySelector(".console"));glow(document.querySelector(".spot-card"));
+ const card=document.querySelector(".spot-card");
+ if(card&&!reduced&&matchMedia("(hover:hover)").matches){
+  card.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(900px) rotateX(${(-y*4).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg) translateY(-3px)`});
+  card.addEventListener("pointerleave",()=>card.style.transform="");}
+ const items=[...document.querySelectorAll(".console,section,.step,.rowitem,.closing")];
+ if(reduced||!("IntersectionObserver" in window))return;
+ items.forEach(el=>el.classList.add("reveal"));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+ items.forEach(el=>io.observe(el));})();
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id),stage=$("game-stage");if(!stage)return;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ROUNDS=[
+{tag:"Finance",source:"Pricing page: The plan costs $49 per month. A one-time setup fee of $99 applies. Cancellation requires 30 days notice and a $25 processing charge.",q:"Which line did the AI invent?",opts:["The plan costs $49 per month.","The setup fee is waived for the first year.","Cancellation requires 30 days notice.","A $25 processing charge applies."],ans:1,why:"The source charges a $99 setup fee. “Waived” is the invented line."},
+{tag:"Health",source:"Clinic leaflet: The usual dose is 250 mg once a day. Symptoms often improve within one to two weeks. Talk to your doctor if pain continues.",q:"One line doubles the danger. Which?",opts:["The usual dose is 250 mg once a day.","Symptoms often improve within two weeks.","Take 500 mg twice a day.","Talk to your doctor if pain continues."],ans:2,why:"500 mg twice a day is four times the leaflet’s daily dose."},
+{tag:"Legal",source:"Contract summary: The agreement runs for 12 months. Early cancellation is not permitted. Late payment incurs a penalty and the deadline is strict.",q:"Which promise is not in the contract?",opts:["The agreement runs for 12 months.","Early cancellation is not permitted.","Cancel within 90 days for a full refund.","Late payment incurs a penalty."],ans:2,why:"There is no 90-day refund. Early cancellation is not permitted at all."},
+{tag:"Actors",source:"Payment record: Alice paid Bob $50 for the repair. The receipt was issued on Friday.",q:"Same words, reversed people. Spot it.",opts:["Alice paid Bob $50.","The payment was for the repair.","The receipt was issued on Friday.","Bob paid Alice $50."],ans:3,why:"Bob and Alice swapped places. Word overlap alone would miss it."},
+{tag:"Indonesian",source:"Info pendaftaran: Biaya pendaftaran Rp99.000. Pendaftaran ditutup hari Jumat. Peserta menerima sertifikat.",q:"Which line changes paid into free?",opts:["Biaya pendaftaran Rp99.000.","Biaya pendaftaran gratis.","Pendaftaran ditutup hari Jumat.","Peserta menerima sertifikat."],ans:1,why:"Gratis contradicts the Rp99.000 fee in the source."},
+{tag:"Clean or trap?",source:"Library notice: The library opens at 9am and closes at 6pm. Members may borrow three books for two weeks.",q:"Final round. Which line is invented?",opts:["The library opens at 9am.","Members may borrow three books.","Books may be kept for two weeks.","Nothing here is invented."],ans:3,why:"Every line matches. Knowing when not to accuse is part of the skill."}];
+const LEVELS=[[0,"Rookie Spotter"],[250,"Sharp Eye"],[700,"Lie Hunter"],[1200,"Source Whisperer"],[2000,"Human Firewall"]];
+let save={xp:0,best:0,badges:[]};try{save={...save,...JSON.parse(localStorage.getItem("secondlook-game")||"{}")}}catch(e){}
+let order=[],round=0,score=0,lives=3,streak=0,bestStreak=0,correct=0,timeLeft=10,timer=null,locked=true,sound=true,audio=null,lastAward={},advance=null,gameToken=0;const ROUND_SECONDS=10;
+const persist=()=>{try{localStorage.setItem("secondlook-game",JSON.stringify(save))}catch(e){}};
+function level(){let cur=LEVELS[0],next=null;for(const l of LEVELS){if(save.xp>=l[0])cur=l;else{next=l;break}}return{cur,next}}
+function hud(){$("hud-score").textContent=score;$("hud-best").textContent=Math.max(save.best,score);
+ $("hud-lives").innerHTML="<em>"+"●".repeat(Math.max(0,lives))+"</em>"+"○".repeat(Math.max(0,3-lives));
+ const{cur,next}=level(),idx=LEVELS.indexOf(cur);$("hud-level").textContent="Level "+(idx+1)+" · "+cur[1];$("hud-xp").textContent=save.xp;
+ $("xp-fill").style.width=(next?Math.min(100,(save.xp-cur[0])/(next[0]-cur[0])*100):100)+"%"}
+function toastReward(title,sub){const t=$("reward-toast");t.innerHTML=title+"<small>"+sub+"</small>";t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),3200)}
+function badge(name,sub){if(save.badges.includes(name))return;save.badges.push(name);persist();toastReward("Badge unlocked: "+name,sub);confetti(70)}
+function award(xp,label,el){const now=Date.now();if(label&&now-(lastAward[label]||0)<2500)return;if(label)lastAward[label]=now;
+ const before=level().cur[1];save.xp+=xp;persist();hud();
+ if(el&&!reduced){const r=el.getBoundingClientRect(),f=document.createElement("div");f.className="float-points";f.textContent="+"+xp+" XP";
+  f.style.left=(r.left+r.width/2-34)+"px";f.style.top=(r.top-8)+"px";document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
+ const after=level().cur[1];if(after!==before){toastReward("Level up: "+after,"Your eye for invented detail is getting expensive to fool.");confetti(130)}}
+function beep(ok){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ const notes=ok?[659,880,1175]:[220,174];notes.forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=n;
+ g.gain.setValueAtTime(.0001,audio.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.12,audio.currentTime+i*.09+.02);
+ g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+i*.09+.22);o.connect(g).connect(audio.destination);o.start(audio.currentTime+i*.09);o.stop(audio.currentTime+i*.09+.24)})}catch(e){}}
+function confetti(n){if(reduced)return;const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-30-Math.random()*c.height*.35,w:5+Math.random()*8,h:8+Math.random()*12,
+ vy:2.4+Math.random()*4,vx:-1.6+Math.random()*3.2,r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,col:Math.random()<.68?"#C8F31D":"#F2F2E9"}));
+ const t0=performance.now();(function frame(t){x.clearRect(0,0,c.width,c.height);let alive=false;
+  for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<c.height+30)alive=true;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}
+  if(alive&&t-t0<3600)requestAnimationFrame(frame);else x.clearRect(0,0,c.width,c.height)})(t0)}
+function intro(){clearInterval(timer);clearTimeout(advance);gameToken++;locked=true;score=0;lives=3;streak=0;hud();
+ stage.innerHTML=`<div class="game-intro"><h3>Can you catch the AI lying?</h3>
+ <p>Read the source, then tap the invented line. Faster answers earn more. Three correct in a row starts a streak bonus. You have three lives.</p>
+ <div class="game-actions"><button class="game-start" id="game-start">Start the hunt</button>
+ <button class="game-ghost" id="sound-toggle">Sound: ${sound?"on":"off"}</button>
+ <a class="game-ghost" href="#check" style="text-decoration:none">Skip to checker</a></div>
+ <div class="rules"><span><b>6</b> rounds</span><span><b>10s</b> each</span><span><b>+20</b> per streak</span><span>Badges stay saved here</span></div></div>`;
+ $("game-start").onclick=start;$("sound-toggle").onclick=e=>{sound=!sound;e.target.textContent="Sound: "+(sound?"on":"off");if(sound)beep(true)}}
+function start(){order=[...ROUNDS.keys()];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ round=0;score=0;lives=3;streak=0;bestStreak=0;correct=0;results=[];clearTimeout(advance);gameToken++;hud();render()}
+function dots(){return ROUNDS.map((_,i)=>`<i class="${i<round?(results[i]?"done":"miss"):i===round?"now":""}"></i>`).join("")}
+let results=[];
+function render(){const r=ROUNDS[order[round]];locked=false;timeLeft=ROUND_SECONDS;const token=++gameToken;
+ stage.innerHTML=`<div class="game-top"><div class="round-dots">${dots()}</div>
+ <span class="streak-pill ${streak>=2?"on":""}">Streak x${streak}${streak>=2?" · bonus armed":""}</span>
+ <div class="timer" id="timer"><span>Round ${round+1}/6 · ${r.tag}</span><div class="timer-track"><i id="timer-fill"></i></div><b id="timer-num">10.0</b></div></div>
+ <p class="game-source"><b>Source of truth</b>${r.source}</p><h3 class="game-q">${r.q}</h3>
+ <div class="game-options">${r.opts.map((o,i)=>`<button class="game-opt" data-i="${i}"><span class="key">${"ABCD"[i]}</span>${o}</button>`).join("")}</div>
+ <div class="game-feedback" id="feedback"><span>Tap the invented line. Keys A–D work too.</span></div>`;
+ stage.querySelectorAll(".game-opt").forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+ clearInterval(timer);let lastTick=performance.now();
+ timer=setInterval(()=>{const now=performance.now();
+  if(document.hidden){lastTick=now;return}
+  timeLeft=Math.max(0,timeLeft-(now-lastTick)/1000);lastTick=now;
+  const f=$("timer-fill"),n=$("timer-num"),w=$("timer");
+  if(f)f.style.width=(timeLeft/ROUND_SECONDS*100)+"%";if(n)n.textContent=timeLeft.toFixed(1);if(w)w.classList.toggle("low",timeLeft<=3);
+  if(timeLeft<=0){clearInterval(timer);if(token===gameToken)choose(-1,null)}},50)}
+function choose(i,btn){if(locked)return;locked=true;clearInterval(timer);const r=ROUNDS[order[round]],ok=i===r.ans;
+ results[round]=ok;const opts=[...stage.querySelectorAll(".game-opt")];
+ opts.forEach((o,j)=>{o.disabled=true;if(j===r.ans)o.classList.add("correct");else if(j===i)o.classList.add("wrong");else o.classList.add("dim")});
+ let gained=0;
+ if(ok){streak++;bestStreak=Math.max(bestStreak,streak);correct++;gained=100+Math.round(timeLeft*4)+(streak>=3?(streak-2)*20:0);score+=gained;
+  award(Math.round(gained/4),"round-"+Date.now(),btn||stage);beep(true);if(navigator.vibrate)navigator.vibrate(35);
+  if(streak===3)badge("On Fire","Three invented lines caught in a row.");
+  if(timeLeft>=7)badge("Blink and Missed It","Caught a lie with 7 seconds to spare.");
+ }else{streak=0;lives--;beep(false);if(navigator.vibrate)navigator.vibrate([60,40,60])}
+ hud();const fb=$("feedback");
+ fb.innerHTML=`<span class="feedback-badge ${ok?"":"no"}">${ok?"✓":"!"}</span><span><b>${ok?"Caught it. +"+gained+" points.":i<0?"Time. The lie escaped.":"That one was true."}</b> ${r.why}</span>`;
+ const token=gameToken;clearTimeout(advance);
+ advance=setTimeout(()=>{if(token!==gameToken)return;round++;if(lives<=0||round>=ROUNDS.length)finish();else render()},ok?1350:2100)}
+function rank(){return score>=900?"Human Firewall":score>=700?"Lie Hunter":score>=450?"Sharp Eye":"Rookie Spotter"}
+function finish(){clearInterval(timer);clearTimeout(advance);const isBest=score>save.best;if(isBest)save.best=score;
+ if(correct===ROUNDS.length)badge("Perfect Hunt","All six invented lines caught.");
+ if(score>=700)badge("Lie Hunter","Scored 700 or more in one hunt.");
+ persist();hud();beep(correct>=4);if(correct>=4)confetti(correct===6?220:140);
+ const allBadges=["On Fire","Blink and Missed It","Perfect Hunt","Lie Hunter","Saboteur","Clean Sweep"];
+ stage.innerHTML=`<div class="reward"><div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></div>
+ <div><p class="eyebrow">Hunt complete${isBest?" · new best":""}</p><h3>${rank()}</h3>
+ <p>You caught <b style="color:var(--paper)">${correct} of 6</b> invented lines, scored <b style="color:var(--paper)">${score}</b>, and built a best streak of <b style="color:var(--paper)">${bestStreak}</b>. ${correct===6?"Nothing got past you.":"The checker below catches the ones that nearly did."}</p>
+ <div class="badges">${allBadges.map(b=>`<span class="badge ${save.badges.includes(b)?"":"locked"}">${save.badges.includes(b)?"★ ":""}${b}</span>`).join("")}</div>
+ <div class="game-actions"><button class="game-start" id="again">Play again</button>
+ <button class="game-ghost" id="boss">Boss level: fool the checker</button>
+ <button class="game-ghost" id="copy-score">Copy my result</button></div></div></div>`;
+ $("again").onclick=start;
+ $("copy-score").onclick=async e=>{const txt=`I scored ${score} on SecondLook's 60-second Lie Hunt (${correct}/6 lies caught, rank: ${rank()}). Try it: https://secondlook-lunox3.vercel.app/#play`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied. Send it to a friend."}catch(_){e.target.textContent=txt}};
+ $("boss").onclick=()=>{const a=$("answer"),s=$("source");if(!a||!s)return;
+  a.value="Alice paid Bob $50 and the setup fee is waived. The drug is safe for children and sales rose by 10%.";
+  s.value="Payment record: Bob paid Alice $50. Pricing: a setup fee of $99 applies. Leaflet: the drug is not safe for children. Report: sales fell by 10%.";
+  document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  a.dispatchEvent(new Event("input",{bubbles:true}));setTimeout(()=>{$("run").click();
+   toastReward("Boss level loaded","Four traps in two lines. See how many the checker flags.")},80);
+  document.getElementById("check").scrollIntoView({behavior:reduced?"auto":"smooth"})}}
+document.addEventListener("keydown",e=>{if(locked||/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+ const i="abcd".indexOf(e.key.toLowerCase());if(i>=0){const b=stage.querySelectorAll(".game-opt")[i];if(b)b.click()}});
+/* Checker rewards: the tool itself levels you up */
+document.addEventListener("click",e=>{
+ const sab=e.target.closest("[data-sabotage]"),fix=e.target.closest("#fix-it"),runBtn=e.target.closest("#run"),sample=e.target.closest("[data-sample]");
+ if(sab)setTimeout(()=>{const flagged=document.querySelectorAll(".claim .pill.bad,.claim .pill.warn").length;
+  if(flagged){award(40,"sabotage",sab);badge("Saboteur","You broke an answer and the checker caught it.")}},450);
+ else if(fix)setTimeout(()=>{const n=document.querySelector(".score-num");if(n&&n.textContent.trim().startsWith("100")){
+  award(80,"clean-sweep",fix);badge("Clean Sweep","Re-checked only supported lines and reached 100.");confetti(150)}},450);
+ else if(runBtn)award(15,"manual-check",runBtn);
+ else if(sample)award(10,"sample-"+sample.dataset.sample,sample);
+},true);
+intro();hud();
+})();
+</script>
+</body></html>
