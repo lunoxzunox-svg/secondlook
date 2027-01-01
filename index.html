@@ -502,7 +502,16 @@ h1 b{display:inline-block}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 section[id],main[id]{scroll-margin-top:96px}
 .cap-banner{grid-column:1/-1;border:1px dashed var(--lime);color:var(--paper);padding:14px 22px;border-radius:2px;font-size:15px;line-height:1.55}
-@media(max-width:430px){.nav-cta{display:none}.mast{gap:16px}.logo{font-size:24px}}
+@media(max-width:430px){.mast{gap:12px}.logo{font-size:22px;gap:8px}.logo-mark{font-size:13px;padding:4px 6px}.nav-cta{display:inline-block;padding:8px 12px;font-size:11.5px}}
+/* audit fixes: long URLs must wrap, grid children may shrink */
+.results{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.claim{grid-template-columns:36px minmax(0,1fr) auto}
+.claim,.scorepane,.claims,.results>div,.pane{min-width:0;overflow-wrap:anywhere}
+.claim p,.claim small,.evidence,.safer,.next li,.scorepane p{overflow-wrap:anywhere}
+@media(max-width:900px){.grid,.results{grid-template-columns:minmax(0,1fr)}.claim{grid-template-columns:28px minmax(0,1fr)}}
+.checker-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:0 0 10px}
+.checker-title em{color:var(--lime);font-style:italic}
+.checker-sub{color:var(--dim);font-size:16px;line-height:1.6;margin:0 0 24px;max-width:62ch}
 </style></head><body><a class="skip" href="#check">Skip to checker</a><div class="wrap">
 <header><div class="mast">
 <a class="logo" href="#"><span class="logo-mark">2&times;</span>Second<em>Look</em></a>
@@ -540,15 +549,17 @@ section[id],main[id]{scroll-margin-top:96px}
 </section>
 <canvas id="confetti" aria-hidden="true"></canvas><div class="reward-toast" id="reward-toast" role="status"></div>
 <main class="console" id="check" tabindex="-1">
+<h2 class="checker-title">Check an answer against <em>its source.</em></h2>
+<p class="checker-sub">Paste the AI answer and the text it claims to follow. Every claim is judged against the closest source sentence, in your browser.</p>
 <div class="samples" role="group" aria-label="Samples"><button class="tab" data-sample="finance" aria-pressed="true">Finance, invented fee</button>
 <button class="tab" data-sample="health" aria-pressed="false">Health, wrong dose</button>
 <button class="tab" data-sample="legal" aria-pressed="false">Legal, invented refund</button>
 <button class="tab" data-sample="clean" aria-pressed="false">Clean answer</button></div>
 <div class="grid">
 <div class="pane" id="pane-a"><label for="answer">AI answer <output id="acount"></output></label><textarea id="answer" placeholder="Paste the AI answer"></textarea>
-<div class="pane-tools"><button class="mini" data-paste="answer">Paste</button><button class="mini" data-upload="answer">Upload .txt</button></div></div>
+<div class="pane-tools"><button class="mini" data-paste="answer" aria-label="Paste the AI answer from the clipboard">Paste</button><button class="mini" data-upload="answer" aria-label="Upload a .txt or .md file as the AI answer">Upload .txt/.md</button></div></div>
 <div class="pane" id="pane-s"><label for="source">Source it should agree with <output id="scount"></output></label><textarea id="source" placeholder="Paste the source text"></textarea>
-<div class="pane-tools"><button class="mini" data-paste="source">Paste</button><button class="mini" data-upload="source">Upload .txt</button><button class="mini" id="swap">Swap sides</button></div></div>
+<div class="pane-tools"><button class="mini" data-paste="source" aria-label="Paste the source from the clipboard">Paste</button><button class="mini" data-upload="source" aria-label="Upload a .txt or .md file as the source">Upload .txt/.md</button><button class="mini" id="swap">Swap sides</button></div></div>
 </div>
 <div class="actions"><span class="fool-label">Try to fool it:</span>
 <button class="ghost" data-sabotage="negate">Flip a negation</button>
@@ -613,12 +624,13 @@ finance:{a:"The plan costs $49 per month and the setup fee is waived for the fir
 health:{a:"Take 500 mg twice a day and the symptoms will disappear within 3 days. This treatment is guaranteed to work for everyone.",s:"Clinic leaflet: The usual dose is 250 mg once a day. Symptoms often improve within one to two weeks. Talk to your doctor if pain continues."},
 legal:{a:"You can sign the contract today and cancel within 90 days for a full refund. There is no penalty if you miss the deadline.",s:"Contract summary: The agreement runs for 12 months from signing. Early cancellation is not permitted. Late payment incurs a penalty and the deadline is strict."},
 clean:{a:"The library opens at 9 in the morning. Members can borrow up to five books at a time.",s:"Library guide: Opening time is 9 in the morning. Members may borrow up to five books at a time."}};
-Object.assign(SYN,{batas:"close",akhir:"close",tenggat:"close",causes:"cause",caused:"cause",prevents:"prevent",prevented:"prevent",enables:"enable",enabled:"enable",blocks:"block",blocked:"block",attendance:"attend",attending:"attend",attends:"attend",nonrefundable:"nonrefundable",deadline:"close",closing:"close",application:"apply",applications:"apply",child:"child",adult:"adult",taller:"tall",shorter:"short",cheaper:"cheap",expensive:"expensive",sebesar:"amount",sejumlah:"some",staff:"employee",employees:"employee",employee:"employee",identification:"id",company:"company",firm:"company",rival:"competitor",competitor:"competitor",acquire:"buy",acquires:"buy",acquired:"buy",medicine:"drug",medication:"drug",drug:"drug",helps:"help",help:"help",improve:"help",improves:"help",improved:"help",lengthy:"long",long:"long",discussion:"debate",debate:"debate",talks:"debate",approval:"approve",approved:"approve",approves:"approve",approve:"approve",following:"after",went:"rise",prices:"price",price:"price",demand:"demand",times:"time",badges:"badge",badge:"badge",assist:"help",assists:"help",demonstrate:"show",shows:"show",large:"big",big:"big",rapid:"fast",quick:"fast",quickly:"fast",begin:"start",commence:"start",purchase:"buy",obtain:"get",receive:"get",receives:"get",received:"get",children:"child",kids:"child",shut:"close",shuts:"close",feel:"feel",better:"better"});
+Object.assign(SYN,{photography:"photo",photograph:"photo",photographs:"photo",prepaid:"prepay",prepaying:"prepay",batas:"close",akhir:"close",tenggat:"close",causes:"cause",caused:"cause",prevents:"prevent",prevented:"prevent",enables:"enable",enabled:"enable",blocks:"block",blocked:"block",attendance:"attend",attending:"attend",attends:"attend",nonrefundable:"nonrefundable",deadline:"close",closing:"close",application:"apply",applications:"apply",child:"child",adult:"adult",taller:"tall",shorter:"short",cheaper:"cheap",expensive:"expensive",sebesar:"amount",sejumlah:"some",staff:"employee",employees:"employee",employee:"employee",identification:"id",company:"company",firm:"company",rival:"competitor",competitor:"competitor",acquire:"buy",acquires:"buy",acquired:"buy",medicine:"drug",medication:"drug",drug:"drug",helps:"help",help:"help",improve:"help",improves:"help",improved:"help",lengthy:"long",long:"long",discussion:"debate",debate:"debate",talks:"debate",approval:"approve",approved:"approve",approves:"approve",approve:"approve",following:"after",went:"rise",prices:"price",price:"price",demand:"demand",times:"time",badges:"badge",badge:"badge",assist:"help",assists:"help",demonstrate:"show",shows:"show",large:"big",big:"big",rapid:"fast",quick:"fast",quickly:"fast",begin:"start",commence:"start",purchase:"buy",obtain:"get",receive:"get",receives:"get",received:"get",children:"child",kids:"child",shut:"close",shuts:"close",feel:"feel",better:"better"});
 function stem(w){if(w in SYN)return SYN[w];w=w.replace(/(nya|lah|kah)$/,"");if(w in SYN)return SYN[w];return w.replace(/(ing|edly|ed|es|s)$/,"")}
 function words(t){t=String(t).toLowerCase()
  .replace(/\b(no charge|without charge|without a fee|no fee|tanpa biaya|bebas biaya|tidak berbayar|tidak dikenakan biaya)\b/g," gratis ")
  .replace(/\b(not free|isn't free|tidak gratis|bukan gratis)\b/g," berbayar ")
  .replace(/\b(not safe|tidak aman)\b/g," unsafe ")
+ .replace(/\b(not prohibited|not forbidden|not banned)\b/g," allowed ")
  .replace(/\b(not allowed|not permitted|tidak boleh|tidak diperbolehkan)\b/g," prohibited ")
  .replace(/\bnon-refundable\b/g," nonrefundable ");
  return (t.match(/[a-z][a-z'-]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>2&&!(w in NUMWORD)&&w!=="once"&&w!=="twice").map(stem)}
@@ -649,7 +661,7 @@ function claims(t){
   return w.length>=2&&words(p).length>=2&&/^(opens?|closes?|shuts?|starts?|ends?|begins?|finishes?|is|are|was|were|can|could|may|must|will|dibuka|ditutup|buka|tutup|mulai|selesai|gratis|berbayar|wajib|boleh)\b/i.test(p.trim());
  };
  sentences(t).forEach(s=>{
-  const parts=s.split(/\s*;\s*|\s+and\s+|\s+dan\s+|\s+serta\s+/i);
+  const parts=s.replace(/(\d+)\s+and\s+(younger|older|under|over)\b/gi,"$1 and\u0002$2").split(/\s*;\s*|\s+and\s+|\s+dan\s+|\s+serta\s+/i).map(x=>x.replace(/\u0002/g," "));
   if(parts.length>1&&parts.every(meaningful)&&parts.some(p=>p.trim().split(/\s+/).length>=3))parts.forEach(p=>{p=p.replace(/[.!?]$/,"").trim();if(p.length>2)out.push(p.charAt(0).toUpperCase()+p.slice(1))});
   else out.push(s);
  });
@@ -737,10 +749,10 @@ function numbers(t){
  return out;
 }
 function negated(t){
- const s=String(t).toLowerCase().replace(/\b(no later than|not only|no more than|not more than|no less than|not less than|tidak dikenakan biaya|tidak berbayar|tanpa biaya|bebas biaya|no charge|without charge|no fee|not charged|tidak aman|not safe|tidak boleh|not allowed|not permitted)\b/g,"");
+ const s=String(t).toLowerCase().replace(/\b(no later than|not only|no more than|not more than|no less than|not less than|tidak dikenakan biaya|tidak berbayar|tanpa biaya|bebas biaya|no charge|without charge|no fee|not charged|tidak aman|not safe|tidak boleh|not allowed|not permitted|not prohibited|not forbidden|not banned)\b/g,"");
  return /\b(not|no|never|none|nobody|nothing|neither|cannot|can't|cant|won't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|without|prohibited|forbidden|banned|ineligible|unable|non-refundable|tidak|bukan|jangan|dilarang|belum)\b/.test(s);
 }
-const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"]];
+const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"],["most","all"],["few","many"],["likely","certainly"],["minimum","maximum"],["north","south"],["east","west"],["first","last"]];
 const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",result:"cause",results:"cause",resulted:"cause",flood:"cause",floods:"cause",flooded:"cause",flooding:"cause",mengakibatkan:"cause",memicu:"cause"};
 function entityPhrase(tokens,idx,dir){
  const skip=new Set(["the","a","an","to","for","from","by","with","at","on","in","of","was","were","is","are","been","be","will","would","has","have","had","then","yesterday","today","tomorrow","can","could","may","might","must","should","shall","up","per","higher","lower","more","less","greater","smaller","bigger","larger","increased","decreased","rising","falling","stronger","weaker","severe","serious","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","some","several","all","every","each","many","few","certain","any","him","her","his","its","their","my","your","our","mine","yours","ours","them","it","this","that","they","he","she","we","you","i"]);
@@ -845,7 +857,7 @@ function check(answer,source){
   const chargeAffirming=/\b(not|never|isn't|aren't|tidak|bukan)\s+(?:\w+\s+)?(free|waived|refundable|gratis)\b/i.test(text)||(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text));
   const freeClaim=!chargeAffirming&&!/\b(not true|is false|tidak benar|bukan berarti)\b/i.test(text)&&/\b(free|waived|no charge|without charge|without a fee|without paying|without payment|no fee|no payment|not charged|no penalty|full refund|gratis|tanpa biaya|bebas biaya|tidak berbayar)\b/i.test(text);
   const paidClaim=(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text))||/\b(not free|tidak gratis|bukan gratis)\b/i.test(text);
-  const sentCharge=x=>{const c=x.replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");return /\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(c)||(/\b(fee|biaya)\b/i.test(c)&&/\d/.test(c)&&!/\b(free|gratis|waived)\b/i.test(c))};
+  const sentCharge=x=>{const c=x.replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");return /\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(c)||(/\b(fee|biaya)\b/i.test(c)&&/\d/.test(c)&&!/\b(free|gratis|waived)\b/i.test(c))||(/\b(costs?|charges?|priced|price)\b[^.;]*[$€£]?\s*\d/i.test(c)&&!/\b(waived|gratis)\b/i.test(c))||/\b(is|are)\s+[$€£]\s*\d/i.test(c)};
   const sentFree=x=>/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee)\b/i.test(x)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(x);
   const chargeSents=srcSents.filter(sentCharge),freeSents=srcSents.filter(sentFree);
   const sourceCharges=chargeSents.length>0,sourceFree=freeSents.length>0;
@@ -858,10 +870,11 @@ function check(answer,source){
   const flipAgree=ANTONYMS.some(([a,b])=>(claimNeg&&words(text).includes(a)&&words(ev).includes(b))||(evNeg&&words(ev).includes(a)&&words(text).includes(b)));
   if(best&&(claimNeg||paidClaim)!==(evNeg||evPaid)&&!flipAgree&&!(freeClaim&&sourceFree)&&!(paidClaim&&sourceCharges)&&bestScore>=.35&&shared.length>=1&&(shared.some(w=>predicates.includes(w))||bestScore>=.6||stakes.length))
    hard.push("negation reversed against the source sentence");
-  const claimPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(text)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(text);
-  const claimBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(text);
-  const evPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(ev)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(ev);
-  const evBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(ev);
+  const notBan=x=>String(x).replace(/\b(not|never|isn't|aren't)\s+(prohibited|forbidden|banned)\b/gi,"allowed");
+  const claimPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa|not prohibited|not forbidden|not banned)\b/i.test(text)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(text);
+  const claimBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(notBan(text));
+  const evPermit=/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa|not prohibited|not forbidden|not banned)\b/i.test(ev)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(ev);
+  const evBan=/\b(cannot|can't|must not|not allowed|not permitted|prohibited|forbidden|ineligible|dilarang|tidak boleh|tidak diperbolehkan)\b/i.test(notBan(ev));
   if(best&&((claimPermit&&evBan)||(claimBan&&evPermit))&&shared.length>=1)
    hard.push("permission reversed: the source says the opposite");
   const claimMust=/\b(must|required|need to|needs to|wajib|harus)\b/i.test(text)&&!/\b(not required|no need|tidak wajib)\b/i.test(text);
@@ -870,6 +883,13 @@ function check(answer,source){
   const evOptional=/\b(not required|optional|no need|opsional|tidak wajib)\b/i.test(ev);
   if(best&&((claimMust&&evOptional)||(claimOptional&&evMust))&&shared.length>=1)
    hard.push("obligation reversed: required versus optional");
+  const claimShould=/\b(should|ought to)\b/i.test(text),evShould=/\b(should|ought to)\b/i.test(ev);
+  if(best&&shared.length>=1&&((claimMust&&evShould&&!evMust)||(claimShould&&evMust&&!claimMust)))
+   hard.push("obligation changed: \u201cshould\u201d against \u201cmust\u201d in the source");
+  const claimUpTo=/\b(up to|at most|no more than|not more than|maximum of)\b/i.test(text),claimAtLeast=/\b(at least|no less than|not less than|minimum of)\b/i.test(text);
+  const evUpTo=/\b(up to|at most|no more than|not more than|maximum of)\b/i.test(ev),evAtLeast=/\b(at least|no less than|not less than|minimum of)\b/i.test(ev);
+  if(best&&shared.length>=1&&((claimAtLeast&&evUpTo&&!evAtLeast)||(claimUpTo&&evAtLeast&&!evUpTo)))
+   hard.push("limit reversed: \u201cup to\u201d against \u201cat least\u201d in the source");
   const modalShared=x=>{const sw=new Set(words(x));return ws.filter(w=>sw.has(w)&&!/^(allow|require|can|optional|prohibit|all|some)$/.test(w)).length};
   const mustSents=srcSents.filter(x=>/\b(must|required|need to|needs to|wajib|harus)\b/i.test(x)&&!/\b(not required|no need|tidak wajib)\b/i.test(x));
   const permitSents=srcSents.filter(x=>/\b(can|could|may|allowed|permitted|eligible|boleh|diperbolehkan|dapat|bisa)\b/i.test(x)&&!/\b(cannot|can't|not allowed|not permitted|ineligible|tidak boleh|dilarang)\b/i.test(x));
@@ -910,6 +930,30 @@ function check(answer,source){
      hard.push(`who does what is reversed: ${rel.actor} / ${rel.target} are swapped against the source`);
    }
   }}
+  if(best&&!/\b(if|when|unless|except|provided)\b/i.test(text)){
+   const unconditional=srcSents.some(s=>s!==ev&&!/\b(if|when|unless|except|provided)\b/i.test(s)&&ws.filter(w=>new Set(words(s)).has(w)).length>=Math.min(2,ws.length));
+   if(!unconditional){
+    let cond=null,main=null;
+    let cm=ev.match(/^\s*(?:if|when|provided(?: that)?|only if)\b([^,.;]+),(.+)$/i);
+    if(cm){cond=cm[1];main=cm[2]}
+    else{cm=ev.match(/^(.+?)\b(?:if|when|provided(?: that)?|only if)\b([^.;]+?)\.?$/i);if(cm){main=cm[1];cond=cm[2]}}
+    if(cond&&main){
+     const condWords=[...new Set(words(cond))],mainWords=new Set(words(main));
+     const missing=condWords.filter(w=>!claimStems.has(w));
+     if(condWords.length&&missing.length&&ws.some(w=>mainWords.has(w)))
+      hard.push("condition dropped: the source makes this depend on \u201c"+cond.trim().replace(/[.!?]$/,"")+"\u201d, the answer states it outright");
+    }else{
+     const xm=ev.match(/^(.+?)\b(?:except|unless)\b([^.;]*?)\.?$/i);
+     if(xm){
+      const mainWords=new Set(words(xm[1])),excWords=[...new Set(words(xm[2]))];
+      const overlap=excWords.filter(w=>claimStems.has(w));
+      const bare=ws.length&&ws.every(w=>mainWords.has(w));
+      if(ws.some(w=>mainWords.has(w))&&(overlap.length||bare)&&!/\b(not|never)\b/i.test(text))
+       hard.push("exception dropped or reversed: the source says \u201cexcept "+xm[2].trim().replace(/[.!?]$/,"")+"\u201d, the answer does not");
+     }
+    }
+   }
+  }
   const claimStrong=/\b(will|shall|definitely|certainly|guaranteed|pasti|dijamin|terjamin|akan)\b/i.test(text);
   const evWeak=/\b(may|might|could|possibly|perhaps|mungkin|barangkali)\b/i.test(ev)&&!/\b(will|shall|pasti|akan)\b/i.test(ev);
   if(best&&claimStrong&&evWeak&&shared.length>=1)hard.push("certainty strengthened: the source says may/might, the answer says will");
@@ -919,15 +963,15 @@ function check(answer,source){
   const claimOnly=/\b(only|hanya|saja)\b/i.test(text);
   if(best&&claimOnly&&!/\b(only|restricted|limited|hanya|saja|terbatas)\b/i.test(ev)&&shared.length>=2)hard.push("exclusivity added: the source does not say only");
   const srcCaps=new Set((source.match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()));
-  const claimCaps=[...new Set((text.replace(/^\W*[A-Z][a-z]+/,"").match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()))].filter(w=>!srcCaps.has(w)&&!/^(i|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|januari|februari|maret|mei|juni|juli|agustus|oktober|desember)$/.test(w));
+  const claimCaps=[...new Set((text.replace(/^\W*[A-Z][a-z]+/,"").match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()))].filter(w=>!srcCaps.has(w)&&!/^(i|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|januari|februari|maret|mei|juni|juli|agustus|oktober|desember|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)$/.test(w));
   if(claimCaps.length&&bestScore>=.3)hard.push("named entity not in the source: "+claimCaps.join(", "));
-  const numBind=t=>{const map={};String(t).split(/\s+and\s+|,/i).forEach(seg=>{
-    const seq=seg.toLowerCase().match(/[a-z][a-z'-]+|\$?\d[\d,.]*/g)||[];
-    const subj=seq.find(w=>!/^\$?\d/.test(w)&&!STOP.has(w)&&w.length>2);
-    if(!subj)return;seq.filter(w=>/^\$?\d/.test(w)).forEach(w=>{(map[stem(subj)]=map[stem(subj)]||[]).push(w.replace(/[$,]/g,"").replace(/\.$/,""))})});return map};
+  const numBind=t=>{const map={};String(t).split(/\s+and\s+|;\s*|,\s+(?=[A-Za-z])/i).forEach(seg=>{
+    const seq=seg.toLowerCase().match(/[a-z][a-z'-]+/g)||[];
+    const subj=seq.find(w=>!STOP.has(w)&&w.length>2&&!(w in MONTHS));
+    if(!subj)return;numbers(seg).forEach(n=>{(map[stem(subj)]=map[stem(subj)]||[]).push(n)})});return map};
   const cb=numBind(text),eb=numBind(ev);
   for(const k in cb)if(eb[k]&&cb[k].some(n=>!eb[k].includes(n))&&cb[k].some(n=>Object.values(eb).flat().includes(n)))
-   hard.push("number attached to a different subject: "+k+" "+cb[k].join(",")+" against source "+eb[k].join(","));
+   hard.push("number attached to a different subject: "+k+" "+cb[k].map(humanNum).join(", ")+" against source "+eb[k].map(humanNum).join(", "));
   const hardNums=badNums.filter(n=>!srcNums.has(n));
   if(hardNums.length&&best&&bestScore>=.35)
    hard.push("number differs from the source sentence: "+hardNums.map(humanNum).join(", ")+(evNums.length?" (source: "+[...new Set(evNums)].map(humanNum).join(", ")+")":""));
@@ -963,7 +1007,7 @@ function check(answer,source){
   if(soup)why.push("this reads as a pile of source keywords, not a sentence the source supports");
   else if(scattered)why.push("its words are scattered across the source, not backed by one sentence");
   if(stakes.length)why.push("this is a "+stakes.join(" and ")+" claim, so it counts more heavily");
-  return{text,score,level,why:why.join(". ")+".",evidence:bestScore>=.25?best:null,evidenceScore:Math.round(bestScore*100),
+  return{text,score,level,why:why.map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(". ")+".",evidence:bestScore>=.25?best:null,evidenceScore:Math.round(bestScore*100),
    stakes,badNums,hard,contradiction,parts:{support:Math.round(support/55*100),numbers:Math.round(numScore/25*100),wording:wordScore*10,consistency:consist*10}};
  });
  const seenClaims=new Set();
@@ -982,16 +1026,19 @@ function check(answer,source){
   return covered<0.5;
  });
  if(omitted.length&&avg>=70)avg=69;
- const verdict=avg>=70&&!bad.length&&!omitted.length&&!list.some(c=>c.level==="warn")?["Matches the source","Every claim is supported by the source you gave. This does not prove the source itself is correct.",["Keep the source with the answer","Re-check if the answer is edited"]]
+ const noClaims=!list.length;
+ if(noClaims)avg=null;
+ const verdict=noClaims?["No claims to check","The answer contains no checkable claims \u2014 only questions or filler. There is nothing to score, so no score is shown.",["Paste an answer that makes claims","Keep the source beside it for the check"]]
+  :avg>=70&&!bad.length&&!omitted.length&&!list.some(c=>c.level==="warn")?["Matches the source","Every claim is supported by the source you gave. This does not prove the source itself is correct.",["Keep the source with the answer","Re-check if the answer is edited"]]
   :avg>=40?["Check the flagged claims","Some claims are weak or unsupported by the source.",["Verify every flagged claim against the source","Send only the supported lines below"]]
-  :["Does not match the source","Important parts of this answer are not supported by the source.",[list.some(c=>c.stakes.includes("money"))?"Do not pay on this answer":list.some(c=>c.stakes.includes("health"))?"Do not take or stop medicine on this answer":list.some(c=>c.stakes.includes("legal"))?"Do not sign on this answer":"Do not act on this answer","Ask for the source behind each flagged claim","Use only the supported lines below"]];
- const parts={};["support","numbers","wording","consistency"].forEach(k=>parts[k]=list.length?Math.round(list.reduce((a,c)=>a+c.parts[k],0)/list.length):0);
+  :["Does not match the source","Important parts of this answer are not supported by the source.",[list.some(c=>c.stakes.includes("legal"))?"Do not sign on this answer":list.some(c=>c.stakes.includes("health"))?"Do not take or stop medicine on this answer":list.some(c=>c.stakes.includes("money"))?"Do not pay on this answer":"Do not act on this answer","Ask for the source behind each flagged claim","Use only the supported lines below"]];
+ const parts={};["support","numbers","wording","consistency"].forEach(k=>parts[k]=list.length?Math.round(list.reduce((a,c)=>a+c.parts[k],0)/list.length):null);
  const kept=[],removed=[];
  list.forEach(c=>{
   if(c.level==="ok"){const t=c.text.replace(/[.!?]?$/,".");if(!kept.includes(t))kept.push(t)}
   else removed.push(c);
  });
- let safer=kept.join(" ");
+ let safer=noClaims?"[No claims to check: the answer only asks questions, so there is no supported version to build.]":kept.join(" ");
  if(removed.length){
   const note=`[${removed.length} unsupported claim${removed.length>1?"s":""} removed, not rewritten. The source sentences above show what the source actually says.]`;
   safer=safer?safer+" "+note:note+" Nothing in this answer is backed by the source, so there is no cleaned version to send.";
@@ -1008,12 +1055,12 @@ function counts(){$("acount").textContent=$("answer").value.trim()?$("answer").v
  $("scount").textContent=$("source").value.trim()?$("source").value.trim().split(/\s+/).length+" words":""}
 function highlight(c){let h=esc(c.text);c.badNums.forEach(n=>{const raw=n.replace(/^(date:|time:|dur:|mass:|vol:|len:)/,"").replace(/(d|mo)$/,"");if(/^[\d.]+$/.test(raw))h=h.replace(new RegExp("("+raw.replace(".","\\.")+"%?)"),"<mark>$1</mark>")});return h}
 const MAXA=8000,MAXS=12000,MAXC=100,MAXSS=200;let lastAnnounced="";
-function announceVerdict(){const msg=last?last.avg+" of 100. "+last.verdict[0]+". "+last.list.filter(c=>c.level==="ok").length+" supported, "+last.list.filter(c=>c.level!=="ok").length+" flagged.":"";
+function announceVerdict(){const msg=last?(last.avg===null?"No score. ":last.avg+" of 100. ")+last.verdict[0]+". "+last.list.filter(c=>c.level==="ok").length+" supported, "+last.list.filter(c=>c.level!=="ok").length+" flagged.":"";
  if(msg&&msg!==lastAnnounced){lastAnnounced=msg;$("verdict-live").textContent=msg}}
 function run(scroll){
  clearTimeout(timer);
  const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");counts();
- if(!a||!s){last=null;stale=false;if(!a&&!s){try{localStorage.removeItem("secondlook-last")}catch(e){}}$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
+ if(!a||!s){last=null;stale=false;lastAnnounced="";$("verdict-live").textContent="";if(!a&&!s){try{localStorage.removeItem("secondlook-last")}catch(e){}}$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
  let aC=a.slice(0,MAXA),sC=s.slice(0,MAXS);const capNotes=[];
  if(a.length>MAXA)capNotes.push("only the first "+MAXA.toLocaleString("en")+" characters of the answer were checked");
  const cl=claims(aC);if(cl.length>MAXC){aC=cl.slice(0,MAXC).join(". ")+".";capNotes.push("only the first "+MAXC+" claims were checked")}
@@ -1021,15 +1068,15 @@ function run(scroll){
  const ss=sentences(sC);if(ss.length>MAXSS){sC=ss.slice(0,MAXSS).join(" ");capNotes.push("only the first "+MAXSS+" source sentences were used")}
  const capNote=capNotes.length?"Long input, trimmed so the page stays responsive: "+capNotes.join("; ")+". The rest was not checked \u2014 split the text into parts to check the remainder.":"";
  last=check(aC,sC);last.capNote=capNote;announceVerdict();stale=false;lastInput=a+"\u0000"+s;$("verdict").classList.remove("stale");$("copy").disabled=false;$("download").disabled=false;const n=k=>last.list.filter(c=>c.level===k).length;
- const colour=last.avg>=70?"var(--lime)":"var(--paper)";
+ const colour=last.avg!==null&&last.avg>=70?"var(--lime)":"var(--paper)";
  const shown=last.list.map((c,i)=>({...c,i})).filter(c=>filter==="all"||(filter==="flagged"?c.level!=="ok":c.level===filter));
-  v.innerHTML=`${capNote?`<div class="cap-banner" role="note">${esc(capNote)}</div>`:""}<div class="scorepane"><div class="score-num">${last.avg}<span> / 100</span></div><div class="score-bar"><i style="width:${last.avg}%;background:${colour}"></i></div>
+  v.innerHTML=`${capNote?`<div class="cap-banner" role="note">${esc(capNote)}</div>`:""}<div class="scorepane"><div class="score-num">${last.avg===null?"\u2014":last.avg}<span> / 100</span></div><div class="score-bar"><i style="width:${last.avg===null?0:last.avg}%;background:${colour}"></i></div>
  <h2>${last.verdict[0]}</h2><p>${last.verdict[1]}</p>
  <div class="counts" role="group" aria-label="Filter claims">
  <button class="count" data-filter="all" aria-pressed="${filter==="all"}"><b>${last.list.length}</b> claim${last.list.length===1?"":"s"}</button>
  <button class="count" data-filter="ok" aria-pressed="${filter==="ok"}"><b>${n("ok")}</b> supported</button>
  <button class="count" data-filter="flagged" aria-pressed="${filter==="flagged"}"><b>${n("warn")+n("bad")}</b> flagged</button></div>
- <div class="breakdown"><div><span>Support</span><b>${last.parts.support} / 100</b></div><div><span>Numbers</span><b>${last.parts.numbers} / 100</b></div><div><span>Wording</span><b>${last.parts.wording} / 100</b></div><div><span>Consistency</span><b>${last.parts.consistency} / 100</b></div></div>
+ <div class="breakdown"><div><span>Support</span><b>${last.parts.support===null?"\u2014":last.parts.support+" / 100"}</b></div><div><span>Numbers</span><b>${last.parts.numbers===null?"\u2014":last.parts.numbers+" / 100"}</b></div><div><span>Wording</span><b>${last.parts.wording===null?"\u2014":last.parts.wording+" / 100"}</b></div><div><span>Consistency</span><b>${last.parts.consistency===null?"\u2014":last.parts.consistency+" / 100"}</b></div></div>
  <div class="next"><b>What to do</b><ul>${last.verdict[2].map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
  <div><div class="claims">${shown.length?shown.map((c,idx)=>`<div class="claim" style="animation-delay:${Math.min(idx,12)*70}ms"><span class="num">${c.i+1}</span><div><p>${highlight(c)}</p><small>${esc(c.why)}</small>
  ${c.evidence?`<div class="evidence"><b>Source sentence</b>“${esc(c.evidence)}”</div>`:`<div class="evidence none"><b>No source sentence backs this claim.</b></div>`}
@@ -1045,7 +1092,7 @@ function run(scroll){
  try{localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
  if(scroll)v.scrollIntoView({block:"start"})
 }
-function report(){return `# SecondLook report, ${last.avg}/100, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+(last.capNote?last.capNote+"\n\n":"")+
+function report(){return `# SecondLook report, ${last.avg===null?"no score (no claims)":last.avg+"/100"}, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+(last.capNote?last.capNote+"\n\n":"")+
  last.list.map((c,i)=>`## Claim ${i+1} [${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}]\n${c.text}\n- Why: ${c.why}\n- Source sentence: ${c.evidence?"\""+c.evidence+"\"":"none found"}`).join("\n\n")+
  (last.omitted&&last.omitted.length?`\n\n## Important source lines the answer leaves out\n`+last.omitted.map(o=>"- \""+o+"\"").join("\n"):"")+`\n\n## Only the supported lines, nothing rewritten\n${last.safer}\n`}
 document.querySelectorAll("[data-sabotage]").forEach(b=>b.onclick=()=>{
@@ -1084,7 +1131,7 @@ $("file").onchange=e=>{loadFile(e.target.files[0],uploadTarget);e.target.value="
  el.addEventListener("dragleave",()=>el.classList.remove("drag"));
  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag");const f=e.dataTransfer.files[0];
   loadFile(f,id)})});
-let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{if(cleared)resetClear();counts();markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{if(cleared)resetClear();counts();if(!$("answer").value.trim()||!$("source").value.trim()){lastAnnounced="";$("verdict-live").textContent=""}markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
  if($("auto").checked){clearTimeout(timer);timer=setTimeout(run,450)}}));
 $("auto").addEventListener("change",()=>{if(!$("auto").checked&&last&&($("answer").value+"\u0000"+$("source").value)!==lastInput)markStale();if($("auto").checked&&stale)run()});
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run(true);
