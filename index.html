@@ -203,7 +203,7 @@ header{position:sticky;top:0;z-index:30;background:rgb(10 12 7/.72);backdrop-fil
 @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-22px,-16px,0)}}
 .hero>*{animation:hero-in .8s cubic-bezier(.2,.75,.2,1) both}.hero>.spot-card{animation-delay:.14s}
 @keyframes hero-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-h1{text-shadow:0 18px 55px rgb(0 0 0/.42)}
+h1{text-shadow:0 18px 55px rgb(10 12 7/.42)}
 h1 b{position:relative;text-shadow:0 0 34px rgb(200 243 29/.28)}
 h1 b::after{content:"";position:absolute;left:2px;right:4px;bottom:.02em;height:.075em;background:var(--lime);transform-origin:left;animation:sweep 1s .55s cubic-bezier(.2,.8,.2,1) both}
 @keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -215,7 +215,7 @@ h1 b::after{content:"";position:absolute;left:2px;right:4px;bottom:.02em;height:
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
 .spot-card{position:relative;transform-style:preserve-3d;will-change:transform;
  background:linear-gradient(150deg,rgb(242 242 233/.09),rgb(242 242 233/.025) 55%,rgb(200 243 29/.05));
- box-shadow:0 34px 80px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+ box-shadow:0 34px 80px rgb(10 12 7/.42),inset 0 1px 0 rgb(242 242 233/.14)}
 .spot-card::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:1px solid rgb(200 243 29/.28);border-radius:20px;z-index:-1;transform:rotate(-1.1deg)}
 .spot-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
  background:radial-gradient(420px circle at var(--mx,78%) var(--my,12%),rgb(200 243 29/.14),transparent 58%)}
@@ -229,7 +229,7 @@ h1 b::after{content:"";position:absolute;left:2px;right:4px;bottom:.02em;height:
 @keyframes ticker{to{transform:translateX(-50%)}}
 .console{position:relative;isolation:isolate;overflow:hidden;
  background:linear-gradient(155deg,rgb(242 242 233/.085),rgb(242 242 233/.025) 42%,rgb(10 12 7/.72));
- box-shadow:0 42px 110px rgb(0 0 0/.5),inset 0 1px 0 rgb(242 242 233/.16)}
+ box-shadow:0 42px 110px rgb(10 12 7/.5),inset 0 1px 0 rgb(242 242 233/.16)}
 .console::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:radial-gradient(620px circle at var(--mx,82%) var(--my,0%),rgb(200 243 29/.11),transparent 58%)}
 .console::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(to right,transparent,var(--lime),transparent);opacity:.75}
@@ -237,27 +237,27 @@ h1 b::after{content:"";position:absolute;left:2px;right:4px;bottom:.02em;height:
 .tab:hover,.mini:hover,.ghost:hover,.count:hover{transform:translateY(-2px)}
 .tab:active,.mini:active,.ghost:active,.count:active,.primary:active,.cta-pill:active{transform:translateY(0) scale(.98)}
 .tab[aria-pressed="true"],.count[aria-pressed="true"]{box-shadow:0 10px 28px rgb(200 243 29/.2)}
-.pane{position:relative;background:linear-gradient(165deg,rgb(242 242 233/.045),rgb(10 12 7/.88));box-shadow:inset 0 1px 0 rgb(242 242 233/.1),0 18px 44px rgb(0 0 0/.28);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.pane:focus-within{transform:translateY(-3px);border-color:rgb(200 243 29/.55);box-shadow:inset 0 1px 0 rgb(242 242 233/.14),0 24px 54px rgb(0 0 0/.38),0 0 0 4px rgb(200 243 29/.07)}
+.pane{position:relative;background:linear-gradient(165deg,rgb(242 242 233/.045),rgb(10 12 7/.88));box-shadow:inset 0 1px 0 rgb(242 242 233/.1),0 18px 44px rgb(10 12 7/.28);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.pane:focus-within{transform:translateY(-3px);border-color:rgb(200 243 29/.55);box-shadow:inset 0 1px 0 rgb(242 242 233/.14),0 24px 54px rgb(10 12 7/.38),0 0 0 4px rgb(200 243 29/.07)}
 textarea{background:
  repeating-linear-gradient(to bottom,transparent 0 24px,rgb(242 242 233/.035) 24px 25px),rgb(242 242 233/.045);
- box-shadow:inset 0 12px 28px rgb(0 0 0/.24)}
+ box-shadow:inset 0 12px 28px rgb(10 12 7/.24)}
 .scorepane{position:relative}
-.score-num{text-shadow:0 14px 38px rgb(0 0 0/.45)}
-.score-bar{box-shadow:inset 0 2px 6px rgb(0 0 0/.55)}
+.score-num{text-shadow:0 14px 38px rgb(10 12 7/.45)}
+.score-bar{box-shadow:inset 0 2px 6px rgb(10 12 7/.55)}
 .score-bar i{background:repeating-linear-gradient(115deg,var(--lime) 0 14px,rgb(200 243 29/.72) 14px 24px);background-size:34px 100%;animation:barber 1.1s linear infinite;box-shadow:0 0 20px rgb(200 243 29/.35)}
 @keyframes barber{to{background-position:34px 0}}
-.claim,.safer{background:linear-gradient(155deg,rgb(242 242 233/.055),rgb(10 12 7/.9));box-shadow:0 18px 44px rgb(0 0 0/.3),inset 0 1px 0 rgb(242 242 233/.1);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.claim:hover{transform:translateY(-3px);border-color:rgb(200 243 29/.42);box-shadow:0 26px 58px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+.claim,.safer{background:linear-gradient(155deg,rgb(242 242 233/.055),rgb(10 12 7/.9));box-shadow:0 18px 44px rgb(10 12 7/.3),inset 0 1px 0 rgb(242 242 233/.1);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.claim:hover{transform:translateY(-3px);border-color:rgb(200 243 29/.42);box-shadow:0 26px 58px rgb(10 12 7/.42),inset 0 1px 0 rgb(242 242 233/.14)}
 .claim mark{box-shadow:0 0 18px rgb(200 243 29/.28)}
 .evidence{background:linear-gradient(90deg,rgb(200 243 29/.09),rgb(242 242 233/.035))}
 section{position:relative}
 section .label{display:flex;align-items:center;gap:16px}
 section .label::after{content:"";height:1px;flex:0 0 72px;background:linear-gradient(to right,var(--lime),transparent)}
-.step,.rowitem{overflow:hidden;background:linear-gradient(155deg,rgb(242 242 233/.075),rgb(242 242 233/.02));box-shadow:0 22px 54px rgb(0 0 0/.32),inset 0 1px 0 rgb(242 242 233/.12);transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease}
+.step,.rowitem{overflow:hidden;background:linear-gradient(155deg,rgb(242 242 233/.075),rgb(242 242 233/.02));box-shadow:0 22px 54px rgb(10 12 7/.32),inset 0 1px 0 rgb(242 242 233/.12);transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease}
 .step::before,.rowitem::before{content:"";position:absolute;width:190px;height:190px;right:-105px;top:-105px;border-radius:50%;border:1px solid rgb(200 243 29/.22);box-shadow:0 0 0 28px rgb(200 243 29/.025),0 0 0 58px rgb(200 243 29/.018)}
 .rowitem{position:relative}
-.step:hover,.rowitem:hover{transform:translateY(-6px);border-color:rgb(200 243 29/.45);box-shadow:0 34px 74px rgb(0 0 0/.44),inset 0 1px 0 rgb(242 242 233/.16)}
+.step:hover,.rowitem:hover{transform:translateY(-6px);border-color:rgb(200 243 29/.45);box-shadow:0 34px 74px rgb(10 12 7/.44),inset 0 1px 0 rgb(242 242 233/.16)}
 .step.verdict-step{background:radial-gradient(rgb(10 12 7/.16) 1.2px,transparent 1.6px) 0 0/17px 17px,var(--lime);box-shadow:0 28px 70px rgb(200 243 29/.18)}
 details{transition:background .25s ease,padding .25s ease}details:hover{background:rgb(242 242 233/.025)}
 summary::after{transition:transform .3s ease}details[open ] summary::after{transform:rotate(180deg)}
@@ -295,7 +295,7 @@ body{background:
 .step span{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid rgb(200 243 29/.5);border-radius:50%;
  background:radial-gradient(circle at 50% 42%,rgb(200 243 29/.24),rgb(200 243 29/.04) 68%);box-shadow:0 0 22px rgb(200 243 29/.16)}
 .step.verdict-step span{border-color:rgb(10 12 7/.45);background:radial-gradient(circle at 50% 42%,rgb(242 242 233/.55),rgb(10 12 7/.08) 70%)}
-.step:nth-child(2),.step:nth-child(3){box-shadow:0 26px 64px rgb(0 0 0/.38),inset 0 1px 0 rgb(242 242 233/.15),inset 0 0 54px rgb(200 243 29/.045)}
+.step:nth-child(2),.step:nth-child(3){box-shadow:0 26px 64px rgb(10 12 7/.38),inset 0 1px 0 rgb(242 242 233/.15),inset 0 0 54px rgb(200 243 29/.045)}
 .tab:hover,.mini:hover,.ghost:hover,.count:hover{transform:translateY(-3px)}
 .pane:focus-within{transform:translateY(-4px)}
 .claim:hover{transform:translateY(-5px)}
@@ -309,7 +309,7 @@ body{background:
  @keyframes flow-dot-y{0%{top:2%;opacity:0}10%{opacity:1}88%{opacity:1}100%{top:97%;opacity:0}}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(max-width:1024px){.flow{grid-template-columns:1fr 1fr}.step:not(:last-child)::after{display:none}nav{display:none}}
+@media(max-width:1024px){.flow{grid-template-columns:1fr 1fr}.step:not(:last-child)::after{display:none}nav{gap:14px;font-size:13px}nav a:nth-child(2){display:none}}
 @media(max-width:900px){
 .hero{grid-template-columns:1fr;gap:40px;padding-top:48px}
 .samples{display:grid;grid-template-columns:1fr 1fr}.tab{padding:11px 12px}
@@ -321,7 +321,7 @@ section{padding-top:80px}.intro{margin-bottom:40px}
 .closing{border-radius:24px}.reassure{gap:18px}.score-num{font-size:60px}}
 
 /* v11 Lie Hunt game: challenge, streak, XP, badges, reward */
-.game{position:relative;overflow:hidden;border:1px solid rgb(200 243 29/.38);border-radius:28px;padding:clamp(24px,3.4vw,48px);margin:0 0 34px;background:radial-gradient(760px 420px at 88% -10%,rgb(200 243 29/.2),transparent 62%),radial-gradient(rgb(242 242 233/.09) 1px,transparent 1.4px) 0 0/24px 24px,linear-gradient(150deg,rgb(242 242 233/.07),rgb(10 12 7/.92));box-shadow:0 34px 90px rgb(0 0 0/.42),inset 0 1px 0 rgb(242 242 233/.14)}
+.game{position:relative;overflow:hidden;border:1px solid rgb(200 243 29/.38);border-radius:28px;padding:clamp(24px,3.4vw,48px);margin:0 0 34px;background:radial-gradient(760px 420px at 88% -10%,rgb(200 243 29/.2),transparent 62%),radial-gradient(rgb(242 242 233/.09) 1px,transparent 1.4px) 0 0/24px 24px,linear-gradient(150deg,rgb(242 242 233/.07),rgb(10 12 7/.92));box-shadow:0 34px 90px rgb(10 12 7/.42),inset 0 1px 0 rgb(242 242 233/.14)}
 .game::before{content:"";position:absolute;width:520px;height:520px;right:-240px;top:-300px;border-radius:50%;border:1px solid rgb(200 243 29/.28);box-shadow:0 0 0 54px rgb(200 243 29/.035),0 0 0 112px rgb(200 243 29/.022);animation:orbit 42s linear infinite;pointer-events:none}
 .game-head{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:end;margin-bottom:30px}
 .game h2{font-size:clamp(42px,5vw,76px);line-height:.98;letter-spacing:-.04em;margin:0 0 16px;font-weight:780}
@@ -360,7 +360,7 @@ section{padding-top:80px}.intro{margin-bottom:40px}
 .game-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .game-opt{position:relative;text-align:left;border:1px solid var(--line-strong);border-radius:18px;padding:20px 20px 20px 62px;min-height:92px;background:linear-gradient(150deg,rgb(242 242 233/.065),rgb(242 242 233/.018));font-size:17px;font-weight:650;line-height:1.45;transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;animation:rise .4s ease both}
 .game-opt:nth-child(2){animation-delay:.06s}.game-opt:nth-child(3){animation-delay:.12s}.game-opt:nth-child(4){animation-delay:.18s}
-.game-opt:hover:not(:disabled){transform:translateY(-4px) rotate(-.25deg);border-color:var(--lime);box-shadow:0 20px 44px rgb(0 0 0/.36),0 0 0 1px rgb(200 243 29/.16)}
+.game-opt:hover:not(:disabled){transform:translateY(-4px) rotate(-.25deg);border-color:var(--lime);box-shadow:0 20px 44px rgb(10 12 7/.36),0 0 0 1px rgb(200 243 29/.16)}
 .game-opt .key{position:absolute;left:18px;top:18px;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:50%;font-family:var(--mono);font-size:13px;color:var(--lime)}
 .game-opt.correct{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:scale(1.025);box-shadow:0 24px 60px rgb(200 243 29/.28)}
 .game-opt.correct .key{border-color:rgb(10 12 7/.4);color:var(--ink)}
@@ -392,10 +392,10 @@ section{padding-top:80px}.intro{margin-bottom:40px}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 26px}
 .badge{border:1px solid rgb(200 243 29/.55);color:var(--lime);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;background:rgb(200 243 29/.08)}
 .badge.locked{border-color:var(--line);color:var(--faint);background:transparent}
-.float-points{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:26px;color:var(--lime);text-shadow:0 4px 24px rgb(0 0 0/.6);animation:float-up 1.15s ease-out forwards}
+.float-points{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:26px;color:var(--lime);text-shadow:0 4px 24px rgb(10 12 7/.6);animation:float-up 1.15s ease-out forwards}
 @keyframes float-up{to{transform:translateY(-92px) rotate(-4deg);opacity:0}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59}
-.reward-toast{position:fixed;right:22px;bottom:22px;z-index:61;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;font-weight:800;box-shadow:0 24px 60px rgb(0 0 0/.45);transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:min(360px,calc(100vw - 44px))}
+.reward-toast{position:fixed;right:22px;bottom:22px;z-index:61;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;font-weight:800;box-shadow:0 24px 60px rgb(10 12 7/.45);transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.4,.4,1);max-width:min(360px,calc(100vw - 44px))}
 .reward-toast.show{transform:none;opacity:1}
 .reward-toast small{display:block;font-weight:650;opacity:.68;margin-top:2px}
 @media(max-width:900px){.game-head{grid-template-columns:1fr}.hud{grid-template-columns:1fr 1fr}.game-options{grid-template-columns:1fr}.reward{grid-template-columns:1fr}.trophy{width:112px;height:112px}.timer{margin-left:0}.game-stage{min-height:0}}
@@ -546,7 +546,7 @@ section[id],main[id]{scroll-margin-top:96px}
 
 <section class="game" id="play" tabindex="-1" aria-labelledby="game-title">
 <div class="game-head"><div><p class="eyebrow">Warm-up, sixty seconds</p><h2 id="game-title">Spot the <b>planted line.</b></h2><p class="game-lede">Six AI answers. One invented line hiding in each. Spot it before the clock runs out, build a streak, and earn your rank.</p></div>
-<div class="hud" aria-label="Your progress">
+<div class="hud" role="region" aria-label="Your progress">
 <div class="hud-card"><small>Score</small><strong id="hud-score">0</strong></div>
 <div class="hud-card"><small>Lives</small><strong id="hud-lives"><span aria-hidden="true"><em>&#9679;&#9679;&#9679;</em></span><span class="sr-only">3 of 3 lives left</span></strong></div>
 <div class="hud-card"><small>Best</small><strong id="hud-best">0</strong></div>
@@ -703,7 +703,7 @@ function numbers(t){
   .replace(/\b(?:rp|idr)\.?\s*(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar|triliun)?\b/g,(m,n,scale)=>{
     let v=parseFloat(n.replace(/\.(?=\d{3}\b)/g,"").replace(",","."));
     if(scale==="ribu")v*=1000;else if(scale==="juta")v*=1000000;else if(scale==="miliar")v*=1000000000;else if(scale==="triliun")v*=1000000000000;
-    return " "+v+" ";})
+    return " idr:"+v+" ";})
   .replace(/\b(\d+(?:[.,]\d+)?)\s*(ribu|juta|miliar)\b/g,(m,n,scale)=>{
     let v=parseFloat(n.replace(",","."));if(scale==="ribu")v*=1000;else if(scale==="juta")v*=1000000;else v*=1000000000;return " "+v+" ";})
   .replace(/(\d),(?=\d{3}\b)/g,"$1").replace(/(\d),(?=\d{3}\b)/g,"$1")+" ";
@@ -714,13 +714,14 @@ function numbers(t){
  s=s.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mon})\\.?\\s+(\\d{4})\\b`,"g"),(m,d,mo,y)=>{out.push(`date:${y}-${pad(MONTHS[mo])}-${pad(d)}`);return " "});
  s=s.replace(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g,(m,a,b,y)=>{a=+a;b=+b;let d=a,mo=b;if(a<=12&&b>12){mo=a;d=b}out.push(`date:${y}-${pad(mo)}-${pad(d)}`);return " "});
  s=s.replace(new RegExp(`\\b(${mon})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`,"g"),(m,mo,d)=>{out.push(`date:--${pad(MONTHS[mo])}-${pad(d)}`);return " "});
- s=s.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mon})\\b`,"g"),(m,d,mo)=>{out.push(`date:--${pad(MONTHS[mo])}-${pad(d)}`);return " "});
+ s=s.replace(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${mon})\\b`,"g"),(m,d,mo,off,str)=>{if(mo==="may"&&/^\s+(enter|be|have|submit|apply|borrow|use|join|attend|pay|sign|take|get|receive)\b/.test(str.slice(off+m.length)))return m;out.push(`date:--${pad(MONTHS[mo])}-${pad(d)}`);return " "});
  s=s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+in the (morning|afternoon|evening)\b/g,(m,w,part)=>{let h=NUMWORD[w]%12;if(part!=="morning")h+=12;out.push(`time:${pad(h)}:00`);return " "});
  s=s.replace(/\b(\d{1,2})(?::(\d{2}))?\s+in the (morning|afternoon|evening)\b/g,(m,h,mi,part)=>{h=+h%12;if(part!=="morning")h+=12;out.push(`time:${pad(h)}:${mi||"00"}`);return " "});
  s=s.replace(/\bmilligrams?\b/g,"mg").replace(/\bgrams?\b/g,"g").replace(/\bkilograms?\b/g,"kg").replace(/\bmillilit(?:er|re)s?\b/g,"ml").replace(/\blit(?:er|re)s?\b/g,"l").replace(/\bcentimet(?:er|re)s?\b/g,"cm").replace(/\bkilomet(?:er|re)s?\b/g,"km").replace(/\bmet(?:er|re)s?\b/g,"m");
  s=wordNumsToDigits(s);
  s=s.replace(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/g,(m,h,mi,ap)=>{h=+h%12;if(ap==="pm")h+=12;out.push(`time:${pad(h)}:${mi||"00"}`);return " "});
  s=s.replace(/\b(\d{1,2}):(\d{2})\b/g,(m,h,mi)=>{out.push(`time:${pad(h)}:${mi}`);return " "});
+ s=s.replace(/(-?\d+(?:\.\d+)?)\s*(?:°\s*)?([cf])\b/g,(m,n,u)=>{let v=parseFloat(n);if(u==="f")v=(v-32)*5/9;out.push("temp:"+fmtNum(Math.round(v*10)/10));return " "});
  const unit=(n,u)=>{
   n=parseFloat(n);
   if(/^(minute|min)/.test(u))return "dur:"+fmtNum(n/1440)+"d";
@@ -743,7 +744,7 @@ function numbers(t){
  const UNITS="minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?|mg|kg|g|ml|l|mm|cm|km|m";
  s=s.replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(?:-|–|to)\\s*(\\d+(?:\\.\\d+)?)\\s*(${UNITS})\\b`,"g"),(m,a,b,u)=>{out.push(unit(a,u),unit(b,u));return " "});
  s=s.replace(new RegExp(`\\b(\\d+(?:\\.\\d+)?)\\s*(${UNITS})\\b`,"g"),(m,n,u)=>{out.push(unit(n,u));return " "});
- s=s.replace(/(-)?\s*([$€£])?\s*(\d+(?:\.\d+)?)\s*(%|percent|million|billion|thousand|bn|k|m|dollars?|usd|euros?|eur|pounds?|gbp)?(?![a-z])/g,(m,sign,sym,n,scale)=>{
+ s=s.replace(/(?<![a-z:])(-)?\s*([$€£])?\s*(\d+(?:\.\d+)?)\s*(%|percent|million|billion|thousand|bn|k|m|dollars?|usd|euros?|eur|pounds?|gbp)?(?![a-z])/g,(m,sign,sym,n,scale)=>{
   let v=parseFloat(n);if(sign)v=-v;
   if(scale==="million"||(scale==="m"&&sym))v*=1000000;else if(scale==="billion"||scale==="bn")v*=1000000000;
   else if(scale==="thousand"||scale==="k")v*=1000;
@@ -759,8 +760,8 @@ function negated(t){
  const s=String(t).toLowerCase().replace(/\b(no later than|not only|no more than|not more than|no less than|not less than|tidak dikenakan biaya|tidak berbayar|tanpa biaya|bebas biaya|no charge|without charge|no fee|not charged|tidak aman|not safe|tidak boleh|not allowed|not permitted|not prohibited|not forbidden|not banned)\b/g,"");
  return /\b(not|no|never|none|nobody|nothing|neither|cannot|can't|cant|won't|don't|doesn't|didn't|isn't|aren't|wasn't|weren't|without|prohibited|forbidden|banned|ineligible|unable|non-refundable|tidak|bukan|jangan|dilarang|belum)\b/.test(s);
 }
-const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"],["most","all"],["few","many"],["likely","certainly"],["minimum","maximum"],["north","south"],["east","west"],["first","last"],["hire","fire"],["approve","reject"],["accept","decline"],["win","lose"],["promote","demote"]];
-const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",result:"cause",results:"cause",resulted:"cause",flood:"cause",floods:"cause",flooded:"cause",flooding:"cause",mengakibatkan:"cause",memicu:"cause"};
+const ANTONYMS=[["allow","prohibit"],["permit","prohibit"],["eligible","ineligible"],["include","exclude"],["open","close"],["require","optional"],["increase","decrease"],["higher","lower"],["more","less"],["before","after"],["full","partial"],["always","never"],["refundable","nonrefundable"],["rise","fall"],["grow","shrink"],["safe","unsafe"],["effective","ineffective"],["allowed","forbidden"],["legal","illegal"],["true","false"],["alive","dead"],["present","absent"],["free","charged"],["free","pay"],["cause","prevent"],["enable","block"],["child","adult"],["attend","optional"],["most","all"],["few","many"],["likely","certainly"],["minimum","maximum"],["north","south"],["east","west"],["first","last"],["hire","fire"],["approve","reject"],["accept","decline"],["win","lose"],["promote","demote"],["voluntary","mandatory"],["temporary","permanent"],["public","private"],["invalid","valid"],["unavailable","available"],["innocent","guilty"],["expand","contract"],["earlier","later"],["noon","midnight"],["some","most"]];
+const RELVERBS={pay:"pay",pays:"pay",paid:"pay",give:"give",gives:"give",gave:"give",given:"give",send:"send",sends:"send",sent:"send",owe:"owe",owes:"owe",owed:"owe",refund:"refund",refunds:"refund",refunded:"refund",acquire:"acquire",acquires:"acquire",acquired:"acquire",buy:"buy",buys:"buy",bought:"buy",sell:"sell",sells:"sell",sold:"sell",receive:"receive",receives:"receive",received:"receive",hire:"hire",hires:"hire",hired:"hire",fire:"fire",fires:"fire",fired:"fire",sue:"sue",sues:"sue",sued:"sue",defeat:"defeat",defeats:"defeat",defeated:"defeat",beat:"defeat",beats:"defeat",own:"own",owns:"own",owned:"own",lead:"lead",leads:"lead",follow:"follow",follows:"follow",lend:"lend",lends:"lend",lent:"lend",borrow:"borrow",borrows:"borrow",borrowed:"borrow",charge:"charge",charges:"charge",charged:"charge",cause:"cause",causes:"cause",caused:"cause",causing:"cause",trigger:"cause",triggers:"cause",triggered:"cause",prevent:"prevent",prevents:"prevent",prevented:"prevent",enable:"enable",enables:"enable",enabled:"enable",block:"block",blocks:"block",blocked:"block",led:"lead",membayar:"pay",dibayar:"pay",membeli:"buy",menjual:"sell",memberi:"give",mengirim:"send",menerima:"receive",menyebabkan:"cause",mencegah:"prevent",mengalahkan:"defeat",sign:"sign",signs:"sign",signed:"sign",approve:"approve",approves:"approve",approved:"approve",result:"cause",results:"cause",resulted:"cause",flood:"cause",floods:"cause",flooded:"cause",flooding:"cause",mengakibatkan:"cause",memicu:"cause"};
 function entityPhrase(tokens,idx,dir){
  const skip=new Set(["the","a","an","to","for","from","by","with","at","on","in","of","was","were","is","are","been","be","will","would","has","have","had","then","yesterday","today","tomorrow","can","could","may","might","must","should","shall","up","per","higher","lower","more","less","greater","smaller","bigger","larger","increased","decreased","rising","falling","stronger","weaker","severe","serious","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","some","several","all","every","each","many","few","certain","any","him","her","his","its","their","my","your","our","mine","yours","ours","them","it","this","that","they","he","she","we","you","i"]);
  let i=idx;const picked=[];
@@ -818,6 +819,8 @@ function humanNum(n){
  if(n.startsWith("eur:"))return "\u20ac"+n.slice(4);
  if(n.startsWith("gbp:"))return "\u00a3"+n.slice(4);
  if(n.startsWith("pct:"))return n.slice(4)+"%";
+ if(n.startsWith("idr:"))return "Rp"+n.slice(4);
+ if(n.startsWith("temp:"))return n.slice(5)+"°C";
  if(n.startsWith("dur:")){const v=n.slice(4);return v.endsWith("mo")?v.slice(0,-2)+" months":v.slice(0,-1)+" days"}
  if(n.startsWith("mass:"))return n.slice(5)+" mg";
  if(n.startsWith("vol:"))return n.slice(4)+" ml";
@@ -836,26 +839,27 @@ function check(answer,source){
   let best=null,bestScore=0,shared=[];
   const claimNums=numbers(text);
   srcSents.forEach(s=>{const sw=new Set(words(s));const ov=ws.filter(w=>sw.has(w));let sc=ws.length?ov.length/ws.length:0;
-   const sn=numbers(s);if(claimNums.length&&claimNums.some(n=>sn.includes(n)||sn.some(e=>e.replace(/^(usd|eur|gbp|pct):/,"")===n.replace(/^(usd|eur|gbp|pct):/,""))))sc=Math.max(sc,.5);
+   const sn=numbers(s);if(claimNums.length&&claimNums.some(n=>sn.includes(n)||sn.some(e=>e.replace(/^(usd|eur|gbp|idr|pct):/,"")===n.replace(/^(usd|eur|gbp|idr|pct):/,""))))sc=Math.max(sc,.5);
    if(sc>bestScore){bestScore=sc;best=s;shared=ov}});
   const nums=numbers(text),evNums=best?numbers(best):[],evSet=new Set(evNums);
   const numOk=n=>{
    if(evSet.has(n))return true;
-   const plain=n.replace(/^(usd|eur|gbp|pct):/,"");
-   if(/^(usd|eur|gbp|pct):/.test(n)){
+   const plain=n.replace(/^(usd|eur|gbp|idr|pct):/,"");
+   if(/^(usd|eur|gbp|idr|pct):/.test(n)){
     if(n.startsWith("pct:")&&evNums.some(e=>/^\d*\.?\d+$/.test(e)&&parseFloat(e)<=1&&Math.abs(parseFloat(e)*100-parseFloat(plain))<1e-9))return true;
-    if(evNums.some(e=>/^(usd|eur|gbp|pct):/.test(e)&&e.replace(/^(usd|eur|gbp|pct):/,"")===plain))return false;
+    if(evNums.some(e=>/^(usd|eur|gbp|idr|pct):/.test(e)&&e.replace(/^(usd|eur|gbp|idr|pct):/,"")===plain))return false;
     return !n.startsWith("pct:")&&evSet.has(plain);
    }
    if(n.startsWith("date:--"))return evNums.some(e=>e.startsWith("date:")&&e.endsWith(n.slice(6)));
    if(evNums.some(e=>e.startsWith("pct:")&&Math.abs(parseFloat(e.slice(4))-parseFloat(n)*100)<1e-9&&parseFloat(n)<=1))return true;
-   return evNums.some(e=>!/^pct:/.test(e)&&e.replace(/^(usd|eur|gbp):/,"")===n);
+   return evNums.some(e=>!/^pct:/.test(e)&&e.replace(/^(usd|eur|gbp|idr):/,"")===n);
   };
   let badNums=[...new Set(nums.filter(n=>!numOk(n)))];
-  const youngClaim=text.match(/\b(\d+)\s+and\s+(?:younger|under)\b/i),underEv=(best||"").match(/\bunder\s+(\d+)\b/i);
-  if(youngClaim&&underEv&&+youngClaim[1]+1===+underEv[1])badNums=badNums.filter(n=>n!==youngClaim[1]);
-  const underClaim=text.match(/\bunder\s+(\d+)\b/i),youngEv=(best||"").match(/\b(\d+)\s+and\s+(?:younger|under)\b/i);
-  if(underClaim&&youngEv&&+youngEv[1]+1===+underClaim[1])badNums=badNums.filter(n=>n!==underClaim[1]);
+  const ageNum=x=>x==null?null:(/^\d+$/.test(x)?+x:NUMWORD[x.toLowerCase()]);
+  const youngClaim=text.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\s+and\s+(?:younger|under)\b/i),underEv=(best||"").match(/\bunder\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\b/i);
+  if(youngClaim&&underEv&&ageNum(youngClaim[1])+1===ageNum(underEv[1]))badNums=badNums.filter(n=>n!==String(ageNum(youngClaim[1])));
+  const underClaim=text.match(/\bunder\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\b/i),youngEv=(best||"").match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\s+and\s+(?:younger|under)\b/i);
+  if(underClaim&&youngEv&&ageNum(youngEv[1])+1===ageNum(underClaim[1]))badNums=badNums.filter(n=>n!==String(ageNum(underClaim[1])));
   const srcNums=new Set(numbers(source));
   const badElsewhere=badNums.filter(n=>srcNums.has(n));
   const abs=ABS.filter(w=>new RegExp("\\b"+w.replace("%","%")+"\\b","i").test(text));
@@ -865,7 +869,7 @@ function check(answer,source){
   const freeClaim=!chargeAffirming&&!/\b(not true|is false|tidak benar|bukan berarti)\b/i.test(text)&&/\b(free|waived|no charge|without charge|without a fee|without paying|without payment|no fee|no payment|not charged|no penalty|full refund|gratis|tanpa biaya|bebas biaya|tidak berbayar)\b/i.test(text);
   const paidClaim=(/\bberbayar\b/i.test(text)&&!/\btidak berbayar\b/i.test(text))||/\b(not free|tidak gratis|bukan gratis)\b/i.test(text);
   const sentCharge=x=>{const c=x.replace(/\b(no|zero|without a?|tanpa|bebas)\s+(fee|charge|penalty|biaya)\b/gi,"").replace(/\btidak berbayar\b/gi,"");return /\b(charge|penalty|applies|requires|not permitted|strict|berbayar|dikenakan|tarif|denda|penalti)\b/i.test(c)||(/\b(fee|biaya)\b/i.test(c)&&/\d/.test(c)&&!/\b(free|gratis|waived)\b/i.test(c))||(/\b(costs?|charges?|priced|price)\b[^.;]*[$€£]?\s*\d/i.test(c)&&!/\b(waived|gratis)\b/i.test(c))||/\b(is|are)\s+[$€£]\s*\d/i.test(c)};
-  const sentFree=x=>/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee)\b/i.test(x)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(x);
+  const sentFree=x=>/\b(gratis|free|tanpa biaya|bebas biaya|tidak berbayar|no charge|without charge|no fee|do not have to pay|not required to pay|no need to pay)\b/i.test(x)&&!/\b(berbayar|not free|tidak gratis)\b/i.test(x);
   const chargeSents=srcSents.filter(sentCharge),freeSents=srcSents.filter(sentFree);
   const sourceCharges=chargeSents.length>0,sourceFree=freeSents.length>0;
   const maxSharedWith=arr=>arr.length?Math.max(...arr.map(x=>{const sw=new Set(words(x));return ws.filter(w=>sw.has(w)).length})):0;
@@ -961,17 +965,39 @@ function check(answer,source){
     }
    }
   }
+  // discriminators: month/day/ordinal, lexical negation, dropped qualifiers, modal ladder
+  const DISC=[["january","february","march","april","june","july","august","september","october","november","december"],["monday","tuesday","wednesday","thursday","friday","saturday","sunday"],["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"]];
+  if(best&&shared.length>=1)for(const set of DISC){const ct=set.filter(w=>new RegExp("\\b"+w+"\\b","i").test(text)),et=set.filter(w=>new RegExp("\\b"+w+"\\b","i").test(ev));
+   if(ct.length&&et.length&&!ct.some(w=>et.includes(w))){hard.push("date or order differs: \u201c"+ct[0]+"\u201d against \u201c"+et[0]+"\u201d in the source");break}}
+  if(best&&/\babove\b/i.test(text)&&/\bbelow\b/i.test(ev)&&shared.length>=1)hard.push("direction reversed: above against below in the source");
+  if(best&&/\bbelow\b/i.test(text)&&/\babove\b/i.test(ev)&&shared.length>=1)hard.push("direction reversed: below against above in the source");
+  const lexNeg=x=>/\b(fails? to|refuses? to|declines? to|unable to|not able to)\b/i.test(x);
+  if(best&&lexNeg(ev)!==lexNeg(text)&&shared.length>=2)hard.push("negation reversed against the source sentence");
+  if(best&&!claimNeg){const negClause=ev.split(/,|\bbut\b/i).find(c=>/\b(not|no|never|cannot|tidak|bukan)\b/i.test(c)&&ws.filter(w=>new Set(words(c)).has(w)).length>=2);
+   if(negClause&&/\bbut\b/i.test(ev))hard.push("negation reversed against the source sentence")}
+  if(best&&shared.length>=1&&/\b(subject to approval|subject to|excluding|members only|selected [a-z]+ only)\b/i.test(ev)&&!/\b(subject to|excluding|only)\b/i.test(text))
+   hard.push("qualifier dropped: the source limits this, the answer states it outright");
+  if(best&&shared.length>=1&&/\bfor members\b/i.test(ev)&&!/\bmember/.test(text.toLowerCase()))
+   hard.push("qualifier dropped: the source says for members, the answer does not");
+  if(best&&/\bevery other day\b/i.test(text)!==/\bevery other day\b/i.test(ev)&&/\bevery (other )?day\b/i.test(text)&&/\bevery (other )?day\b/i.test(ev))
+   hard.push("frequency differs: every other day against every day in the source");
+  const modalRank=x=>/\b(likely|probably|possibly|may|might|could)\b/i.test(x)?1:/\b(will|shall)\b/i.test(x)?3:/\b(should|ought to)\b/i.test(x)?2:0;
+  if(best&&shared.length>=1&&modalRank(ev)>0&&modalRank(text)>modalRank(ev)&&!/\b(must|required)\b/i.test(text))
+   hard.push("certainty strengthened against the source wording");
   const claimStrong=/\b(will|shall|definitely|certainly|guaranteed|pasti|dijamin|terjamin|akan)\b/i.test(text);
   const evWeak=/\b(may|might|could|possibly|perhaps|mungkin|barangkali)\b/i.test(ev)&&!/\b(will|shall|pasti|akan)\b/i.test(ev);
   if(best&&claimStrong&&evWeak&&shared.length>=1)hard.push("certainty strengthened: the source says may/might, the answer says will");
   const claimAll=/\b(all|every|each|everyone|everybody|always|semua|seluruh|setiap|selalu)\b/i.test(text);
-  const evSome=/\b(some|several|certain|partial|partly|sebagian|beberapa|sejumlah)\b/i.test(ev)&&!/\b(all|every|semua|seluruh)\b/i.test(ev);
+  const evSome=/\b(some|several|certain|partial|partly|sebagian|beberapa|sejumlah|most)\b/i.test(ev)&&!/\b(all|every|semua|seluruh)\b/i.test(ev);
   if(best&&claimAll&&evSome&&shared.length>=1)hard.push("scope strengthened: the source says some, the answer says all");
   const claimOnly=/\b(only|hanya|saja)\b/i.test(text);
   if(best&&claimOnly&&!/\b(only|restricted|limited|hanya|saja|terbatas)\b/i.test(ev)&&shared.length>=2)hard.push("exclusivity added: the source does not say only");
   const srcCaps=new Set((source.match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()));
   const claimCaps=[...new Set((text.replace(/^\W*[A-Z][a-z]+/,"").match(/[A-Z][a-z]+/g)||[]).map(w=>w.toLowerCase()))].filter(w=>!srcCaps.has(w)&&!/^(i|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|januari|februari|maret|mei|juni|juli|agustus|oktober|desember|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays)$/.test(w));
   if(claimCaps.length&&bestScore>=.3)hard.push("named entity not in the source: "+claimCaps.join(", "));
+  const firstWord=(text.match(/^\W*([A-Z][a-z]+)\b/)||[])[1];
+  if(firstWord&&bestScore>=.3&&!srcCaps.has(firstWord.toLowerCase())&&!/^(the|this|that|there|here|it|you|we|they|he|she|members|children|kids|entry|parking|anyone|alice|bob|water|attendance|some|most|any|every|all)$/i.test(firstWord)&&shared.length>=2)
+   hard.push("named entity not in the source: "+firstWord.toLowerCase());
   const numBind=t=>{const map={};String(t).split(/\s+and\s+|;\s*|,\s+(?=[A-Za-z])/i).forEach(seg=>{
     const seq=seg.toLowerCase().match(/[a-z][a-z'-]+/g)||[];
     const subj=seq.find(w=>!STOP.has(w)&&w.length>2&&!(w in MONTHS));
@@ -1025,8 +1051,8 @@ function check(answer,source){
  if(badStakes)avg=Math.min(avg,39);else if(bad.length)avg=Math.min(avg,59);
  const answerWords=new Set(words(answer));
  const omitted=srcSents.filter(s=>{
-  if(!/\b(not|no|never|cannot|prohibited|forbidden|must|required|fee|charge|penalty|deadline|dose|doctor|strict|however|but|warning|risk|severe|damage|harm|injury|suffered|suffers|death|died|hospital|stopped|recall|banned|limit|only|except|unless|avoid|emergency|overdose|bleeding|liver|kidney|heart|pregnant|side effects?|tidak|bukan|dilarang|wajib|harus|biaya|berbayar|denda|penalti|tenggat|dosis|dokter|namun|tetapi|peringatan|risiko|parah|kerusakan|bahaya|berhenti|dihentikan)\b/i.test(s)&&!/\d/.test(s))return false;
-  const sw=[...new Set(words(s))];if(sw.length<3)return false;
+  if(sentences(answer).some(a=>a.toLowerCase()===s.toLowerCase()))return false;
+  const sw=[...new Set(words(s))].filter(w=>!/^(not|no|never|have|has|had|will|would|can|could|should|must|does|did|been|being|there|here)$/.test(w));if(sw.length<3)return false;
   const covered=sw.filter(w=>answerWords.has(w)).length/sw.length;
   const sNums=numbers(s),aNums=new Set(numbers(answer));
   if(sNums.length&&sNums.every(n=>aNums.has(n))&&sw.some(w=>answerWords.has(w)))return false;
@@ -1067,7 +1093,7 @@ function announceVerdict(){const msg=last?(last.avg===null?"No score. ":last.avg
 function run(scroll){
  clearTimeout(timer);
  const a=$("answer").value.trim(),s=$("source").value.trim(),v=$("verdict");counts();
- if(!a||!s){last=null;stale=false;lastAnnounced="";$("verdict-live").textContent="";if(!a&&!s){try{localStorage.removeItem("secondlook-last")}catch(e){}}$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
+ if(!a||!s){last=null;stale=false;lastAnnounced="";$("verdict-live").textContent="";try{localStorage.removeItem("secondlook-last")}catch(e){}$("verdict").classList.remove("stale");$("copy").disabled=true;$("download").disabled=true;v.innerHTML='<div class="scorepane"><h2>Paste both texts.</h2><p>The answer and the source are both needed. A sample above shows how it works.</p></div><div class="empty">No result yet.</div>';return}
  let aC=a.slice(0,MAXA),sC=s.slice(0,MAXS);const capNotes=[];
  if(a.length>MAXA)capNotes.push("only the first "+MAXA.toLocaleString("en")+" characters of the answer were checked");
  const cl=claims(aC);if(cl.length>MAXC){aC=cl.slice(0,MAXC).join(". ")+".";capNotes.push("only the first "+MAXC+" claims were checked")}
@@ -1090,13 +1116,13 @@ function run(scroll){
  </div><span class="pill ${c.level}">${c.level==="ok"?"Supported":c.level==="warn"?"Shaky":"Unsupported"}, ${c.score}</span></div>`).join(""):'<div class="empty">No claims in this filter.</div>'}</div>
  ${last.omitted&&last.omitted.length?`<div class="safer"><div class="safer-head"><b>Important source lines the answer leaves out</b></div>${last.omitted.map(o=>`<p style="margin:6px 0">“${esc(o)}”</p>`).join("")}<p style="margin:8px 0 0">An answer can mislead by omission, even when every line it does include is supported.</p></div>`:""}
  <div class="safer"><div class="safer-head"><b>Only the supported lines, nothing rewritten</b><span><button class="fixbtn" id="fix-it">Use this version and re-check</button> <button class="mini" id="copy-safer">Copy</button></span></div>${esc(last.safer)}</div></div>`;
- v.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;run();const nb=v.querySelector('[data-filter="'+filter+'"]');if(nb)nb.focus({preventScroll:true})});
+ v.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{if(stale){toast("Inputs changed. Check again first.");return}filter=b.dataset.filter;run();const nb=v.querySelector('[data-filter="'+filter+'"]');if(nb)nb.focus({preventScroll:true})});
  const cs=$("copy-safer");if(cs)cs.onclick=async()=>{if(stale){toast("Inputs changed. Check again first.");return}try{await navigator.clipboard.writeText(last.safer);toast("Copied")}catch(e){toast("Copy blocked by browser")}};
  const fx=$("fix-it");if(fx)fx.onclick=()=>{if(stale){toast("Inputs changed. Check again first.");return}const clean=last.safer.replace(/\s*\[[^\]]*\][^]*$/,"").trim();
   if(!clean){toast("No supported lines to keep. Rewrite from the source.");return}
   $("answer").value=clean;document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
-  run(true);toast("Re-checked the supported lines only")};
- try{localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
+  run(true);toast("Re-checked the supported lines only");const nb=$("fix-it");if(nb)nb.focus({preventScroll:true})};
+ try{if(Object.values(samples).some(x=>x.a===a&&x.s===s))localStorage.removeItem("secondlook-last");else localStorage.setItem("secondlook-last",JSON.stringify({a,s}))}catch(e){}
  if(scroll)v.scrollIntoView({block:"start"})
 }
 function report(){return `# SecondLook report, ${last.avg===null?"no score (no claims)":last.avg+"/100"}, ${last.verdict[0]}\n\n${last.verdict[1]}\n\n`+(last.capNote?last.capNote+"\n\n":"")+
@@ -1137,12 +1163,12 @@ $("file").onchange=e=>{loadFile(e.target.files[0],uploadTarget);e.target.value="
  el.addEventListener("dragover",e=>{e.preventDefault();el.classList.add("drag")});
  el.addEventListener("dragleave",()=>el.classList.remove("drag"));
  el.addEventListener("drop",e=>{e.preventDefault();el.classList.remove("drag");const f=e.dataTransfer.files[0];
-  loadFile(f,id)})});
-let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{if(cleared)resetClear();counts();if(!$("answer").value.trim()||!$("source").value.trim()){lastAnnounced="";$("verdict-live").textContent=""}markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));
+  if(f&&!/\.(txt|md)$/i.test(f.name)&&f.type&&!/^text\//.test(f.type)){toast("Only .txt or .md files can be loaded.");return}loadFile(f,id)})});
+let timer;["answer","source"].forEach(id=>$(id).addEventListener("input",()=>{if(cleared)resetClear();counts();if(!$("answer").value.trim()||!$("source").value.trim()){lastAnnounced="";$("verdict-live").textContent=""}markStale();document.querySelectorAll("[data-sample]").forEach(x=>x.setAttribute("aria-pressed","false"));$("spot").innerHTML="<b>Your text:</b> edit either side, then check. The verdict updates claim by claim.";
  if($("auto").checked){clearTimeout(timer);timer=setTimeout(run,450)}}));
 $("auto").addEventListener("change",()=>{if(!$("auto").checked&&last&&($("answer").value+"\u0000"+$("source").value)!==lastInput)markStale();if($("auto").checked&&stale)run()});
 document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")run(true);
- if(!/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&["1","2","3","4"].includes(e.key)){
+ if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&["1","2","3","4"].includes(e.key)){
   const tabs=[...document.querySelectorAll("[data-sample]")];if(tabs[+e.key-1])tabs[+e.key-1].click()}});
 let restored=null;try{restored=JSON.parse(localStorage.getItem("secondlook-last")||"null")}catch(e){}
 if(restored&&restored.a&&restored.s){$("answer").value=restored.a;$("source").value=restored.s;
@@ -1210,7 +1236,7 @@ function setPaused(v,auto){if(locked||paused===v)return;paused=v;autoPaused=!!(v
  stage.querySelectorAll(".game-opt").forEach(o=>o.disabled=paused);const fb=$("feedback");
  if(fb)fb.innerHTML=paused?"<span><b>Paused.</b> The clock is stopped. Press Resume or P when you are ready.</span>":"<span>Tap the invented line. Keys A–D work too. P pauses.</span>";
  announceGame(paused?(auto?"Hunt paused automatically. The clock is stopped. Press Resume or P to continue.":"Hunt paused. The clock is stopped."):"Hunt resumed. "+timeLeft.toFixed(1)+" seconds left.")}
-function togglePause(){if(!locked)setPaused(!paused,false)}
+function togglePause(){if(locked)return;if(paused&&(!stageVisible||document.hidden)){announceGame("Scroll back to the hunt to resume. The clock stays stopped.");return}setPaused(!paused,false);const b=$("pause-btn");if(b)b.focus({preventScroll:true})}
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&!locked&&!paused)setPaused(true,true)});
 if("IntersectionObserver" in window)new IntersectionObserver(es=>{for(const e of es){stageVisible=e.isIntersecting;if(!e.isIntersecting&&!locked&&!paused)setPaused(true,true)}},{threshold:0}).observe(stage);
 function intro(){clearInterval(timer);clearTimeout(advance);gameToken++;locked=true;paused=false;autoPaused=false;stage.classList.remove("paused");score=0;lives=3;streak=0;hud();
@@ -1219,7 +1245,7 @@ function intro(){clearInterval(timer);clearTimeout(advance);gameToken++;locked=t
  <div class="game-actions"><button class="game-start" id="game-start">Start the hunt</button>
  <button class="game-ghost" id="sound-toggle" aria-pressed="${sound}">Sound: ${sound?"on":"off"}</button>
  <a class="game-ghost" href="#check" style="text-decoration:none">Skip to checker</a></div>
- <div class="rules"><span><b>6</b> rounds</span><span><b>10s</b> each</span><span><b>+20</b> per streak</span><span>Badges stay saved here</span></div></div>`;
+ <div class="rules"><span><b>6</b> rounds</span><span><b>10s</b> each</span><span><b>+20</b> per streak</span><span>XP, best score and badges stay saved in this browser</span></div></div>`;
  $("game-start").onclick=start;$("sound-toggle").onclick=e=>{sound=!sound;e.target.textContent="Sound: "+(sound?"on":"off");e.target.setAttribute("aria-pressed",String(sound));if(sound)beep(true)}}
 function start(){order=[...ROUNDS.keys()];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  round=0;score=0;lives=3;streak=0;bestStreak=0;correct=0;results=[];paused=false;autoPaused=false;stage.classList.remove("paused");clearTimeout(advance);gameToken++;hud();render()}
@@ -1285,7 +1311,7 @@ function finish(){clearInterval(timer);clearTimeout(advance);paused=false;autoPa
   a.dispatchEvent(new Event("input",{bubbles:true}));setTimeout(()=>{$("run").click();
    toastReward("Boss level loaded","Four traps in two lines. See how many the checker flags.")},80);
   document.getElementById("check").scrollIntoView({behavior:reduced?"auto":"smooth"})}}
-document.addEventListener("keydown",e=>{if(locked||/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||locked||/TEXTAREA|INPUT/.test(document.activeElement.tagName))return;
  if(e.key.toLowerCase()==="p"&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.repeat){e.preventDefault();togglePause();return}
  if(paused)return;
  const i="abcd".indexOf(e.key.toLowerCase());if(i>=0){const b=stage.querySelectorAll(".game-opt")[i];if(b)b.click()}});
